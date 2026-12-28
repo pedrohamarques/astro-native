@@ -298,13 +298,20 @@ Notes from this phase:
 
 ### Phase 5: Release
 
-- [ ] Add Changesets and the release workflow from astro-tokens
+- [x] Add Changesets and the release workflow from astro-tokens
+- [x] Approve the install scripts of `esbuild` and `@parcel/watcher` (`npm approve-scripts`) and commit the `allowScripts` entry
 - [ ] Try the packed tarball in a new Expo app on iOS, Android and web
 - [ ] Publish 0.2.0 by hand with `npm publish`
 - [ ] Add the npm trusted publisher within two days of the next release, then enable `NPM_PUBLISH_ENABLED`
 - [ ] Publish the web Storybook to GitHub Pages
 
 **Done when:** merging a release pull request publishes a new version with no manual steps.
+
+Notes from this phase:
+
+- The tarball was tried in a new Expo SDK 58 app: it type checks, bundles for all three platforms and renders on the web in Edge. It was not run on an iOS or Android device.
+- The Storybook workflow publishes to <https://pedrohamarques.github.io/astro-native/> on each push to `main`. GitHub Pages is set to deploy from GitHub Actions.
+- The steps for the first release are in the [contributing guide](.github/CONTRIBUTING.md#releases).
 
 ### Phase 6: Fill the design system gaps
 

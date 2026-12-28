@@ -7,9 +7,21 @@ longer public.
 
 ## Status
 
-The library is being modernized and **is not published to npm yet**. Component names, props and
-import paths can still change. [ACTION_PLAN.md](ACTION_PLAN.md) describes what comes next,
-including web support, light and dark themes and current React Native versions.
+The library is before version 1.0, so component names, props and import paths can still change.
+[ACTION_PLAN.md](ACTION_PLAN.md) describes what comes next.
+
+[Storybook](https://pedrohamarques.github.io/astro-native/) shows the components on the web.
+
+## Installation
+
+In an Expo app:
+
+```bash
+npx expo install @pedrohalmeida/astro-native react-native-svg @react-native-community/slider
+```
+
+In other React Native apps, install the same packages with your package manager and follow their
+native setup. Then load the [fonts](#fonts).
 
 ## Requirements
 
