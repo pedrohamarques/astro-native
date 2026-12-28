@@ -66,9 +66,7 @@ node_modules/
 npm-debug.log
 yarn-error.log
 
-# BUCK
-buck-out/
-\.buckd/
+# Signing keys
 *.keystore
 !debug.keystore
 

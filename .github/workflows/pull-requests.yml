@@ -17,7 +17,5 @@ jobs:
         run: yarn
       - name: Lint
         run: yarn lint && yarn tsc --noEmit
-      - name: Run tests & upload TestCov report
-        env:
-          CODECOV_TOKEN: ${{ secrets.CodeCov_Token }}
-        run: yarn test:coverage && yarn codecov -t $CODECOV_TOKEN
+      - name: Run tests
+        run: yarn test:coverage

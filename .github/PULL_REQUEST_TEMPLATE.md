@@ -19,9 +19,8 @@
 <!-- Add instructions for QA >
 
 <!-- ✅ TODOs -->
-<!-- Assign at least one manteiner to review this PR -->
+<!-- Assign at least one maintainer to review this PR -->
 <!-- Assign everyone who worked on this PR -->
 
 <!-- EXTRAS -->
 <!-- 💸 Describe possible tech debits -->
-<!-- Jira link if needed -->

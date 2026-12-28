@@ -1,0 +1,17 @@
+Astro Native
+Copyright 2026 Pedro Almeida
+
+This project is a fork of Astro Native, originally created by Magnetis, published at
+https://github.com/magnetis/astro-native (no longer public) and licensed under the
+Apache License 2.0.
+Copyright 2020-2023 Magnetis and the Astro Native contributors.
+
+It has been modified from the original work. The Git history records each change.
+
+Original contributors, from the Git history:
+Alysson Lopes, Luciano Lima, julianosbento, Carlos Berti, Victor Heringer,
+Tobias Ulrich, Renato Freire, Murillo de Miranda Pereira, Sarah Rúbia,
+Pedro Antonio Cerdeirinha, Michele-Camargo and an-mag.
+
+The fonts in src/assets/fonts are licensed separately under the SIL Open Font
+License 1.1. See the OFL-*.txt files in that folder.

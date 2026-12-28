@@ -1,10 +1,11 @@
 {
-  "name": "@magnetis/astro-native",
-  "version": "1.11.1",
-  "description": "Astro components for React Native",
-  "homepage": "https://astro-galaxy.magnetis.com.br/",
+  "name": "@pedrohalmeida/astro-native",
+  "version": "0.2.0",
+  "description": "Astro components for React Native, forked from Magnetis Astro Native",
+  "homepage": "https://github.com/pedrohamarques/astro-native#readme",
   "files": [
-    "dist"
+    "dist",
+    "NOTICE"
   ],
   "main": "dist/index.js",
   "publishConfig": {
@@ -21,19 +22,18 @@
     "build": "tsc --project tsconfig.prod.json && tscpaths -p tsconfig.prod.json -s ./src -o ./dist",
     "lint": "eslint ./src --ext .ts,.tsx",
     "storybook": "NODE_OPTIONS=--openssl-legacy-provider start-storybook -p 7007",
-    "version": "standard-changelog && git add CHANGELOG.md package.json",
     "prepare": "npx husky install",
     "prepublishOnly": "yarn clean && yarn build"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/magnetis/astro-native"
+    "url": "git+https://github.com/pedrohamarques/astro-native.git"
   },
   "keywords": [
     "astro",
     "design-system"
   ],
-  "author": "Magnetis (https://github.com/magnetis)",
+  "author": "Pedro Almeida (https://github.com/pedrohamarques)",
   "license": "Apache-2.0",
   "devDependencies": {
     "@babel/core": "7.12.9",
@@ -74,7 +74,6 @@
     "react": "17.0.2",
     "react-native": "0.68.7",
     "react-test-renderer": "17.0.2",
-    "standard-changelog": "^2.0.27",
     "tscpaths": "^0.0.9",
     "typescript": "^4.0.5"
   },
@@ -99,6 +98,16 @@
   "config": {
     "commitizen": {
       "path": "./node_modules/cz-conventional-changelog"
+    }
+  },
+  "bugs": {
+    "url": "https://github.com/pedrohamarques/astro-native/issues"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=24",
+      "onFail": "warn"
     }
   }
 }
