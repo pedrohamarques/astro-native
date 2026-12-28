@@ -15,7 +15,7 @@ interface GradientConfigProps {
 function getCoordinates(area?: string) {
   if (!area) return { x1: '0', y1: '1', x2: '1', y2: '0' };
 
-  const [x = 0, y = 0, width = 0, height = 0] = area.split(' ').map(Number);
+  const [x, y, width, height] = area.split(' ').map(Number) as [number, number, number, number];
 
   return { gradientUnits: 'userSpaceOnUse' as const, x1: x, y1: y + height, x2: x + width, y2: y };
 }
