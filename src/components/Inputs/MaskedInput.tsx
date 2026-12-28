@@ -1,9 +1,9 @@
-import React, { useRef, useState } from 'react';
+import React, { ComponentRef, useRef, useState } from 'react';
 import { TextInput as RNTextInput, Pressable, StyleSheet, View, TextStyle } from 'react-native';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { getFontSize } from '@tokens/utils';
-import { lato } from '@tokens/fonts';
+import { getFontSize } from '../../tokens/utils';
+import { lato } from '../../tokens/fonts';
 import InputLabel from './InputLabel';
 import type { BaseInputProps } from './types';
 import InputStatusIcon from './InputStatusIcon';
@@ -38,7 +38,7 @@ function MaskedInput({
   testID = 'MaskedInput.Input',
   ...props
 }: MaskedInputProps) {
-  const inputRef = useRef<RNTextInput>(null);
+  const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
 
   const [hasFocus, setHasFocus] = useState(false);
 
@@ -64,12 +64,12 @@ function MaskedInput({
 
   function handleInputFocus() {
     setHasFocus(true);
-    onFocus && onFocus();
+    onFocus?.();
   }
 
   function handleInputBlur() {
     setHasFocus(false);
-    onBlur && onBlur();
+    onBlur?.();
   }
 
   return (

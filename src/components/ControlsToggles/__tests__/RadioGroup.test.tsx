@@ -15,8 +15,8 @@ afterEach(() => {
 });
 
 describe('RadioGroup', () => {
-  it('renders correctly with default props', () => {
-    const { getByTestId } = render(<RadioGroup options={options} onOptionChange={onOptionChange} />);
+  it('renders correctly with default props', async () => {
+    const { getByTestId } = await render(<RadioGroup options={options} onOptionChange={onOptionChange} />);
 
     expect(getByTestId('RadioGroup').props.style).toEqual(expect.objectContaining({ flexDirection: 'column' }));
 
@@ -35,8 +35,8 @@ describe('RadioGroup', () => {
     );
   });
 
-  it('renders correctly with inline as true', () => {
-    const { getByTestId } = render(<RadioGroup inline options={options} onOptionChange={onOptionChange} />);
+  it('renders correctly with inline as true', async () => {
+    const { getByTestId } = await render(<RadioGroup inline options={options} onOptionChange={onOptionChange} />);
 
     expect(getByTestId('RadioGroup').props.style).toEqual(expect.objectContaining({ flexDirection: 'row' }));
 
@@ -55,30 +55,30 @@ describe('RadioGroup', () => {
     );
   });
 
-  it('calls onOptionChange when a diferent option is selected', () => {
-    const { getByTestId } = render(
+  it('calls onOptionChange when a diferent option is selected', async () => {
+    const { getByTestId } = await render(
       <RadioGroup defaultOption="pizza" options={options} onOptionChange={onOptionChange} />
     );
 
-    fireEvent.press(getByTestId('RadioGroup.Hamburguer'));
+    await fireEvent.press(getByTestId('RadioGroup.Hamburguer'));
     expect(onOptionChange).toHaveBeenCalledWith({ label: 'Hamburguer', value: 'hamburguer' });
   });
 
-  it('does nothing when a already selected option is pressed', () => {
-    const { getByTestId } = render(
+  it('does nothing when a already selected option is pressed', async () => {
+    const { getByTestId } = await render(
       <RadioGroup defaultOption="pizza" options={options} onOptionChange={onOptionChange} />
     );
 
-    fireEvent.press(getByTestId('RadioGroup.Pizza'));
+    await fireEvent.press(getByTestId('RadioGroup.Pizza'));
     expect(onOptionChange).toHaveBeenCalledTimes(0);
   });
 
-  it('does nothing when a disabled option is pressed', () => {
-    const { getByTestId } = render(
+  it('does nothing when a disabled option is pressed', async () => {
+    const { getByTestId } = await render(
       <RadioGroup testID="RadioGroup" defaultOption="pizza" options={options} onOptionChange={onOptionChange} />
     );
 
-    fireEvent.press(getByTestId('RadioGroup.Salad'));
+    await fireEvent.press(getByTestId('RadioGroup.Salad'));
     expect(onOptionChange).toHaveBeenCalledTimes(0);
   });
 });

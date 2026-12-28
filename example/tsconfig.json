@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "paths": { "@pedrohalmeida/astro-native": ["../src/index.ts"] }
+  },
+  "include": ["*.tsx", "../typings"],
+  "exclude": []
+}

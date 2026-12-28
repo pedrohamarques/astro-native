@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, Pressable } from 'react-native';
 
-import { SecondaryTextMedium } from '@components/Text';
+import { SecondaryTextMedium } from '../Text';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
 interface RadioProps {

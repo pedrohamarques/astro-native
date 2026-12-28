@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Colors } from '@magnetis/astro-galaxy-tokens';
 
-import { IconID } from '@components/Icons/types';
-import type { Size } from '@tokens/sizes';
-import sizes from '@tokens/sizes';
+import { IconID } from '../Icons/types';
+import type { Size } from '../../tokens/sizes';
+import sizes from '../../tokens/sizes';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
-import { getSecondaryTextFromSize } from '@components/Text/utils';
-import { getIcon } from '@components/Buttons/utils';
-import { getFontSize } from '@tokens/utils';
-import useDidMount from '@hooks/useDidMount';
+import { getSecondaryTextFromSize } from '../Text/utils';
+import { getIcon } from '../Buttons/utils';
+import { getFontSize } from '../../tokens/utils';
+import useDidMount from '../../hooks/useDidMount';
 
 interface TabItem {
   /** Text to be shown inside tab */
@@ -129,10 +129,10 @@ function Tabs({
           item.disabled || disabled || borderBottom
             ? 'transparent'
             : active
-            ? item.activeColor ?? activeItemColor
-            : backgroundColor;
+              ? (item.activeColor ?? activeItemColor)
+              : backgroundColor;
         const color =
-          item.disabled || disabled ? disabledColor : active ? item.activeTextColor ?? activeTextColor : textColor;
+          item.disabled || disabled ? disabledColor : active ? (item.activeTextColor ?? activeTextColor) : textColor;
         const iconSize = getFontSize(size) * 1.5;
 
         return (
@@ -163,7 +163,7 @@ function Tabs({
 }
 
 const styles = StyleSheet.create({
-  container: { width: '100%', flex: 0, padding: 4 },
+  container: { width: '100%', flexGrow: 0, flexShrink: 0, padding: 4 },
   item: {
     minWidth: 68,
     paddingVertical: 4,
@@ -172,7 +172,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 0,
+    flexGrow: 0,
+    flexShrink: 0,
   },
   itemWithBorderBottom: {
     borderRadius: 0,

@@ -6,7 +6,7 @@ import type { IconProps } from './types';
 import GradientConfig from './GradientConfig';
 
 import type { HitSlop } from '../types';
-import { getFixedHitSlop } from '@components/utils';
+import { getFixedHitSlop } from '../utils';
 
 interface BaseIconProps extends IconProps {
   children: ReactNode;

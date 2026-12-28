@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react-native';
 import { boolean, number, select, text } from '@storybook/addon-knobs';
 
 import { IconLabelButton } from '..';
-import { buttonColorOptions, iconButtonPositionOptions, iconOptions, sizeOptions } from '@root/storybook/options';
+import { buttonColorOptions, iconButtonPositionOptions, iconOptions, sizeOptions } from '../../../../storybook/options';
 
 storiesOf('Buttons', module).add('IconLabelButton', () => (
   <IconLabelButton

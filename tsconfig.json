@@ -1,26 +1,18 @@
 {
   "compilerOptions": {
-    "target": "es2019",
-    "module": "ES2015",
-    "moduleResolution": "node",
-    "lib": ["ES2019"],
-    "declaration": true,
+    "target": "es2023",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2023"],
+    "types": ["jest"],
+    "jsx": "react-jsx",
     "strict": true,
-    "allowSyntheticDefaultImports": true,
     "isolatedModules": true,
-    "outDir": "dist",
-    "typeRoots": ["typings", "node_modules/@types"],
     "esModuleInterop": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
-    "jsx": "react-native",
-    "forceConsistentCasingInFileNames": true,
-    "baseUrl": "./",
-    "paths": {
-      "@components/*": ["src/components/*"],
-      "@tokens/*": ["src/tokens/*"],
-      "@typings/*": ["typings/*"],
-      "@hooks/*": ["src/hooks/*"],
-      "@root/*": ["./*"]
-    }
-  }
+    "noEmit": true
+  },
+  "include": ["src", "typings", "setupJest.ts", "timeTravel.ts"],
+  "exclude": ["src/components/**/stories"]
 }

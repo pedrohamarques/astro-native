@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Colors, colors } from '@magnetis/astro-galaxy-tokens';
 
-import { IconID } from '@components/Icons/types';
-import useDidMount from '@hooks/useDidMount';
-import sizes from '@tokens/sizes';
-import { getSecondaryTextFromSize } from '@components/Text/utils';
-import { getIcon } from '@components/Buttons/utils';
-import { getFontSize } from '@tokens/utils';
-import type { Size } from '@tokens/sizes';
+import { IconID } from '../Icons/types';
+import useDidMount from '../../hooks/useDidMount';
+import sizes from '../../tokens/sizes';
+import { getSecondaryTextFromSize } from '../Text/utils';
+import { getIcon } from '../Buttons/utils';
+import { getFontSize } from '../../tokens/utils';
+import type { Size } from '../../tokens/sizes';
 
 interface SelectionItem {
   /** Text to be shown inside selection */
@@ -93,9 +93,9 @@ function Selection({
         const Icon = getIcon(item.icon ?? '');
         const active = selectedItem === item.value;
         const itemBackgroundColor =
-          item.disabled || disabled ? colors.moon100 : active ? item.activeColor ?? activeItemColor : backgroundColor;
+          item.disabled || disabled ? colors.moon100 : active ? (item.activeColor ?? activeItemColor) : backgroundColor;
         const color =
-          item.disabled || disabled ? disabledColor : active ? item.activeTextColor ?? activeTextColor : textColor;
+          item.disabled || disabled ? disabledColor : active ? (item.activeTextColor ?? activeTextColor) : textColor;
         const iconSize = getFontSize(size) * 1.5;
         const borderWidth = active ? 0 : 1;
         const itemBorderColor = item.disabled || disabled ? disabledColor : borderColor;
@@ -128,11 +128,12 @@ function Selection({
 }
 
 const styles = StyleSheet.create({
-  container: { width: '100%', flex: 0, padding: 4 },
+  container: { width: '100%', flexGrow: 0, flexShrink: 0, padding: 4 },
   item: {
     alignItems: 'center',
     borderRadius: 8,
-    flex: 0,
+    flexGrow: 0,
+    flexShrink: 0,
     flexDirection: 'row',
     justifyContent: 'center',
     marginVertical: 10,

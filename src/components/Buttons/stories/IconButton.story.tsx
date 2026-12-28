@@ -4,7 +4,7 @@ import { boolean, number, select } from '@storybook/addon-knobs';
 
 import { IconButton } from '..';
 
-import { buttonColorOptions, iconOptions, sizeOptions } from '@root/storybook/options';
+import { buttonColorOptions, iconOptions, sizeOptions } from '../../../../storybook/options';
 
 storiesOf('Buttons', module).add('IconButton', () => (
   <IconButton

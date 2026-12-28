@@ -1,9 +1,9 @@
 import React from 'react';
-import { fireEvent, render } from '@testing-library/react-native';
+import { fireEvent, render, act } from '@testing-library/react-native';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import Toggle from '../Toggle';
-import { setupTimeTravel, timeTravel } from '@root/timeTravel';
+import { setupTimeTravel, timeTravel } from '../../../../timeTravel';
 
 beforeEach(setupTimeTravel);
 afterEach(() => {
@@ -13,8 +13,8 @@ afterEach(() => {
 const onValueChange = jest.fn();
 
 describe('Toggle', () => {
-  it('renders correctly with default props', () => {
-    const { getByTestId } = render(<Toggle onValueChange={onValueChange} />);
+  it('renders correctly with default props', async () => {
+    const { getByTestId } = await render(<Toggle onValueChange={onValueChange} />);
     const toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
     const bulletStyle = getByTestId('Toggle.Bullet').props.style;
 
@@ -40,8 +40,8 @@ describe('Toggle', () => {
     );
   });
 
-  it('renders correctly with value as true', () => {
-    const { getByTestId } = render(<Toggle startEnabled onValueChange={onValueChange} />);
+  it('renders correctly with value as true', async () => {
+    const { getByTestId } = await render(<Toggle startEnabled onValueChange={onValueChange} />);
     const toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
     const bulletStyle = getByTestId('Toggle.Bullet').props.style;
 
@@ -67,8 +67,8 @@ describe('Toggle', () => {
     );
   });
 
-  it('renders correctly with disabled as true', () => {
-    const { getByTestId } = render(<Toggle disabled startEnabled onValueChange={onValueChange} />);
+  it('renders correctly with disabled as true', async () => {
+    const { getByTestId } = await render(<Toggle disabled startEnabled onValueChange={onValueChange} />);
     const toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
     const bulletStyle = getByTestId('Toggle.Bullet').props.style;
 
@@ -93,12 +93,12 @@ describe('Toggle', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Toggle'));
+    await fireEvent.press(getByTestId('Toggle'));
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
-  it('changes from off to on when pressed', () => {
-    const { getByTestId } = render(<Toggle onValueChange={onValueChange} />);
+  it('changes from off to on when pressed', async () => {
+    const { getByTestId } = await render(<Toggle onValueChange={onValueChange} />);
     let toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
     let bulletStyle = getByTestId('Toggle.Bullet').props.style;
 
@@ -123,9 +123,9 @@ describe('Toggle', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Toggle'));
+    await fireEvent.press(getByTestId('Toggle'));
     expect(onValueChange).toHaveBeenCalledWith(true);
-    timeTravel(300);
+    await act(() => timeTravel(300));
 
     toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
     bulletStyle = getByTestId('Toggle.Bullet').props.style;
@@ -152,8 +152,8 @@ describe('Toggle', () => {
     );
   });
 
-  it('changes from on to off when pressed', () => {
-    const { getByTestId } = render(<Toggle onValueChange={onValueChange} startEnabled />);
+  it('changes from on to off when pressed', async () => {
+    const { getByTestId } = await render(<Toggle onValueChange={onValueChange} startEnabled />);
     let toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
     let bulletStyle = getByTestId('Toggle.Bullet').props.style;
 
@@ -178,9 +178,9 @@ describe('Toggle', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Toggle'));
+    await fireEvent.press(getByTestId('Toggle'));
     expect(onValueChange).toHaveBeenCalledWith(false);
-    timeTravel(300);
+    await act(() => timeTravel(300));
 
     toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
     bulletStyle = getByTestId('Toggle.Bullet').props.style;

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
 import { colors } from '@magnetis/astro-galaxy-tokens';
-import useDidMount from '@hooks/useDidMount';
+import useDidMount from '../../hooks/useDidMount';
 
 interface ToggleProps {
   /** Toggle starts enabled when set to true. Defaults to `false`. */

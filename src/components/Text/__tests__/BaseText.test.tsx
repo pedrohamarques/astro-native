@@ -9,8 +9,8 @@ const props = {
 };
 
 describe('BaseText', () => {
-  it('renders correctly', () => {
-    const { getByText } = render(
+  it('renders correctly', async () => {
+    const { getByText } = await render(
       <BaseText align="right" {...props}>
         Sample Text
       </BaseText>
@@ -26,8 +26,8 @@ describe('BaseText', () => {
     );
   });
 
-  it('forwards valid Text props', () => {
-    const { getByText } = render(
+  it('forwards valid Text props', async () => {
+    const { getByText } = await render(
       <BaseText accessibilityLabel="label test" align="right" {...props}>
         Sample Text
       </BaseText>

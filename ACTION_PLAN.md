@@ -208,17 +208,23 @@ Rules for every component:
 
 ### Phase 2: New project structure and tooling
 
-- [ ] Set up the library with builder-bob and the Expo SDK 58 app in `example/`
-- [ ] Remove the root `android/` and `ios/` folders
-- [ ] Move from Yarn 1 to npm, as in astro-tokens
-- [ ] Set the dependencies listed in [Package](#package)
-- [ ] Upgrade TypeScript (6.x), ESLint (10, flat config), Prettier, husky and lint-staged; keep one Prettier config
-- [ ] Upgrade to Jest 30 and Testing Library 14; remove `jest-native`, `react-test-renderer`, `codecov` and `tscpaths`
-- [ ] Replace path aliases with relative imports
-- [ ] Add `@pedrohalmeida/astro-tokens` to `transformIgnorePatterns`, because it ships ES modules
-- [ ] Add pull request checks: lint, type check, tests, package checks (`publint`, `attw`) and the React Native version matrix
+- [x] Set up the library with builder-bob and the Expo SDK 58 app in `example/`
+- [x] Remove the root `android/` and `ios/` folders
+- [x] Move from Yarn 1 to npm, as in astro-tokens
+- [x] Set the dependencies listed in [Package](#package)
+- [x] Upgrade TypeScript (6.x), ESLint (10, flat config), Prettier, husky and lint-staged; keep one Prettier config
+- [x] Upgrade to Jest 30 and Testing Library 14; remove `jest-native`, `react-test-renderer`, `codecov` and `tscpaths`
+- [x] Replace path aliases with relative imports
+- [x] Add `@pedrohalmeida/astro-tokens` to `transformIgnorePatterns`, because it ships ES modules
+- [x] Add pull request checks: lint, type check, tests, package checks (`publint`, `attw`) and the React Native version matrix
 
-**Done when:** the existing components render in the example app on iOS, Android and web, and all checks pass.
+**Done when:** the existing components render in the example app on iOS, Android and web, and all checks pass. Web is checked and all three platforms bundle; rendering on an iOS and an Android device is still to be checked.
+
+Notes from this phase:
+
+- `@magnetis/astro-galaxy-tokens` stays a dependency until phase 3 removes it.
+- Storybook 5 is removed. The story files remain, excluded from checks, for phase 3 to port.
+- The old publish workflow is deleted, so there is no release workflow until phase 5.
 
 ### Phase 3: Tokens and theming
 
@@ -226,7 +232,7 @@ Rules for every component:
 - [ ] Apply the [token migration](#token-migration), then remove the old tokens package and `src/tokens/`
 - [ ] Use `gradients`, `durations` and `opacity` in place of the local and hard-coded values
 - [ ] Review the new icon gradients on screen
-- [ ] Replace knobs stories with Storybook controls
+- [ ] Set up Storybook again and replace knobs stories with Storybook controls
 - [ ] Add contrast checks for component color pairs in both themes
 
 **Done when:** no file imports `astro-galaxy-tokens`, and every component renders correctly in light and dark.

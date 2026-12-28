@@ -1,11 +1,11 @@
 import React from 'react';
-import { act, create } from 'react-test-renderer';
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, act } from '@testing-library/react-native';
+import { TextInput as RNTextInput } from 'react-native';
 
 import TextAreaInput from '../TextAreaInput';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { setupTimeTravel, timeTravel } from '@root/timeTravel';
+import { setupTimeTravel, timeTravel } from '../../../../timeTravel';
 
 const onChangeText = jest.fn();
 const onFocus = jest.fn();
@@ -23,12 +23,10 @@ afterEach(() => {
 });
 
 describe('TextAreaInput', () => {
-  it('renders correctly on blur state', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} />);
+  it('renders correctly on blur state', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} />);
 
-    act(() => {
-      getByTestId('TextAreaInput.Input').props.onBlur();
-    });
+    await fireEvent(getByTestId('TextAreaInput.Input'), 'blur');
 
     expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
 
@@ -67,12 +65,10 @@ describe('TextAreaInput', () => {
     );
   });
 
-  it('renders correctly on blur state and has value', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} value="some value" />);
+  it('renders correctly on blur state and has value', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} value="some value" />);
 
-    act(() => {
-      getByTestId('TextAreaInput.Input').props.onBlur();
-    });
+    await fireEvent(getByTestId('TextAreaInput.Input'), 'blur');
 
     expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
 
@@ -98,7 +94,7 @@ describe('TextAreaInput', () => {
     );
     expect(getByTestId('TextAreaInput.Input').props.value).toEqual('some value');
 
-    timeTravel(200);
+    await act(() => timeTravel(200));
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
         backgroundColor: '#ffffff',
@@ -113,12 +109,10 @@ describe('TextAreaInput', () => {
     );
   });
 
-  it('renders correctly on blur state and the value changes', () => {
-    const { getByTestId, rerender } = render(<TextAreaInput {...props} value="" />);
+  it('renders correctly on blur state and the value changes', async () => {
+    const { getByTestId, rerender } = await render(<TextAreaInput {...props} value="" />);
 
-    act(() => {
-      getByTestId('TextAreaInput.Input').props.onBlur();
-    });
+    await fireEvent(getByTestId('TextAreaInput.Input'), 'blur');
 
     expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
 
@@ -144,7 +138,7 @@ describe('TextAreaInput', () => {
     );
     expect(getByTestId('TextAreaInput.Input').props.value).toEqual('');
 
-    timeTravel(200);
+    await act(() => timeTravel(200));
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
         backgroundColor: '#ffffff',
@@ -158,9 +152,9 @@ describe('TextAreaInput', () => {
       })
     );
 
-    rerender(<TextAreaInput {...props} value="some value" />);
+    await rerender(<TextAreaInput {...props} value="some value" />);
     expect(getByTestId('TextAreaInput.Input').props.value).toEqual('some value');
-    timeTravel(200);
+    await act(() => timeTravel(200));
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
         backgroundColor: '#ffffff',
@@ -175,12 +169,10 @@ describe('TextAreaInput', () => {
     );
   });
 
-  it('renders correctly on focus state', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} />);
+  it('renders correctly on focus state', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} />);
 
-    act(() => {
-      getByTestId('TextAreaInput.Input').props.onFocus();
-    });
+    await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
     expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
     expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
@@ -204,7 +196,7 @@ describe('TextAreaInput', () => {
       expect.objectContaining({ paddingLeft: 16, fontSize: 16, paddingRight: 16 })
     );
 
-    timeTravel(200);
+    await act(() => timeTravel(200));
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
         backgroundColor: '#ffffff',
@@ -219,12 +211,10 @@ describe('TextAreaInput', () => {
     );
   });
 
-  it('renders correctly on focus state when has value', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} value="some value" />);
+  it('renders correctly on focus state when has value', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} value="some value" />);
 
-    act(() => {
-      getByTestId('TextAreaInput.Input').props.onFocus();
-    });
+    await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
     expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
     expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
@@ -250,7 +240,7 @@ describe('TextAreaInput', () => {
 
     expect(getByTestId('TextAreaInput.Input').props.value).toEqual('some value');
 
-    timeTravel(200);
+    await act(() => timeTravel(200));
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
         backgroundColor: '#ffffff',
@@ -265,12 +255,10 @@ describe('TextAreaInput', () => {
     );
   });
 
-  it('renders correctly when validated is true', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} validated />);
+  it('renders correctly when validated is true', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} validated />);
 
-    act(() => {
-      getByTestId('TextAreaInput.Input').props.onFocus();
-    });
+    await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
     expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
     expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
@@ -295,12 +283,10 @@ describe('TextAreaInput', () => {
     );
   });
 
-  it('renders correctly when error is truthy', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} error="error" touched />);
+  it('renders correctly when error is truthy', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} error="error" touched />);
 
-    act(() => {
-      getByTestId('TextAreaInput.Input').props.onFocus();
-    });
+    await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
     expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
     expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
@@ -325,8 +311,8 @@ describe('TextAreaInput', () => {
     );
   });
 
-  it('renders correctly on blur state when large is true', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} large />);
+  it('renders correctly on blur state when large is true', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} large />);
 
     expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
     expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
@@ -351,12 +337,10 @@ describe('TextAreaInput', () => {
     );
   });
 
-  it('renders correctly on focus state when large is true', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} large />);
+  it('renders correctly on focus state when large is true', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} large />);
 
-    act(() => {
-      getByTestId('TextAreaInput.Input').props.onFocus();
-    });
+    await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
     expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
     expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
@@ -381,12 +365,10 @@ describe('TextAreaInput', () => {
     );
   });
 
-  it('renders correctly when validated and large are true', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} validated large />);
+  it('renders correctly when validated and large are true', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} validated large />);
 
-    act(() => {
-      getByTestId('TextAreaInput.Input').props.onFocus();
-    });
+    await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
     expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
     expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
@@ -411,12 +393,10 @@ describe('TextAreaInput', () => {
     );
   });
 
-  it('renders correctly when error is truthy and large is true', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} error="error" large touched />);
+  it('renders correctly when error is truthy and large is true', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} error="error" large touched />);
 
-    act(() => {
-      getByTestId('TextAreaInput.Input').props.onFocus();
-    });
+    await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
     expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
     expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
@@ -441,41 +421,40 @@ describe('TextAreaInput', () => {
     );
   });
 
-  it('calls onChangeText when input text changes', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} />);
+  it('calls onChangeText when input text changes', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} />);
 
-    fireEvent.changeText(getByTestId('TextAreaInput.Input'), 'any text');
+    await fireEvent.changeText(getByTestId('TextAreaInput.Input'), 'any text');
 
     expect(props.onChangeText).toHaveBeenCalledWith('any text');
   });
 
-  it('does not render error state when touched is false', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} touched={false} error="Error" />);
+  it('does not render error state when touched is false', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} touched={false} error="Error" />);
 
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
       expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.moon900 })
     );
   });
 
-  it('does have a fixed height if text area is not elastic', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} elastic={false} />);
+  it('does have a fixed height if text area is not elastic', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} elastic={false} />);
 
     expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(expect.objectContaining({ height: 160 }));
   });
 
-  it('does have a initial size if text area is not elastic', () => {
-    const { getByTestId } = render(<TextAreaInput {...props} elastic={true} />);
+  it('does have a initial size if text area is not elastic', async () => {
+    const { getByTestId } = await render(<TextAreaInput {...props} elastic={true} />);
 
     expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(expect.objectContaining({ height: undefined }));
   });
 
   it('focus input when container is pressed', async () => {
-    const wrapper = create(<TextAreaInput {...props} touched={false} />);
-    const container = wrapper.root.findByProps({ testID: 'TextAreaInput.Container' });
-    const input = wrapper.root.findByProps({ testID: 'TextAreaInput.Input' });
-    const spy = jest.spyOn(input.instance, 'focus');
+    const { getByTestId } = await render(<TextAreaInput {...props} touched={false} />);
+    const container = getByTestId('TextAreaInput.Container');
+    const spy = jest.spyOn(RNTextInput.prototype as unknown as { focus: () => void }, 'focus');
 
-    fireEvent.press(container);
-    waitFor(() => expect(spy).toHaveBeenCalled());
+    await fireEvent.press(container);
+    expect(spy).toHaveBeenCalled();
   });
 });

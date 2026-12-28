@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react-native';
 import { boolean, number, select, text } from '@storybook/addon-knobs';
 
 import { OutlineButton } from '..';
-import { buttonColorOptions, sizeOptions } from '@root/storybook/options';
+import { buttonColorOptions, sizeOptions } from '../../../../storybook/options';
 
 storiesOf('Buttons', module).add('OutlineButton', () => (
   <OutlineButton

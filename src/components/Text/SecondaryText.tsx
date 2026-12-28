@@ -1,7 +1,7 @@
 import React from 'react';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { lato, latoBold } from '@tokens/fonts';
+import { lato, latoBold } from '../../tokens/fonts';
 import { BaseTextProps } from './types';
 import BaseText from './BaseText';
 

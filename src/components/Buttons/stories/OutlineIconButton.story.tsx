@@ -4,7 +4,7 @@ import { boolean, number, select } from '@storybook/addon-knobs';
 
 import { OutlineIconButton } from '..';
 
-import { sizeOptions, buttonColorOptions, iconOptions } from '@root/storybook/options';
+import { sizeOptions, buttonColorOptions, iconOptions } from '../../../../storybook/options';
 
 storiesOf('Buttons', module).add('OutlineIconButton', () => (
   <OutlineIconButton

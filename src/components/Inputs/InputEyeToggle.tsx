@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
-import { EyeClosedIcon, EyeOpenIcon } from '@components/Icons';
+import { EyeClosedIcon, EyeOpenIcon } from '../Icons';
 import { getInputBorderColor } from './utils';
 
 interface InputEyeToggleProps {

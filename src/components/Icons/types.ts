@@ -1,5 +1,5 @@
 import { Colors } from '@magnetis/astro-galaxy-tokens';
-import { GradientID } from '@tokens/gradients';
+import { GradientID } from '../../tokens/gradients';
 
 import type { GestureResponderEvent } from 'react-native';
 import type { SvgProps } from 'react-native-svg';

@@ -4,7 +4,7 @@ import { storiesOf } from '@storybook/react-native';
 import { boolean, select, text } from '@storybook/addon-knobs';
 
 import { IconLinkButton } from '..';
-import { iconButtonPositionOptions, iconOptions, sizeOptions } from '@root/storybook/options';
+import { iconButtonPositionOptions, iconOptions, sizeOptions } from '../../../../storybook/options';
 
 storiesOf('Buttons', module).add('IconLinkButton', () => (
   <View style={{ backgroundColor: 'black', justifyContent: 'center', alignItems: 'center', flex: 1 }}>

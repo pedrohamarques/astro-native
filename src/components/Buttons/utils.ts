@@ -1,9 +1,11 @@
+import type { ComponentType } from 'react';
+import type { IconProps } from '../Icons/types';
 import { ReactElement } from 'react';
 import { Colors, colors } from '@magnetis/astro-galaxy-tokens';
 
 import { ButtonColor, ButtonSize } from './types';
-import * as icons from '@components/Icons';
-import { getFontSize } from '@tokens/utils';
+import * as icons from '../Icons';
+import { getFontSize } from '../../tokens/utils';
 import {
   PrimaryTextLarge,
   PrimaryTextMedium,
@@ -13,7 +15,7 @@ import {
   SecondaryTextMedium,
   SecondaryTextSmall,
   SecondaryTextVerySmall,
-} from '@components/Text';
+} from '../Text';
 
 interface getPropertiesOptionsParam {
   noHorizontalPadding: boolean;
@@ -137,11 +139,11 @@ export function getButtonSecondaryColor(color: ButtonColor): Colors[keyof Colors
  * Recovers Icon component based on iconName
  * @param _iconName Valid **IconID**
  */
-export function getIcon(_iconName: string) {
+export function getIcon(_iconName: string): ComponentType<IconProps> {
   const iconName = `${_iconName}Icon`;
 
   if (Object.keys(icons).includes(iconName)) {
-    return (icons as { [key: string]: Function })[iconName];
+    return (icons as unknown as { [key: string]: ComponentType<IconProps> })[iconName];
   }
 
   return () => null;

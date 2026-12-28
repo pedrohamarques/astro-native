@@ -4,7 +4,7 @@ import { boolean, select } from '@storybook/addon-knobs';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import { PrimaryTextVerySmall, PrimaryTextSmall, PrimaryTextMedium, PrimaryTextLarge } from '..';
-import { colorOptions } from '@root/storybook/options';
+import { colorOptions } from '../../../../storybook/options';
 
 const primaryTextStories = storiesOf('Primary Text', module);
 

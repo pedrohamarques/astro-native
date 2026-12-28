@@ -8,7 +8,6 @@
 - [Committing](#committing)
 - [Opening a PR](#opening-a-pr)
 - [Releases](#releases)
-- [Troubleshooting](#troubleshooting)
 
 ## Standards
 
@@ -16,7 +15,9 @@ _The key words “MUST”, “MUST NOT”, “SHOULD”, “RECOMMENDED” and �
 
 ### Setup
 
-Use Node.js 24 (see `.nvmrc`) and Yarn 1. Run `yarn install`, which also installs the Git hooks.
+Use Node.js 24 (see `.nvmrc`). Run `npm install`, which also installs the Git hooks.
+
+Run the example app with `npm run example start`.
 
 ### Branch Naming
 
@@ -80,23 +81,17 @@ feat(Buttons): implement GhostButton
 
 ### Committing
 
-You can run `yarn cz` to build the commit message interactively. CommitLint checks the message either way.
+You can run `npx cz` to build the commit message interactively. CommitLint checks the message either way.
 
 ### Opening a PR
 
 Pull requests target `main` of [pedrohamarques/astro-native](https://github.com/pedrohamarques/astro-native). Before opening one:
 
-- run `yarn lint`, `yarn tsc --noEmit` and `yarn test`;
-- add or update tests and Storybook stories for changed behavior.
+- run `npm run lint`, `npm run typecheck` and `npm test`;
+- add or update tests for changed behavior, and show new components in the example app.
 
 Each phase of the [action plan](../ACTION_PLAN.md) has its own branch and pull request.
 
 ### Releases
 
 Releases are paused until the release phase of the [action plan](../ACTION_PLAN.md), which adds Changesets and npm trusted publishing. Do not publish a GitHub release before then.
-
-### Troubleshooting
-
-#### Running Storybook on Android physical device
-
-To use a physical Android device, run `adb reverse tcp:7007 tcp:7007` so that it can reach the Storybook server.

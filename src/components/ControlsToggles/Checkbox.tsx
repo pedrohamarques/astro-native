@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { SecondaryTextMedium } from '@components/Text';
-import useDidMount from '@hooks/useDidMount';
+import { SecondaryTextMedium } from '../Text';
+import useDidMount from '../../hooks/useDidMount';
 
 interface CheckboxProps {
   /** Text to be rendered aside checkbox */

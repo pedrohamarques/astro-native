@@ -24,8 +24,8 @@ describe('BaseButton', () => {
     jest.clearAllMocks();
   });
 
-  it('renders correctly with default props', () => {
-    const { getByTestId } = render(
+  it('renders correctly with default props', async () => {
+    const { getByTestId } = await render(
       <BaseButton {...props} testOnly_pressed>
         <ButtonText />
       </BaseButton>
@@ -47,8 +47,8 @@ describe('BaseButton', () => {
     );
   });
 
-  it('has no interaction when disabled is true', () => {
-    const { getByTestId } = render(
+  it('has no interaction when disabled is true', async () => {
+    const { getByTestId } = await render(
       <BaseButton {...props} disabled>
         <ButtonText />
       </BaseButton>
@@ -57,8 +57,8 @@ describe('BaseButton', () => {
     expect(getByTestId('BaseButton')).toBeDisabled();
   });
 
-  it('has no interaction when loading is true', () => {
-    const { getByTestId } = render(
+  it('has no interaction when loading is true', async () => {
+    const { getByTestId } = await render(
       <BaseButton {...props} loading>
         <ButtonText />
       </BaseButton>
@@ -67,8 +67,8 @@ describe('BaseButton', () => {
     expect(getByTestId('BaseButton')).toBeDisabled();
   });
 
-  it('renders correctly when loading is true', () => {
-    const { getByTestId } = render(
+  it('renders correctly when loading is true', async () => {
+    const { getByTestId } = await render(
       <BaseButton {...props} loading>
         <ButtonText />
       </BaseButton>
@@ -90,8 +90,8 @@ describe('BaseButton', () => {
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.space100);
   });
 
-  it('has width of 100% when fill is true', () => {
-    const { getByTestId } = render(
+  it('has width of 100% when fill is true', async () => {
+    const { getByTestId } = await render(
       <BaseButton {...props} fill>
         <ButtonText />
       </BaseButton>
@@ -102,8 +102,8 @@ describe('BaseButton', () => {
     expect(baseButtonStyle.width).toEqual('100%');
   });
 
-  it('should renders with custom opacity when receive opacity prop', () => {
-    const { getByTestId } = render(
+  it('should renders with custom opacity when receive opacity prop', async () => {
+    const { getByTestId } = await render(
       <BaseButton {...props} opacity={0.3} testOnly_pressed>
         <ButtonText />
       </BaseButton>
@@ -112,15 +112,15 @@ describe('BaseButton', () => {
     expect(getByTestId('BaseButton')).toHaveStyle({ opacity: 0.3 });
   });
 
-  it('has min hit slop 50X48 when button width and height is small', () => {
-    const { getByTestId } = render(
+  it('has min hit slop 50X48 when button width and height is small', async () => {
+    const { getByTestId } = await render(
       <BaseButton {...props} fill>
         <ButtonText />
       </BaseButton>
     );
 
     const baseButton = getByTestId('BaseButton');
-    act(() => {
+    await act(() => {
       baseButton.props.onLayout({
         nativeEvent: {
           layout: {
@@ -139,15 +139,15 @@ describe('BaseButton', () => {
     });
   });
 
-  it('has min hit slop 48X48 when button width is small', () => {
-    const { getByTestId } = render(
+  it('has min hit slop 48X48 when button width is small', async () => {
+    const { getByTestId } = await render(
       <BaseButton {...props} fill>
         <ButtonText />
       </BaseButton>
     );
 
     const baseButton = getByTestId('BaseButton');
-    act(() => {
+    await act(() => {
       baseButton.props.onLayout({
         nativeEvent: {
           layout: {
@@ -166,15 +166,15 @@ describe('BaseButton', () => {
     });
   });
 
-  it('has min hit slop 48X50 when button height is small', () => {
-    const { getByTestId } = render(
+  it('has min hit slop 48X50 when button height is small', async () => {
+    const { getByTestId } = await render(
       <BaseButton {...props} fill>
         <ButtonText />
       </BaseButton>
     );
 
     const baseButton = getByTestId('BaseButton');
-    act(() => {
+    await act(() => {
       baseButton.props.onLayout({
         nativeEvent: {
           layout: {
@@ -193,15 +193,15 @@ describe('BaseButton', () => {
     });
   });
 
-  it('has min hit slop 60X50 when button height is bigger then minimum', () => {
-    const { getByTestId } = render(
+  it('has min hit slop 60X50 when button height is bigger then minimum', async () => {
+    const { getByTestId } = await render(
       <BaseButton {...props} fill>
         <ButtonText />
       </BaseButton>
     );
 
     const baseButton = getByTestId('BaseButton');
-    act(() => {
+    await act(() => {
       baseButton.props.onLayout({
         nativeEvent: {
           layout: {
@@ -212,23 +212,18 @@ describe('BaseButton', () => {
       });
     });
 
-    expect(baseButton.props.hitSlop).toStrictEqual({
-      top: 0,
-      bottom: 0,
-      left: 0,
-      right: 0,
-    });
+    expect(baseButton.props.hitSlop).toBe(0);
   });
 
-  it('has hit slop passed when button width and height is small, but hit slop prop has been passed', () => {
-    const { getByTestId } = render(
+  it('has hit slop passed when button width and height is small, but hit slop prop has been passed', async () => {
+    const { getByTestId } = await render(
       <BaseButton {...props} fill hitSlop={0}>
         <ButtonText />
       </BaseButton>
     );
 
     const baseButton = getByTestId('BaseButton');
-    act(() => {
+    await act(() => {
       baseButton.props.onLayout({
         nativeEvent: {
           layout: {
@@ -239,19 +234,19 @@ describe('BaseButton', () => {
       });
     });
 
-    expect(baseButton.props.hitSlop).toStrictEqual({ bottom: 0, left: 0, right: 0, top: 0 });
+    expect(baseButton.props.hitSlop).toBe(0);
   });
 
-  it('has onLayout called if user set this prop', () => {
+  it('has onLayout called if user set this prop', async () => {
     const onLayout = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = await render(
       <BaseButton {...props} fill onLayout={onLayout}>
         <ButtonText />
       </BaseButton>
     );
 
     const baseButton = getByTestId('BaseButton');
-    act(() => {
+    await act(() => {
       baseButton.props.onLayout({
         nativeEvent: {
           layout: {
@@ -262,7 +257,7 @@ describe('BaseButton', () => {
       });
     });
 
-    expect(onLayout).toBeCalledTimes(1);
+    expect(onLayout).toHaveBeenCalledTimes(1);
     expect(baseButton.props.hitSlop).toStrictEqual({
       top: 14,
       bottom: 14,

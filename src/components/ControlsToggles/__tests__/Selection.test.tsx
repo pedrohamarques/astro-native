@@ -29,14 +29,15 @@ const props = {
 };
 
 describe('Selection', () => {
-  it('renders correctly with default props', () => {
-    const { getByTestId, getByText } = render(<Selection {...props} />);
+  it('renders correctly with default props', async () => {
+    const { getByTestId, getByText } = await render(<Selection {...props} />);
 
     // Check Container styles
     expect(getByTestId('Selection').props.style).toEqual(
       expect.objectContaining({
         width: '100%',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
         padding: 4,
       })
     );
@@ -46,7 +47,8 @@ describe('Selection', () => {
       expect.objectContaining({
         alignItems: 'center',
         borderRadius: 8,
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
         flexDirection: 'row',
         justifyContent: 'center',
         marginVertical: 10,
@@ -129,8 +131,8 @@ describe('Selection', () => {
     );
   });
 
-  it('renders correctly when backgroundColor and activeItemColor are not passed', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when backgroundColor and activeItemColor are not passed', async () => {
+    const { getByTestId, getByText } = await render(
       <Selection
         items={props.items}
         onChange={props.onChange}
@@ -144,7 +146,8 @@ describe('Selection', () => {
     expect(getByTestId('Selection').props.style).toEqual(
       expect.objectContaining({
         width: '100%',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
         padding: 4,
       })
     );
@@ -157,7 +160,8 @@ describe('Selection', () => {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
       })
     );
 
@@ -175,14 +179,14 @@ describe('Selection', () => {
     );
   });
 
-  it('renders icon aside when option has it', () => {
-    const { queryByTestId } = render(<Selection {...props} />);
+  it('renders icon aside when option has it', async () => {
+    const { queryByTestId } = await render(<Selection {...props} />);
 
     expect(queryByTestId('Selection.Item.Icon-item-1')).not.toBeNull();
   });
 
-  it('changes color of active items', () => {
-    const { getByTestId, getByText } = render(<Selection {...props} />);
+  it('changes color of active items', async () => {
+    const { getByTestId, getByText } = await render(<Selection {...props} />);
 
     expect(getByTestId('Selection.Item.Pressable-item-1').props.style[1]).toEqual(
       expect.objectContaining({
@@ -195,7 +199,7 @@ describe('Selection', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Selection.Item.Pressable-item-2'));
+    await fireEvent.press(getByTestId('Selection.Item.Pressable-item-2'));
     expect(getByTestId('Selection.Item.Pressable-item-2').props.style[1]).toEqual(
       expect.objectContaining({
         backgroundColor: colors.mars500,
@@ -207,7 +211,7 @@ describe('Selection', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Selection.Item.Pressable-item-3'));
+    await fireEvent.press(getByTestId('Selection.Item.Pressable-item-3'));
     expect(getByTestId('Selection.Item.Pressable-item-3').props.style[1]).toEqual(
       expect.objectContaining({
         backgroundColor: colors.moon100,
@@ -219,7 +223,7 @@ describe('Selection', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Selection.Item.Pressable-item-4'));
+    await fireEvent.press(getByTestId('Selection.Item.Pressable-item-4'));
     expect(getByTestId('Selection.Item.Pressable-item-4').props.style[1]).toEqual(
       expect.objectContaining({
         backgroundColor: colors.venus500,
@@ -231,7 +235,7 @@ describe('Selection', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Selection.Item.Pressable-item-5'));
+    await fireEvent.press(getByTestId('Selection.Item.Pressable-item-5'));
     expect(getByTestId('Selection.Item.Pressable-item-5').props.style[1]).toEqual(
       expect.objectContaining({
         backgroundColor: colors.uranus500,
@@ -243,7 +247,7 @@ describe('Selection', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Selection.Item.Pressable-item-6'));
+    await fireEvent.press(getByTestId('Selection.Item.Pressable-item-6'));
     expect(getByTestId('Selection.Item.Pressable-item-6').props.style[1]).toEqual(
       expect.objectContaining({
         backgroundColor: colors.uranus500,
@@ -256,8 +260,8 @@ describe('Selection', () => {
     );
   });
 
-  it('renders correctly in every size', () => {
-    const { getByTestId, getByText, update } = render(<Selection size="very-small" {...props} />);
+  it('renders correctly in every size', async () => {
+    const { getByTestId, getByText, rerender } = await render(<Selection size="very-small" {...props} />);
 
     expect(getByTestId('Selection.Item.Pressable-item-1').props.style[1]).toEqual(
       expect.objectContaining({
@@ -276,7 +280,7 @@ describe('Selection', () => {
       })
     );
 
-    update(<Selection {...props} size="small" />);
+    await rerender(<Selection {...props} size="small" />);
     expect(getByTestId('Selection.Item.Pressable-item-1').props.style[1]).toEqual(
       expect.objectContaining({
         paddingHorizontal: 14 * 1.5,
@@ -294,7 +298,7 @@ describe('Selection', () => {
       })
     );
 
-    update(<Selection {...props} size="medium" />);
+    await rerender(<Selection {...props} size="medium" />);
     expect(getByTestId('Selection.Item.Pressable-item-1').props.style[1]).toEqual(
       expect.objectContaining({
         paddingHorizontal: 16 * 1.5,
@@ -312,7 +316,7 @@ describe('Selection', () => {
       })
     );
 
-    update(<Selection {...props} size="large" />);
+    await rerender(<Selection {...props} size="large" />);
     expect(getByTestId('Selection.Item.Pressable-item-1').props.style[1]).toEqual(
       expect.objectContaining({
         paddingHorizontal: 24 * 1.5,
@@ -331,14 +335,15 @@ describe('Selection', () => {
     );
   });
 
-  it('renders correctly when disabled is true', () => {
-    const { getByTestId, getByText } = render(<Selection disabled {...props} />);
+  it('renders correctly when disabled is true', async () => {
+    const { getByTestId, getByText } = await render(<Selection disabled {...props} />);
 
     // Check ScrolView styles
     expect(getByTestId('Selection').props.style).toEqual(
       expect.objectContaining({
         width: '100%',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
         padding: 4,
       })
     );
@@ -353,7 +358,8 @@ describe('Selection', () => {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
       })
     );
 
@@ -431,31 +437,31 @@ describe('Selection', () => {
     );
   });
 
-  it('does not call onChange if item is already selected', () => {
-    const { getByTestId } = render(<Selection {...props} />);
+  it('does not call onChange if item is already selected', async () => {
+    const { getByTestId } = await render(<Selection {...props} />);
 
-    fireEvent.press(getByTestId('Selection.Item.Pressable-item-1'));
+    await fireEvent.press(getByTestId('Selection.Item.Pressable-item-1'));
     expect(onChange).toHaveBeenCalledTimes(0);
   });
 
-  it('does not call onChange if item is disabled', () => {
-    const { getByTestId } = render(<Selection {...props} />);
+  it('does not call onChange if item is disabled', async () => {
+    const { getByTestId } = await render(<Selection {...props} />);
 
-    fireEvent.press(getByTestId('Selection.Item.Pressable-item-3'));
+    await fireEvent.press(getByTestId('Selection.Item.Pressable-item-3'));
     expect(onChange).toHaveBeenCalledTimes(0);
   });
 
-  it('does not call onChange when tab is disabled', () => {
-    const { getByTestId } = render(<Selection disabled {...props} />);
+  it('does not call onChange when tab is disabled', async () => {
+    const { getByTestId } = await render(<Selection disabled {...props} />);
 
-    fireEvent.press(getByTestId('Selection.Item.Pressable-item-3'));
+    await fireEvent.press(getByTestId('Selection.Item.Pressable-item-3'));
     expect(onChange).toHaveBeenCalledTimes(0);
   });
 
-  it('calls onChange with pressed item value', () => {
-    const { getByTestId } = render(<Selection {...props} />);
+  it('calls onChange with pressed item value', async () => {
+    const { getByTestId } = await render(<Selection {...props} />);
 
-    fireEvent.press(getByTestId('Selection.Item.Pressable-item-2'));
+    await fireEvent.press(getByTestId('Selection.Item.Pressable-item-2'));
     expect(onChange).toHaveBeenCalledWith('item-2');
   });
 });

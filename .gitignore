@@ -6,7 +6,6 @@ node_modules
 *.log
 .nvm
 /bots/node_modules/
-package-lock.json
 
 # OS X
 .DS_Store
@@ -97,3 +96,10 @@ coverage/
 
 # rnuc
 rnuc.* 
+
+# Expo
+.expo/
+example/dist/
+example/android/
+example/ios/
+example/expo-env.d.ts

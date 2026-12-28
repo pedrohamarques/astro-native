@@ -4,8 +4,8 @@ import { render } from '@testing-library/react-native';
 import InputStatusIcon from '../InputStatusIcon';
 
 describe('InputStatusIcon', () => {
-  it('renders AlertIcon when hasError is true', () => {
-    const { getByTestId, queryByTestId } = render(<InputStatusIcon hasError isValidated={false} large={false} />);
+  it('renders AlertIcon when hasError is true', async () => {
+    const { getByTestId, queryByTestId } = await render(<InputStatusIcon hasError isValidated={false} large={false} />);
 
     expect(getByTestId('InputStatusIcon.Error').props.style[0]).toEqual(
       expect.objectContaining({ position: 'absolute', right: 16 })
@@ -14,8 +14,8 @@ describe('InputStatusIcon', () => {
     expect(queryByTestId('InputStatusIcon.Validated')).toBeNull();
   });
 
-  it('renders CircleCheckIcon when hasError is false and isValidated is true', () => {
-    const { getByTestId, queryByTestId } = render(<InputStatusIcon hasError={false} isValidated large={false} />);
+  it('renders CircleCheckIcon when hasError is false and isValidated is true', async () => {
+    const { getByTestId, queryByTestId } = await render(<InputStatusIcon hasError={false} isValidated large={false} />);
 
     expect(getByTestId('InputStatusIcon.Validated').props.style[0]).toEqual(
       expect.objectContaining({ position: 'absolute', right: 16 })
@@ -24,8 +24,8 @@ describe('InputStatusIcon', () => {
     expect(queryByTestId('InputStatusIcon.Error')).toBeNull();
   });
 
-  it('renders AlertIcon when hasError and large are true', () => {
-    const { getByTestId, queryByTestId } = render(<InputStatusIcon hasError isValidated={false} large />);
+  it('renders AlertIcon when hasError and large are true', async () => {
+    const { getByTestId, queryByTestId } = await render(<InputStatusIcon hasError isValidated={false} large />);
 
     expect(getByTestId('InputStatusIcon.Error').props.style[0]).toEqual(
       expect.objectContaining({ position: 'absolute', right: 16 })
@@ -34,8 +34,8 @@ describe('InputStatusIcon', () => {
     expect(queryByTestId('InputStatusIcon.Validated')).toBeNull();
   });
 
-  it('renders CircleCheckIcon when hasError is false and isValidated and large are true', () => {
-    const { getByTestId, queryByTestId } = render(<InputStatusIcon hasError={false} isValidated large />);
+  it('renders CircleCheckIcon when hasError is false and isValidated and large are true', async () => {
+    const { getByTestId, queryByTestId } = await render(<InputStatusIcon hasError={false} isValidated large />);
 
     expect(getByTestId('InputStatusIcon.Validated').props.style[0]).toEqual(
       expect.objectContaining({ position: 'absolute', right: 16 })
@@ -44,8 +44,8 @@ describe('InputStatusIcon', () => {
     expect(queryByTestId('InputStatusIcon.Error')).toBeNull();
   });
 
-  it('renders nothing when hasError and isValidated are false', () => {
-    const { queryByTestId } = render(<InputStatusIcon hasError={false} isValidated={false} large={false} />);
+  it('renders nothing when hasError and isValidated are false', async () => {
+    const { queryByTestId } = await render(<InputStatusIcon hasError={false} isValidated={false} large={false} />);
 
     expect(queryByTestId('InputStatusIcon.Error')).toBeNull();
     expect(queryByTestId('InputStatusIcon.Validated')).toBeNull();

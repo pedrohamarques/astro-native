@@ -4,7 +4,7 @@ import { select } from '@storybook/addon-knobs';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import { TitleSmall, TitleMedium, TitleLarge } from '..';
-import { colorOptions } from '@root/storybook/options';
+import { colorOptions } from '../../../../storybook/options';
 
 const titleStories = storiesOf('Title', module);
 

@@ -1,4 +1,4 @@
-import { GradientID } from '@tokens/gradients';
+import { GradientID } from '../../tokens/gradients';
 
 interface getFillParams {
   gradient?: GradientID;

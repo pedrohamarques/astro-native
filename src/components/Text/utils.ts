@@ -1,4 +1,4 @@
-import { Size } from '@tokens/sizes';
+import { Size } from '../../tokens/sizes';
 import { SecondaryTextLarge, SecondaryTextMedium, SecondaryTextSmall, SecondaryTextVerySmall } from './SecondaryText';
 
 /**

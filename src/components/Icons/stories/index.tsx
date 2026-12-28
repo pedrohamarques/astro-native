@@ -4,7 +4,7 @@ import { storiesOf } from '@storybook/react-native';
 import { select, number } from '@storybook/addon-knobs';
 
 import { colors } from '@magnetis/astro-galaxy-tokens';
-import { colorOptions, gradientOptions } from '@root/storybook/options';
+import { colorOptions, gradientOptions } from '../../../../storybook/options';
 
 import * as icons from '..';
 

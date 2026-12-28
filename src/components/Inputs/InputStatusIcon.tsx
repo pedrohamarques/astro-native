@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { AlertIcon, CircleCheckIcon } from '@components/Icons';
+import { AlertIcon, CircleCheckIcon } from '../Icons';
 
 interface InputStatusIconProps {
   hasError: boolean;

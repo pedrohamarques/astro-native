@@ -4,8 +4,8 @@ import type { Colors } from '@magnetis/astro-galaxy-tokens';
 
 import { getLineHeight } from './utils';
 import { ButtonSize } from './types';
-import { poppinsSemiBold } from '@tokens/fonts';
-import { getFontSize } from '@tokens/utils';
+import { poppinsSemiBold } from '../../tokens/fonts';
+import { getFontSize } from '../../tokens/utils';
 
 interface BaseButtonTextProps extends TextProps {
   size?: ButtonSize;

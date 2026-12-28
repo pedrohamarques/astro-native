@@ -11,8 +11,8 @@ describe('Slider', () => {
     jest.clearAllMocks();
   });
 
-  it('renders correctly with default props', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly with default props', async () => {
+    const { getByTestId, getByText } = await render(
       <Slider onValueChange={mockOnValueChange} label="Deadline" minimumValue={1} maximumValue={10} />
     );
 
@@ -33,8 +33,8 @@ describe('Slider', () => {
     );
   });
 
-  it('renders correctly with unit as string', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly with unit as string', async () => {
+    const { getByTestId, getByText } = await render(
       <Slider unit="days" onValueChange={mockOnValueChange} label="Deadline" minimumValue={1} maximumValue={10} />
     );
 
@@ -55,8 +55,8 @@ describe('Slider', () => {
     );
   });
 
-  it('renders correctly when fullFill is true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when fullFill is true', async () => {
+    const { getByTestId, getByText } = await render(
       <Slider
         fullFill
         onValueChange={mockOnValueChange}
@@ -97,8 +97,8 @@ describe('Slider', () => {
     );
   });
 
-  it('renders correctly when disabled is true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when disabled is true', async () => {
+    const { getByTestId, getByText } = await render(
       <Slider
         disabled
         fullFill
@@ -128,8 +128,8 @@ describe('Slider', () => {
     );
   });
 
-  it('changes value label on value change', () => {
-    const { queryByText, getByTestId, getByText } = render(
+  it('changes value label on value change', async () => {
+    const { queryByText, getByTestId, getByText } = await render(
       <Slider
         testID="Slider"
         fullFill
@@ -143,14 +143,14 @@ describe('Slider', () => {
 
     expect(getByText('1 day')).toBeTruthy();
 
-    fireEvent(getByTestId('Slider'), 'onChange', { nativeEvent: { value: 5 } });
+    await fireEvent(getByTestId('Slider'), 'onChange', { nativeEvent: { value: 5 } });
 
     expect(queryByText('1 day')).toBeNull();
     expect(getByText('5 days')).toBeTruthy();
   });
 
-  it('changes value label on sliding complete and calls mockOnValueChange', () => {
-    const { queryByText, getByTestId, getByText } = render(
+  it('changes value label on sliding complete and calls mockOnValueChange', async () => {
+    const { queryByText, getByTestId, getByText } = await render(
       <Slider
         testID="Slider"
         fullFill
@@ -164,7 +164,7 @@ describe('Slider', () => {
 
     expect(getByText('1 day')).toBeTruthy();
 
-    fireEvent(getByTestId('Slider'), 'onSlidingComplete', 6);
+    await fireEvent(getByTestId('Slider'), 'onSlidingComplete', 6);
 
     expect(mockOnValueChange).toHaveBeenCalledWith(6);
 
@@ -172,8 +172,8 @@ describe('Slider', () => {
     expect(getByText('6 days')).toBeTruthy();
   });
 
-  it('renders correctly without header', () => {
-    const { queryByText } = render(
+  it('renders correctly without header', async () => {
+    const { queryByText } = await render(
       <Slider
         unit={{ singular: 'day', plural: 'days' }}
         hideHeader
@@ -188,8 +188,8 @@ describe('Slider', () => {
     expect(queryByText('Deadline')).toBeNull();
   });
 
-  it('renders correctly without label', () => {
-    const { getByText, queryByA11yLabel } = render(
+  it('renders correctly without label', async () => {
+    const { getByText, queryByLabelText } = await render(
       <Slider
         unit={{ singular: 'day', plural: 'days' }}
         onValueChange={mockOnValueChange}
@@ -199,12 +199,12 @@ describe('Slider', () => {
     );
 
     expect(getByText('1 day')).toBeDefined();
-    expect(queryByA11yLabel('tipo de valor')).toBeNull();
+    expect(queryByLabelText('tipo de valor')).toBeNull();
   });
 
-  it('calls function mockHandleOnSlidingComplete when a slide/scroll is executed and prop onSlidingComplete is valid', () => {
+  it('calls function mockHandleOnSlidingComplete when a slide/scroll is executed and prop onSlidingComplete is valid', async () => {
     const mockHandleOnSlidingComplete = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = await render(
       <Slider
         testID="Slider"
         fullFill
@@ -216,7 +216,7 @@ describe('Slider', () => {
         unit={{ singular: 'day', plural: 'days' }}
       />
     );
-    fireEvent(getByTestId('Slider'), 'onSlidingComplete', 9);
+    await fireEvent(getByTestId('Slider'), 'onSlidingComplete', 9);
 
     expect(mockHandleOnSlidingComplete).toHaveBeenCalledTimes(1);
     expect(mockHandleOnSlidingComplete).toHaveBeenCalledWith(9);
