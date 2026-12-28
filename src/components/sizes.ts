@@ -1,25 +1,31 @@
 import { textStyles } from '@pedrohalmeida/astro-tokens/native';
 
+import type { TextVariant } from './Text/Text';
+
 export type Size = 'very-small' | 'small' | 'medium' | 'large';
 
-const regularTextStyles = {
-  'very-small': textStyles.caption,
-  small: textStyles.bodySmall,
-  medium: textStyles.bodyMedium,
-  large: textStyles.bodyExtraLarge,
-};
+const regularVariants = {
+  'very-small': 'caption',
+  small: 'bodySmall',
+  medium: 'bodyMedium',
+  large: 'bodyExtraLarge',
+} as const satisfies Record<Size, TextVariant>;
 
-const strongTextStyles = {
-  'very-small': textStyles.captionStrong,
-  small: textStyles.bodySmallStrong,
-  medium: textStyles.bodyMediumStrong,
-  large: textStyles.headingMedium,
-};
+const strongVariants = {
+  'very-small': 'captionStrong',
+  small: 'bodySmallStrong',
+  medium: 'bodyMediumStrong',
+  large: 'headingMedium',
+} as const satisfies Record<Size, TextVariant>;
 
-export function getTextStyle(size: Size, { strong = false }: { strong?: boolean } = {}) {
-  return (strong ? strongTextStyles : regularTextStyles)[size];
+export function getTextVariant(size: Size, { strong = false }: { strong?: boolean } = {}): TextVariant {
+  return (strong ? strongVariants : regularVariants)[size];
+}
+
+export function getTextStyle(size: Size, options: { strong?: boolean } = {}) {
+  return textStyles[getTextVariant(size, options)];
 }
 
 export function getFontSize(size: Size): number {
-  return regularTextStyles[size].fontSize;
+  return getTextStyle(size).fontSize;
 }

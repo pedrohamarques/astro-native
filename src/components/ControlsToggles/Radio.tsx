@@ -3,7 +3,7 @@ import { StyleSheet, View, Pressable } from 'react-native';
 import type { GestureResponderEvent, PressableProps, StyleProp, ViewStyle } from 'react-native';
 
 import useControllableState from '../../hooks/useControllableState';
-import { SecondaryTextMedium } from '../Text';
+import Text from '../Text/Text';
 import { useTheme } from '../../theme';
 import { getWebFocusStyle, getWebKeyProps, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
 
@@ -81,7 +81,7 @@ function Radio({
           },
         ]}
       />
-      <SecondaryTextMedium color={disabled ? theme.text.disabled : theme.text.primary}>{label}</SecondaryTextMedium>
+      <Text color={disabled ? theme.text.disabled : theme.text.primary}>{label}</Text>
     </Pressable>
   );
 }

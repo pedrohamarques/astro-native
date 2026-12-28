@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { ColorValue, GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
 import useControllableState from '../../hooks/useControllableState';
-import { SecondaryTextMedium } from '../Text';
+import Text from '../Text/Text';
 import { useTheme } from '../../theme';
 import { getWebFocusStyle, getWebKeyProps, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
 
@@ -85,7 +85,7 @@ function Checkbox({
       <View testID="Checkbox.Box" style={[styles.box, { borderColor, backgroundColor }]}>
         {checked && <Mark color={markColor} />}
       </View>
-      <SecondaryTextMedium color={disabled ? theme.text.disabled : theme.text.primary}>{label}</SecondaryTextMedium>
+      <Text color={disabled ? theme.text.disabled : theme.text.primary}>{label}</Text>
     </Pressable>
   );
 }

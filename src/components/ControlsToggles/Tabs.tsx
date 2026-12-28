@@ -5,8 +5,8 @@ import type { ColorValue, GestureResponderEvent, StyleProp, ViewStyle } from 're
 import type { IconProps } from '../Icons/types';
 import useControllableState from '../../hooks/useControllableState';
 import useRovingFocus from '../../hooks/useRovingFocus';
-import { getSecondaryTextFromSize } from '../Text/utils';
-import { getFontSize } from '../sizes';
+import Text from '../Text/Text';
+import { getFontSize, getTextVariant } from '../sizes';
 import type { Size } from '../sizes';
 import { useTheme } from '../../theme';
 import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
@@ -89,7 +89,6 @@ function Tabs({
   alignment = 'left',
 }: TabsProps) {
   const theme = useTheme();
-  const TextComponent = getSecondaryTextFromSize(size);
   const [selected, setSelected] = useControllableState(value, defaultValue ?? items[0]?.value);
 
   const textColor = textColorProp ?? theme.text.primary;
@@ -165,9 +164,9 @@ function Tabs({
             disabled={itemDisabled}
           >
             {Icon && <Icon testID={`Tabs.Item.Icon-${item.value}`} color={color} size={iconSize} />}
-            <TextComponent style={{ marginStart: Icon ? 8 : 0 }} color={color}>
+            <Text variant={getTextVariant(size)} style={{ marginStart: Icon ? 8 : 0 }} color={color} align="center">
               {item.label}
-            </TextComponent>
+            </Text>
           </Pressable>
         );
       })}

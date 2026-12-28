@@ -34,6 +34,7 @@ function InputLabel({
   const expandLabel = !disableAnimation && !hasFocus && isEmpty;
   const labelAnim = useRef(new Animated.Value(getLabelPosition({ expandLabel, large }))).current;
 
+  // Not the library's `Text`: the label grows and shrinks, so it cannot take the line height of a variant.
   const computedTextStyles = {
     fontSize: getInputLabelFontSize({ expandLabel, large, baseSize }),
     color: getInputLabelColor(theme, { disabled, hasError, validated, hasFocus }),
