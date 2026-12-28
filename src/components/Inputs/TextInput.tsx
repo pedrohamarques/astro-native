@@ -88,7 +88,7 @@ function TextInput({
   }
 
   return (
-    <View testID="TextInput" style={[styles.wrapper, style]}>
+    <View testID="TextInput" style={style}>
       <View>
         <View testID="TextInput.Container" style={[styles.container, computedContainerStyles]}>
           <InputLabel
@@ -138,7 +138,6 @@ function TextInput({
 }
 
 const styles = StyleSheet.create({
-  wrapper: { paddingBottom: 12 },
   container: {
     borderWidth: borders[1],
     borderRadius: radius[8],

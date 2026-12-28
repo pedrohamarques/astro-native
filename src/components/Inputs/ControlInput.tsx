@@ -138,7 +138,7 @@ function ControlInput({
   ];
 
   return (
-    <View testID="ControlInput" style={[styles.wrapper, style]}>
+    <View testID="ControlInput" style={style}>
       <View>
         <Pressable
           testID="ControlInput.Container"
@@ -210,7 +210,6 @@ function ControlInput({
 }
 
 const styles = StyleSheet.create({
-  wrapper: { paddingBottom: 22 },
   container: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -315,3 +315,38 @@ describe('web', () => {
     expect(style(getByRole('button')).minHeight).toBe(48);
   });
 });
+
+describe('spacing', () => {
+  it('no component adds space around itself', async () => {
+    const items = [{ label: 'One', value: 'one' }];
+    const { getByTestId } = await render(
+      <>
+        <Button testID="button">Go</Button>
+        <TextInput label="a" />
+        <TextAreaInput label="b" />
+        <MaskedInput label="c" placeholder="" />
+        <ControlInput label="d" step={1} />
+        <RadioGroup options={items} />
+        <Selection items={items} />
+        <Tabs items={items} />
+      </>
+    );
+    const roots = [
+      'button',
+      'TextInput',
+      'TextAreaInput',
+      'MaskedInput',
+      'ControlInput',
+      'RadioGroup',
+      'Selection',
+      'Tabs',
+    ];
+
+    for (const testID of roots) {
+      // A button's padding is inside its box.
+      const outer = testID === 'button' ? /^margin/ : /^(margin|padding)/;
+      const spacing = Object.keys(style(getByTestId(testID)) ?? {}).filter((key) => outer.test(key));
+      expect([testID, spacing]).toEqual([testID, []]);
+    }
+  });
+});

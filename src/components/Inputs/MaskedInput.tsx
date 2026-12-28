@@ -75,7 +75,7 @@ function MaskedInput({
   };
 
   return (
-    <View testID="MaskedInput" style={[styles.wrapper, style]}>
+    <View testID="MaskedInput" style={style}>
       <Pressable
         testID="MaskedInput.Container"
         // The input is the accessible element. This only widens the area that focuses it.
@@ -119,7 +119,6 @@ function MaskedInput({
 }
 
 const styles = StyleSheet.create({
-  wrapper: { paddingBottom: 12 },
   container: {
     borderWidth: borders[1],
     borderRadius: radius[8],

@@ -30,10 +30,6 @@ describe('TextInput', () => {
 
     await fireEvent(getByTestId('TextInput.Input'), 'blur');
 
-    expect(StyleSheet.flatten(getByTestId('TextInput').props.style)).toEqual(
-      expect.objectContaining({ paddingBottom: 12 })
-    );
-
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
@@ -73,10 +69,6 @@ describe('TextInput', () => {
     const { getByTestId } = await render(<TextInput {...props} value="some value" />);
 
     await fireEvent(getByTestId('TextInput.Input'), 'blur');
-
-    expect(StyleSheet.flatten(getByTestId('TextInput').props.style)).toEqual(
-      expect.objectContaining({ paddingBottom: 12 })
-    );
 
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({
@@ -119,10 +111,6 @@ describe('TextInput', () => {
     const { getByTestId, rerender } = await render(<TextInput {...props} value="" />);
 
     await fireEvent(getByTestId('TextInput.Input'), 'blur');
-
-    expect(StyleSheet.flatten(getByTestId('TextInput').props.style)).toEqual(
-      expect.objectContaining({ paddingBottom: 12 })
-    );
 
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({
@@ -181,10 +169,6 @@ describe('TextInput', () => {
     const { getByTestId } = await render(<TextInput {...props} />);
 
     await fireEvent(getByTestId('TextInput.Input'), 'focus');
-
-    expect(StyleSheet.flatten(getByTestId('TextInput').props.style)).toEqual(
-      expect.objectContaining({ paddingBottom: 12 })
-    );
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
@@ -225,10 +209,6 @@ describe('TextInput', () => {
     const { getByTestId } = await render(<TextInput {...props} value="some value" />);
 
     await fireEvent(getByTestId('TextInput.Input'), 'focus');
-
-    expect(StyleSheet.flatten(getByTestId('TextInput').props.style)).toEqual(
-      expect.objectContaining({ paddingBottom: 12 })
-    );
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
@@ -271,10 +251,6 @@ describe('TextInput', () => {
     const { getByTestId } = await render(<TextInput {...props} validated />);
 
     await fireEvent(getByTestId('TextInput.Input'), 'focus');
-
-    expect(StyleSheet.flatten(getByTestId('TextInput').props.style)).toEqual(
-      expect.objectContaining({ paddingBottom: 12 })
-    );
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
@@ -301,10 +277,6 @@ describe('TextInput', () => {
     const { getByTestId } = await render(<TextInput {...props} error="error" touched />);
 
     await fireEvent(getByTestId('TextInput.Input'), 'focus');
-
-    expect(StyleSheet.flatten(getByTestId('TextInput').props.style)).toEqual(
-      expect.objectContaining({ paddingBottom: 12 })
-    );
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
@@ -329,10 +301,6 @@ describe('TextInput', () => {
 
   it('renders correctly on blur state when large is true', async () => {
     const { getByTestId } = await render(<TextInput {...props} large />);
-
-    expect(StyleSheet.flatten(getByTestId('TextInput').props.style)).toEqual(
-      expect.objectContaining({ paddingBottom: 12 })
-    );
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
@@ -359,10 +327,6 @@ describe('TextInput', () => {
     const { getByTestId } = await render(<TextInput {...props} large />);
 
     await fireEvent(getByTestId('TextInput.Input'), 'focus');
-
-    expect(StyleSheet.flatten(getByTestId('TextInput').props.style)).toEqual(
-      expect.objectContaining({ paddingBottom: 12 })
-    );
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
@@ -389,10 +353,6 @@ describe('TextInput', () => {
     const { getByTestId } = await render(<TextInput {...props} validated large />);
 
     await fireEvent(getByTestId('TextInput.Input'), 'focus');
-
-    expect(StyleSheet.flatten(getByTestId('TextInput').props.style)).toEqual(
-      expect.objectContaining({ paddingBottom: 12 })
-    );
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
@@ -419,10 +379,6 @@ describe('TextInput', () => {
     const { getByTestId } = await render(<TextInput {...props} error="error" large touched />);
 
     await fireEvent(getByTestId('TextInput.Input'), 'focus');
-
-    expect(StyleSheet.flatten(getByTestId('TextInput').props.style)).toEqual(
-      expect.objectContaining({ paddingBottom: 12 })
-    );
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,

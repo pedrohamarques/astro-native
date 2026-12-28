@@ -93,7 +93,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 10,
   },
   fill: { alignSelf: 'stretch', width: '100%' },
   fit: { alignSelf: 'center' },

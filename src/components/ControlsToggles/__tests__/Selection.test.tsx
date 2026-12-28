@@ -41,7 +41,7 @@ describe('Selection', () => {
         width: '100%',
         flexGrow: 0,
         flexShrink: 0,
-        padding: 4,
+        gap: 20,
       })
     );
 
@@ -54,7 +54,6 @@ describe('Selection', () => {
         flexShrink: 0,
         flexDirection: 'row',
         justifyContent: 'center',
-        marginVertical: 10,
         minWidth: '80%',
         paddingVertical: 8,
       })
@@ -151,7 +150,7 @@ describe('Selection', () => {
         width: '100%',
         flexGrow: 0,
         flexShrink: 0,
-        padding: 4,
+        gap: 20,
       })
     );
 
@@ -159,7 +158,6 @@ describe('Selection', () => {
     expect(StyleSheet.flatten(getByTestId('Selection.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
         minWidth: '80%',
-        marginVertical: 10,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -347,7 +345,7 @@ describe('Selection', () => {
         width: '100%',
         flexGrow: 0,
         flexShrink: 0,
-        padding: 4,
+        gap: 20,
       })
     );
 
@@ -355,7 +353,6 @@ describe('Selection', () => {
     expect(StyleSheet.flatten(getByTestId('Selection.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
         minWidth: '80%',
-        marginVertical: 10,
         paddingVertical: 8,
         borderRadius: 8,
         flexDirection: 'row',

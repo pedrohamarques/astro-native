@@ -42,3 +42,31 @@ What changes besides the name:
 `color`, `style`, `ref` and the other props of React Native's `Text` work as before. `Text` has the
 same name as the React Native component, so import one of them under another name if a file needs
 both.
+
+## Spacing around components
+
+Buttons, inputs, `RadioGroup`, `Selection` and `Tabs` no longer add space around themselves. Put it
+in the layout, preferably with `gap` on the parent:
+
+```tsx
+<View style={{ gap: sizes[12] }}>
+  <TextInput label="Name" />
+  <TextInput label="Email" />
+  <Button onPress={save}>Save</Button>
+</View>
+```
+
+To keep the spacing of 0.2.0 on one component, pass it as `style`:
+
+| Component | `style` that restores it |
+| --- | --- |
+| `Button` (except the `link` variant) and `IconButton` | `{ marginBottom: 10 }` |
+| `TextInput`, `TextAreaInput`, `MaskedInput` and `CurrencyInput` | `{ marginBottom: 12 }` |
+| `ControlInput` | `{ marginBottom: 32 }` |
+| `RadioGroup` | `{ paddingVertical: 12 }` |
+| `RadioGroup` with `inline` | `{ paddingHorizontal: 12 }` |
+| `Selection` | `{ paddingVertical: 14, paddingHorizontal: 4 }` |
+| `Tabs` | `{ padding: 4 }` |
+
+`ControlInput` also no longer keeps room for its error message, so what follows it moves down when an
+error appears, as it does after the other inputs.

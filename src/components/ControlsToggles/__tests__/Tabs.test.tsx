@@ -41,7 +41,6 @@ describe('Tabs', () => {
         width: '100%',
         flexGrow: 0,
         flexShrink: 0,
-        padding: 4,
       })
     );
     expect(StyleSheet.flatten(getByTestId('Tabs').props.style)).toEqual(
@@ -159,7 +158,6 @@ describe('Tabs', () => {
         width: '100%',
         flexGrow: 0,
         flexShrink: 0,
-        padding: 4,
       })
     );
     expect(StyleSheet.flatten(getByTestId('Tabs').props.style)).toEqual(
@@ -362,7 +360,6 @@ describe('Tabs', () => {
         width: '100%',
         flexGrow: 0,
         flexShrink: 0,
-        padding: 4,
       })
     );
     expect(StyleSheet.flatten(getByTestId('Tabs').props.style)).toEqual(
@@ -473,7 +470,6 @@ describe('Tabs', () => {
         width: '100%',
         flexGrow: 0,
         flexShrink: 0,
-        padding: 4,
       })
     );
     expect(StyleSheet.flatten(getByTestId('Tabs').props.style)).toEqual(

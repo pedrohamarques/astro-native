@@ -210,7 +210,7 @@ export default function App() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { padding: 16, width: '100%', maxWidth: 480, alignSelf: 'center' },
-  section: { marginBottom: 32, gap: 8 },
+  section: { marginBottom: 32, gap: 16 },
   heading: { fontSize: 20, fontWeight: 'bold' },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   inverse: { padding: 8, borderRadius: 8 },

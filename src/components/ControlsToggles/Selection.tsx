@@ -161,7 +161,7 @@ function Selection({
 }
 
 const styles = StyleSheet.create({
-  container: { width: '100%', flexGrow: 0, flexShrink: 0, padding: sizes[4] },
+  container: { width: '100%', flexGrow: 0, flexShrink: 0, gap: sizes[20] },
   item: {
     alignItems: 'center',
     borderRadius: radius[8],
@@ -169,7 +169,6 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     flexDirection: 'row',
     justifyContent: 'center',
-    marginVertical: 10,
     minWidth: '80%',
     paddingVertical: sizes[8],
   },

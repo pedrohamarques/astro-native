@@ -38,7 +38,7 @@ function Button({
       activityIndicatorColor={colors.textColor}
       containerStyle={
         isLink
-          ? styles.link
+          ? {}
           : {
               ...getButtonPadding(size, paddingOptions),
               borderRadius: radius.full,
@@ -75,7 +75,6 @@ function Button({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: sizes[8] },
-  link: { marginBottom: 0 },
 });
 
 export default Button;

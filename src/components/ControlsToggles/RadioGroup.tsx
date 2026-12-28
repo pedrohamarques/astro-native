@@ -1,6 +1,8 @@
 import React, { ComponentRef, Ref } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
+
+import { sizes } from '@pedrohalmeida/astro-tokens/native';
 
 import useControllableState from '../../hooks/useControllableState';
 import useRovingFocus from '../../hooks/useRovingFocus';
@@ -66,16 +68,12 @@ function RadioGroup({
       testID={testID}
       role="radiogroup"
       aria-label={accessibilityLabel}
-      style={[{ flexDirection: inline ? 'row' : 'column' }, style]}
+      style={[styles.group, { flexDirection: inline ? 'row' : 'column' }, style]}
     >
       {uniqueOptions.map((option, index) => {
         const key = `${option.label.replace(' ', '')}`;
         return (
-          <View
-            key={key}
-            testID={`RadioGroup.Wrapper.${key}`}
-            style={{ marginVertical: inline ? 0 : 12, marginHorizontal: inline ? 12 : 0 }}
-          >
+          <View key={key} testID={`RadioGroup.Wrapper.${key}`}>
             <Radio
               {...getItemProps(index)}
               testID={`RadioGroup.${key}`}
@@ -90,6 +88,10 @@ function RadioGroup({
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  group: { gap: sizes[24] },
+});
 
 export default RadioGroup;
 export type { RadioGroupProps };
