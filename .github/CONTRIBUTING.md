@@ -88,7 +88,7 @@ You can run `npx cz` to build the commit message interactively. CommitLint check
 
 ### Opening a PR
 
-Pull requests target `main` of [pedrohamarques/astro-native](https://github.com/pedrohamarques/astro-native). Before opening one:
+Pull requests target `main` of [pedrohamarques/astro-native](https://github.com/pedrohamarques/astro-native), or the open `release/…` branch for work that ships with that release. Before opening one:
 
 - run `npm run lint`, `npm run typecheck` and `npm test`;
 - add or update tests for changed behavior;
