@@ -94,8 +94,29 @@ Pull requests target `main` of [pedrohamarques/astro-native](https://github.com/
 - add or update tests for changed behavior;
 - show new components in the example app and add their stories (`npm run storybook`).
 
-Each phase of the [action plan](../ACTION_PLAN.md) has its own branch and pull request.
-
 ### Releases
 
-Releases are paused until the release phase of the [action plan](../ACTION_PLAN.md), which adds Changesets and npm trusted publishing. Do not publish a GitHub release before then.
+Versions follow [Semantic Versioning](https://semver.org/). Add a changeset to every pull request
+that changes what gets published:
+
+```bash
+npm run changeset
+```
+
+When changesets reach `main`, the release workflow opens a `chore: release` pull request that
+updates the version and `CHANGELOG.md`. Merging it publishes the package. Pull requests opened by the
+workflow do not trigger other workflows, so the release workflow runs the checks itself before
+publishing.
+
+Every push to `main` also publishes Storybook to GitHub Pages.
+
+#### First release (maintainer, once)
+
+npm trusted publishing is configured on an existing package, so version 0.2.0 is published by hand.
+
+1. On GitHub, under Settings > Actions > General, allow GitHub Actions to create pull requests, and
+   set Settings > Pages > Source to GitHub Actions.
+2. From an up-to-date `main`, run `npm ci`, `npm login` and `npm publish`.
+3. On npmjs.com, open the package settings and add a trusted publisher: GitHub Actions, repository
+   `pedrohamarques/astro-native`, workflow `release.yml`.
+4. On GitHub, add the repository variable `NPM_PUBLISH_ENABLED` with the value `true`.
