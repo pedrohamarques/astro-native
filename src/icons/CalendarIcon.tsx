@@ -4,7 +4,6 @@ import createIcon from '../components/Icons/createIcon';
 export default createIcon('CalendarIcon', '0.889 0 24 24', [
   {
     d: 'M20.8887 10V7C20.8887 5.89543 19.9932 5 18.8887 5H6.88867C5.7841 5 4.88867 5.89543 4.88867 7V10M20.8887 10V19C20.8887 20.1046 19.9932 21 18.8887 21H6.88867C5.7841 21 4.88867 20.1046 4.88867 19V10M20.8887 10H4.88867M8.88867 3V7M16.8887 3V7',
-    fill: 'none',
     stroke: 'currentColor',
     strokeWidth: '2',
     strokeLinecap: 'round',

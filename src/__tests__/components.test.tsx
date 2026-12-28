@@ -11,7 +11,6 @@ import StarIcon from '../icons/StarIcon';
 import StarFilledIcon from '../icons/StarFilledIcon';
 import QuestionMarkIcon from '../icons/QuestionMarkIcon';
 import ChartLineUpIcon from '../icons/ChartLineUpIcon';
-import GoogleLogoFilledIcon from '../icons/GoogleLogoFilledIcon';
 
 const style = (node: { props: Record<string, unknown> }) =>
   StyleSheet.flatten(node.props.style as object) as Record<string, unknown>;
@@ -178,13 +177,6 @@ describe('icons', () => {
 
     expect(paths(toJSON())).toContain('"gradientUnits":1');
     expect(paths(filled())).toContain('"gradientUnits":0');
-  });
-
-  it('keeps brand colors whatever the color', async () => {
-    const red = paths((await render(<GoogleLogoFilledIcon color="#ff0000" />)).toJSON());
-    const blue = paths((await render(<GoogleLogoFilledIcon color="#0000ff" />)).toJSON());
-
-    expect(red).toBe(blue);
   });
 
   it('are passed as components to the components that show them', async () => {

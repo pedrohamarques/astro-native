@@ -4,21 +4,18 @@ import createIcon from '../components/Icons/createIcon';
 export default createIcon('WifiOnIcon', '0.889 0 24 24', [
   {
     d: 'M4.9 10C6.9 7.5 9.75 6 12.89 6C16.03 6 18.88 7.5 20.88 10',
-    fill: 'none',
     stroke: 'currentColor',
     strokeWidth: '2',
     strokeLinecap: 'round',
   },
   {
     d: 'M7.3 13C8.65 11.15 10.65 10 12.89 10C15.13 10 17.13 11.15 18.48 13',
-    fill: 'none',
     stroke: 'currentColor',
     strokeWidth: '2',
     strokeLinecap: 'round',
   },
   {
     d: 'M10.5 15.2C11.1 14.45 11.95 14 12.89 14C13.83 14 14.75 14.45 15.35 15.2',
-    fill: 'none',
     stroke: 'currentColor',
     strokeWidth: '2',
     strokeLinecap: 'round',

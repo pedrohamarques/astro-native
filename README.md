@@ -92,7 +92,7 @@ The library names some controls itself, in English. Override these names to tran
 
 ## Icons
 
-Icons have their own entry point, so that the root import does not bring all 282 of them. Metro does
+Icons have their own entry point, so that the root import does not bring all 273 of them. Metro does
 not remove unused exports by default, so import each icon from its own module to bundle only the ones
 you use:
 
@@ -106,12 +106,6 @@ import TrashIcon from '@pedrohalmeida/astro-native/icons/TrashIcon';
 Components take icons as components: `startIcon` and `endIcon` on `Button`, `icon` on `IconButton`
 and on the items of `Tabs` and `Selection`. An icon on its own is hidden from screen readers unless
 it has an `accessibilityLabel` or an `onPress`.
-
-The brand logos follow `color` like any other icon, except `GoogleLogoFilled` and `PlayStoreLogoFilled`, which
-keep their brand colors. Apple, the Apple logo, Google, the Google logo, Google Play and the Google Play logo are
-trademarks of their owners. The license of this library grants no right to use them: follow the guidelines of
-[Apple](https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html) and
-[Google](https://about.google/brand-resource-center/) when you do.
 
 ## Fonts
 

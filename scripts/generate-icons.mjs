@@ -7,7 +7,6 @@ const source = new URL('../icons/', import.meta.url);
 const output = new URL('../src/icons/', import.meta.url);
 const attributes = {
   d: 'd',
-  fill: 'fill',
   'fill-rule': 'fillRule',
   'clip-rule': 'clipRule',
   'fill-opacity': 'fillOpacity',
@@ -36,8 +35,8 @@ function parse(file) {
   const paths = [...svg.matchAll(/<path\b([^>]*?)\/?>/g)].map(([, markup]) =>
     Object.fromEntries(
       [...markup.matchAll(/([\w-]+)="([^"]*)"/g)]
-        // Icons take their color from the `color` and `gradient` props. Only brand colors and `none` are kept.
-        .filter(([, name, value]) => name !== 'id' && (name !== 'fill' || /^(#|none$)/.test(value)))
+        // Icons take their color from the `color` and `gradient` props.
+        .filter(([, name]) => name !== 'id' && name !== 'fill')
         .map(([, name, value]) => {
           if (!attributes[name]) throw new Error(`${file}: unsupported attribute ${name}`);
           return [attributes[name], value];

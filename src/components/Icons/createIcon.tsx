@@ -21,8 +21,8 @@ export default function createIcon(displayName: string, viewBox: string, paths: 
 
     return (
       <BaseIcon viewBox={viewBox} {...props} gradient={gradient} gradientArea={gradientArea} id={gradientId}>
-        {paths.map(({ stroke, fill: brandColor, ...path }, index) => (
-          <Path key={index} {...path} {...(stroke ? { fill: 'none', stroke: fill } : { fill: brandColor ?? fill })} />
+        {paths.map(({ stroke, ...path }, index) => (
+          <Path key={index} {...path} {...(stroke ? { fill: 'none', stroke: fill } : { fill })} />
         ))}
       </BaseIcon>
     );

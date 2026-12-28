@@ -4,7 +4,6 @@ import createIcon from '../components/Icons/createIcon';
 export default createIcon('ChartLineUpIcon', '0.889 0 24 24', [
   {
     d: 'M21.8887 6.85718L14.8815 13.8644C14.491 14.2549 13.8578 14.2549 13.4673 13.8644L11.0243 11.4214C10.6338 11.0309 10.0007 11.0309 9.61014 11.4214L3.88867 17.1429',
-    fill: 'none',
     stroke: 'currentColor',
     strokeWidth: '2',
     strokeLinecap: 'round',

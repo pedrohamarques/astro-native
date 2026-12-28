@@ -73,7 +73,10 @@ error appears, as it does after the other inputs.
 
 ## Icons
 
-No icon name of 0.2.0 is removed, and 182 are added. These 33 have a new drawing, with a heavier line, so check
+`AppleIcon`, `GoogleIcon` and `PlayStoreIcon` are removed, because they are trademarks of other companies. Use the
+official assets of their owners instead.
+
+176 icons are added. These 33 have a new drawing, with a heavier line, so check
 the places that use them:
 
 `Airplane`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `ArrowUp`, `Award`, `Bank`, `Cake`, `Calendar`,

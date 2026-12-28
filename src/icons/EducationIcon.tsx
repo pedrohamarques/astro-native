@@ -4,7 +4,6 @@ import createIcon from '../components/Icons/createIcon';
 export default createIcon('EducationIcon', '0.889 0 24 24', [
   {
     d: 'M7.00293 10.6316V16.3728C7.00293 16.3728 8.57366 18.9994 12.9634 18.9994C17.3531 18.9994 18.8318 16.3728 18.8318 16.3728V10.6316M3.88867 9.17965L12.8545 5.00049L21.8887 9.17965L12.8545 13.049L3.88867 9.17965Z',
-    fill: 'none',
     stroke: 'currentColor',
     strokeWidth: '2',
     strokeLinecap: 'round',
