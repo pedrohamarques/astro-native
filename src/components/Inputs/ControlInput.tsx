@@ -1,7 +1,7 @@
 import React, { ComponentRef, useId, useImperativeHandle, useRef, useState } from 'react';
 import { Platform, TextInput, View, Pressable, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
-import { textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { borders, radius, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import useControllableState from '../../hooks/useControllableState';
 import { getFontSize } from '../sizes';
@@ -214,8 +214,8 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderRadius: 8,
+    borderWidth: borders[1],
+    borderRadius: radius[8],
   },
   input: {
     flex: 1,
@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     marginEnd: 96,
     minWidth: 0,
     fontFamily: textStyles.bodyMedium.fontFamily,
-    paddingBottom: 8,
+    paddingBottom: sizes[8],
     paddingTop: 28,
   },
   controls: {
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     top: 0,
     bottom: 0,
-    end: 16,
+    end: sizes[16],
   },
   control: { alignItems: 'center', justifyContent: 'center' },
 });

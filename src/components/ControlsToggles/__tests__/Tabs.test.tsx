@@ -57,8 +57,8 @@ describe('Tabs', () => {
     expect(StyleSheet.flatten(getByTestId('Tabs.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
         minWidth: 68,
-        paddingVertical: 4,
-        paddingBottom: 6,
+        paddingTop: 4,
+        paddingBottom: 8,
         borderRadius: 24,
         flexDirection: 'row',
         alignItems: 'center',
@@ -71,7 +71,7 @@ describe('Tabs', () => {
     expect(StyleSheet.flatten(getByTestId('Tabs.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: palette.blue600,
-        paddingHorizontal: 16 * 1.5,
+        paddingHorizontal: 24,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(
@@ -283,7 +283,7 @@ describe('Tabs', () => {
 
     expect(StyleSheet.flatten(getByTestId('Tabs.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
-        paddingHorizontal: 12 * 1.5,
+        paddingHorizontal: 16,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(
@@ -301,7 +301,7 @@ describe('Tabs', () => {
     await rerender(<Tabs {...props} size="small" />);
     expect(StyleSheet.flatten(getByTestId('Tabs.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
-        paddingHorizontal: 14 * 1.5,
+        paddingHorizontal: 20,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(
@@ -319,7 +319,7 @@ describe('Tabs', () => {
     await rerender(<Tabs {...props} size="medium" />);
     expect(StyleSheet.flatten(getByTestId('Tabs.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
-        paddingHorizontal: 16 * 1.5,
+        paddingHorizontal: 24,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(
@@ -337,7 +337,7 @@ describe('Tabs', () => {
     await rerender(<Tabs {...props} size="large" />);
     expect(StyleSheet.flatten(getByTestId('Tabs.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
-        paddingHorizontal: 24 * 1.5,
+        paddingHorizontal: 32,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(
@@ -377,8 +377,8 @@ describe('Tabs', () => {
     expect(StyleSheet.flatten(getByTestId('Tabs.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
         minWidth: 68,
-        paddingVertical: 4,
-        paddingBottom: 6,
+        paddingTop: 4,
+        paddingBottom: 8,
         borderRadius: 24,
         flexDirection: 'row',
         alignItems: 'center',
@@ -391,7 +391,7 @@ describe('Tabs', () => {
     expect(StyleSheet.flatten(getByTestId('Tabs.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: 'transparent',
-        paddingHorizontal: 16 * 1.5,
+        paddingHorizontal: 24,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(
@@ -507,7 +507,7 @@ describe('Tabs', () => {
       expect.objectContaining({
         borderRadius: 0,
         paddingBottom: 12,
-        paddingVertical: 0,
+        paddingTop: 0,
         borderBottomWidth: 2,
       })
     );
@@ -529,7 +529,7 @@ describe('Tabs', () => {
       expect.objectContaining({
         borderRadius: 0,
         paddingBottom: 12,
-        paddingVertical: 0,
+        paddingTop: 0,
         borderBottomWidth: 2,
       })
     );

@@ -1,11 +1,11 @@
 import React from 'react';
 import { View } from 'react-native';
-import { borders } from '@pedrohalmeida/astro-tokens/native';
+import { borders, radius } from '@pedrohalmeida/astro-tokens/native';
 
 import { useTheme } from '../../theme';
 import BaseButton from './BaseButton';
 import type { IconButtonProps } from './types';
-import { getBorderRadius, getButtonColors, getButtonPadding, getIconSize } from './utils';
+import { getButtonColors, getButtonPadding, getIconSize } from './utils';
 
 /**
  * A button that shows only an icon, for simple microinteractions and commands.
@@ -29,7 +29,7 @@ function IconButton({
       activityIndicatorColor={colors.textColor}
       containerStyle={{
         ...getButtonPadding(size, paddingOptions),
-        borderRadius: getBorderRadius(size, paddingOptions),
+        borderRadius: radius.full,
         borderWidth: borders[2],
         backgroundColor: colors.backgroundColor,
         borderColor: colors.borderColor,

@@ -63,7 +63,7 @@ describe('Selection', () => {
     expect(StyleSheet.flatten(getByTestId('Selection.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: palette.blue600,
-        paddingHorizontal: 16 * 1.5,
+        paddingHorizontal: 24,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(
@@ -268,7 +268,7 @@ describe('Selection', () => {
 
     expect(StyleSheet.flatten(getByTestId('Selection.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
-        paddingHorizontal: 12 * 1.5,
+        paddingHorizontal: 16,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(
@@ -286,7 +286,7 @@ describe('Selection', () => {
     await rerender(<Selection {...props} size="small" />);
     expect(StyleSheet.flatten(getByTestId('Selection.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
-        paddingHorizontal: 14 * 1.5,
+        paddingHorizontal: 20,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(
@@ -304,7 +304,7 @@ describe('Selection', () => {
     await rerender(<Selection {...props} size="medium" />);
     expect(StyleSheet.flatten(getByTestId('Selection.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
-        paddingHorizontal: 16 * 1.5,
+        paddingHorizontal: 24,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(
@@ -322,7 +322,7 @@ describe('Selection', () => {
     await rerender(<Selection {...props} size="large" />);
     expect(StyleSheet.flatten(getByTestId('Selection.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
-        paddingHorizontal: 24 * 1.5,
+        paddingHorizontal: 32,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(
@@ -369,7 +369,7 @@ describe('Selection', () => {
     expect(StyleSheet.flatten(getByTestId('Selection.Item.Pressable-item-1').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: light.background.disabled,
-        paddingHorizontal: 16 * 1.5,
+        paddingHorizontal: 24,
       })
     );
     expect(StyleSheet.flatten(getByText('Item #1').props.style)).toEqual(

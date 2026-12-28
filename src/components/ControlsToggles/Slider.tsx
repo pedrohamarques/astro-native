@@ -9,6 +9,7 @@ import Text from '../Text/Text';
 import { useTheme } from '../../theme';
 import { MIN_HIT_SLOP } from '../constants';
 import { getWebFocusStyle, getWebKeyProps } from '../web';
+import { sizes } from '@pedrohalmeida/astro-tokens/native';
 
 type Unit = string | { singular: string; plural: string };
 
@@ -167,7 +168,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row-reverse',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 4,
+    paddingHorizontal: sizes[4],
   },
 });
 

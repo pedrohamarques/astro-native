@@ -53,11 +53,11 @@ describe('Button', () => {
   });
 
   it.each([
-    ['very-small', 20],
-    ['small', 26],
-    ['medium', 46],
-    ['large', 64],
-  ] as [ButtonSize, number][])('pads a %s button, halving the padding next to an icon', async (size, padding) => {
+    ['very-small', 20, 12],
+    ['small', 24, 12],
+    ['medium', 48, 24],
+    ['large', 64, 32],
+  ] as [ButtonSize, number, number][])('pads a %s button, less next to an icon', async (size, padding, withIcon) => {
     const { getByTestId } = await render(
       <>
         <Button testID="text" size={size}>
@@ -70,7 +70,7 @@ describe('Button', () => {
     );
 
     expect(style(getByTestId('text')).paddingHorizontal).toBe(padding);
-    expect(style(getByTestId('icon')).paddingHorizontal).toBe(padding / 2);
+    expect(style(getByTestId('icon')).paddingHorizontal).toBe(withIcon);
   });
 
   it('shows a link without a box, in regular text', async () => {

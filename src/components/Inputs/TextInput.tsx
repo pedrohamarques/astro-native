@@ -1,7 +1,7 @@
 import React, { ComponentRef, useId, useImperativeHandle, useRef, useState } from 'react';
 import { Platform, TextInput as RNTextInput, StyleSheet, View } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
-import { textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { borders, radius, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import { getInputBackgroundColor, getInputBorderColor } from './utils';
 import type { BaseInputProps } from './types';
@@ -69,7 +69,7 @@ function TextInput({
     paddingStart: baseSize,
     fontSize: baseSize,
     color: theme.text.primary,
-    paddingEnd: password || hasError || isValidated ? 56 : baseSize,
+    paddingEnd: password || hasError || isValidated ? sizes[56] : baseSize,
   };
 
   const handleInputFocus: NonNullable<RNTextInputProps['onFocus']> = (event) => {
@@ -140,14 +140,14 @@ function TextInput({
 const styles = StyleSheet.create({
   wrapper: { paddingBottom: 12 },
   container: {
-    borderWidth: 1,
-    borderRadius: 8,
+    borderWidth: borders[1],
+    borderRadius: radius[8],
     paddingTop: 0,
     paddingBottom: 0,
   },
   input: {
     fontFamily: textStyles.bodyMedium.fontFamily,
-    paddingBottom: 8,
+    paddingBottom: sizes[8],
     paddingTop: 28,
     flexGrow: 1,
     margin: 0,

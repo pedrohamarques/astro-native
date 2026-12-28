@@ -1,1 +1,3 @@
-export const MIN_HIT_SLOP = 48;
+import { sizes } from '@pedrohalmeida/astro-tokens/native';
+
+export const MIN_HIT_SLOP = sizes[48];

@@ -6,10 +6,11 @@ import type { IconProps } from '../Icons/types';
 import useControllableState from '../../hooks/useControllableState';
 import useRovingFocus from '../../hooks/useRovingFocus';
 import Text from '../Text/Text';
-import { getFontSize, getTextVariant } from '../sizes';
+import { getFontSize, getItemPadding, getTextVariant } from '../sizes';
 import type { Size } from '../sizes';
 import { useTheme } from '../../theme';
 import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
+import { radius, sizes } from '@pedrohalmeida/astro-tokens/native';
 
 interface SelectionItem {
   /** Text to be shown inside selection */
@@ -134,7 +135,7 @@ function Selection({
                 backgroundColor: itemBackgroundColor,
                 borderColor: itemDisabled ? theme.border.disabled : borderColor,
                 borderWidth: active ? 0 : 1,
-                paddingHorizontal: iconSize,
+                paddingHorizontal: getItemPadding(size),
               },
               getWebTargetStyle(),
               getWebFocusStyle(theme.border.focus),
@@ -144,7 +145,12 @@ function Selection({
             disabled={itemDisabled}
           >
             {Icon && <Icon testID={`Selection.Item.Icon-${item.value}`} color={color} size={iconSize} />}
-            <Text variant={getTextVariant(size)} style={{ marginStart: Icon ? 8 : 0 }} color={color} align="center">
+            <Text
+              variant={getTextVariant(size)}
+              style={{ marginStart: Icon ? sizes[8] : 0 }}
+              color={color}
+              align="center"
+            >
               {item.label}
             </Text>
           </Pressable>
@@ -155,17 +161,17 @@ function Selection({
 }
 
 const styles = StyleSheet.create({
-  container: { width: '100%', flexGrow: 0, flexShrink: 0, padding: 4 },
+  container: { width: '100%', flexGrow: 0, flexShrink: 0, padding: sizes[4] },
   item: {
     alignItems: 'center',
-    borderRadius: 8,
+    borderRadius: radius[8],
     flexGrow: 0,
     flexShrink: 0,
     flexDirection: 'row',
     justifyContent: 'center',
     marginVertical: 10,
     minWidth: '80%',
-    paddingVertical: 8,
+    paddingVertical: sizes[8],
   },
 });
 

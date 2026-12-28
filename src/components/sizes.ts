@@ -1,4 +1,4 @@
-import { textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import type { TextVariant } from './Text/Text';
 
@@ -17,6 +17,13 @@ const strongVariants = {
   medium: 'bodyMediumStrong',
   large: 'headingMedium',
 } as const satisfies Record<Size, TextVariant>;
+
+const itemPaddings = { 'very-small': sizes[16], small: sizes[20], medium: sizes[24], large: sizes[32] };
+
+/** Horizontal padding of the items of `Tabs` and `Selection`. */
+export function getItemPadding(size: Size): number {
+  return itemPaddings[size];
+}
 
 export function getTextVariant(size: Size, { strong = false }: { strong?: boolean } = {}): TextVariant {
   return (strong ? strongVariants : regularVariants)[size];

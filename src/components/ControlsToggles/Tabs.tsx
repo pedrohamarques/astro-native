@@ -6,10 +6,11 @@ import type { IconProps } from '../Icons/types';
 import useControllableState from '../../hooks/useControllableState';
 import useRovingFocus from '../../hooks/useRovingFocus';
 import Text from '../Text/Text';
-import { getFontSize, getTextVariant } from '../sizes';
+import { getFontSize, getItemPadding, getTextVariant } from '../sizes';
 import type { Size } from '../sizes';
 import { useTheme } from '../../theme';
 import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
+import { borders, radius, sizes } from '@pedrohalmeida/astro-tokens/native';
 
 interface TabItem {
   /** Text to be shown inside tab */
@@ -122,7 +123,6 @@ function Tabs({
         flexGrow: 1,
         flexDirection: 'row',
         justifyContent: ALIGNMENT[alignment],
-        paddingEnd: Math.max(items.length * 2 - 1, 0),
       }}
       showsHorizontalScrollIndicator={false}
     >
@@ -153,7 +153,7 @@ function Tabs({
               borderBottom && styles.itemWithBorderBottom,
               {
                 backgroundColor: itemBackgroundColor,
-                paddingHorizontal: iconSize,
+                paddingHorizontal: getItemPadding(size),
                 borderBottomColor: color,
               },
               getWebTargetStyle(),
@@ -164,7 +164,12 @@ function Tabs({
             disabled={itemDisabled}
           >
             {Icon && <Icon testID={`Tabs.Item.Icon-${item.value}`} color={color} size={iconSize} />}
-            <Text variant={getTextVariant(size)} style={{ marginStart: Icon ? 8 : 0 }} color={color} align="center">
+            <Text
+              variant={getTextVariant(size)}
+              style={{ marginStart: Icon ? sizes[8] : 0 }}
+              color={color}
+              align="center"
+            >
               {item.label}
             </Text>
           </Pressable>
@@ -175,12 +180,19 @@ function Tabs({
 }
 
 const styles = StyleSheet.create({
-  container: { width: '100%', flexGrow: 0, flexShrink: 0, padding: 4, borderRadius: 24, borderWidth: 1 },
+  container: {
+    width: '100%',
+    flexGrow: 0,
+    flexShrink: 0,
+    padding: sizes[4],
+    borderRadius: radius[24],
+    borderWidth: borders[1],
+  },
   item: {
     minWidth: 68,
-    paddingVertical: 4,
-    paddingBottom: 6,
-    borderRadius: 24,
+    paddingTop: sizes[4],
+    paddingBottom: sizes[8],
+    borderRadius: radius[24],
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -188,10 +200,10 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   itemWithBorderBottom: {
-    borderRadius: 0,
-    paddingBottom: 12,
-    paddingVertical: 0,
-    borderBottomWidth: 2,
+    borderRadius: radius[0],
+    paddingTop: 0,
+    paddingBottom: sizes[12],
+    borderBottomWidth: borders[2],
   },
 });
 
