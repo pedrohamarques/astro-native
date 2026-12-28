@@ -4,8 +4,7 @@ import BaseText from '../BaseText';
 
 const props = {
   color: 'red',
-  fontFamily: 'Poppins-Regular',
-  fontSize: 16,
+  textStyle: { fontFamily: 'Poppins-Regular', fontSize: 16 },
 };
 
 describe('BaseText', () => {

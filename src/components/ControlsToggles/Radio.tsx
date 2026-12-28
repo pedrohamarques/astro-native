@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View, Pressable } from 'react-native';
 
 import { SecondaryTextMedium } from '../Text';
-import { colors } from '@magnetis/astro-galaxy-tokens';
+import { useTheme } from '../../theme';
 
 interface RadioProps {
   /** Text to be rendered aside radio button */
@@ -21,6 +21,8 @@ interface RadioProps {
  * Radio buttons appear when the user must select only one option from more than two.
  */
 function Radio({ label, disabled = false, selected, onSelect, testID = 'Radio' }: RadioProps) {
+  const theme = useTheme();
+
   return (
     <Pressable
       disabled={disabled}
@@ -36,11 +38,12 @@ function Radio({ label, disabled = false, selected, onSelect, testID = 'Radio' }
           styles.radio,
           {
             borderWidth: selected ? 5 : 2,
-            borderColor: disabled ? colors.moon200 : selected ? colors.uranus500 : colors.moon500,
+            borderColor: disabled ? theme.border.disabled : selected ? theme.action.background : theme.border.strong,
+            backgroundColor: theme.background.default,
           },
         ]}
       />
-      <SecondaryTextMedium color={disabled ? colors.moon200 : colors.moon900}>{label}</SecondaryTextMedium>
+      <SecondaryTextMedium color={disabled ? theme.text.disabled : theme.text.primary}>{label}</SecondaryTextMedium>
     </Pressable>
   );
 }
@@ -55,7 +58,6 @@ const styles = StyleSheet.create({
     width: 18,
     height: 18,
     borderRadius: 18,
-    backgroundColor: colors.space100,
     marginRight: 8,
   },
 });

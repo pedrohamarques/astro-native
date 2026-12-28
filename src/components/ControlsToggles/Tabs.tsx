@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Colors } from '@magnetis/astro-galaxy-tokens';
 
 import { IconID } from '../Icons/types';
-import type { Size } from '../../tokens/sizes';
-import sizes from '../../tokens/sizes';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import type { ColorValue } from 'react-native';
 import { getSecondaryTextFromSize } from '../Text/utils';
 import { getIcon } from '../Buttons/utils';
-import { getFontSize } from '../../tokens/utils';
+import { getFontSize } from '../sizes';
+import type { Size } from '../sizes';
+import { useTheme } from '../../theme';
 import useDidMount from '../../hooks/useDidMount';
 
 interface TabItem {
@@ -20,24 +20,24 @@ interface TabItem {
   /** Disables any user interaction with component. Defaults to `false`. */
   disabled?: boolean;
   /** Items' backgroundColor color when active */
-  activeColor?: Colors[keyof Colors];
+  activeColor?: ColorValue;
   /** Items' text color when active */
-  activeTextColor?: Colors[keyof Colors];
+  activeTextColor?: ColorValue;
 }
 
 interface TabsProps {
   /** List of tab items */
   items: TabItem[];
   /** Items' text color when not active */
-  textColor: Colors[keyof Colors];
+  textColor?: ColorValue;
   /** Items' text color when disabled */
-  disabledColor: Colors[keyof Colors];
+  disabledColor?: ColorValue;
   /** Items' text color when active */
-  activeTextColor: Colors[keyof Colors];
+  activeTextColor?: ColorValue;
   /** Items' backgroundColor color when active */
-  activeItemColor?: Colors[keyof Colors] | 'transparent';
+  activeItemColor?: ColorValue;
   /** Items' backgroundColor color when not active */
-  backgroundColor?: Colors[keyof Colors] | 'transparent';
+  backgroundColor?: ColorValue;
   /** Define items borderBottom if true */
   borderBottom?: boolean;
   /** Used to locate this component in end-to-end tests. Defaults to `"Tabs"`. */
@@ -47,7 +47,7 @@ interface TabsProps {
   /** Define which size tab will have. Defaults to `"medium"`. */
   size?: Size;
   /** Tab border color */
-  borderColor?: Colors[keyof Colors] | 'transparent';
+  borderColor?: ColorValue;
   /** Callback called when a tab is selected */
   onChange: (value: string) => void;
   /** When provided, defines which tab will be selected at first */
@@ -62,22 +62,27 @@ interface TabsProps {
 function Tabs({
   disabled = false,
   activeItemColor = 'transparent',
-  activeTextColor,
+  activeTextColor: activeTextColorProp,
   backgroundColor = 'transparent',
   borderBottom = false,
   defaultSelected,
-  disabledColor,
-  textColor,
+  disabledColor: disabledColorProp,
+  textColor: textColorProp,
   onChange,
   items,
   borderColor = 'transparent',
-  size = sizes.Medium,
+  size = 'medium',
   testID = 'Tabs',
   alignment = 'left',
 }: TabsProps) {
   const didMount = useDidMount();
+  const theme = useTheme();
   const TextComponent = getSecondaryTextFromSize(size);
   const [selectedItem, setSelectedItem] = useState(defaultSelected || items[0].value);
+
+  const textColor = textColorProp ?? theme.text.primary;
+  const activeTextColor = activeTextColorProp ?? theme.action.foreground;
+  const disabledColor = disabledColorProp ?? theme.text.disabled;
 
   const scrollViewStyle = [
     styles.container,

@@ -2,7 +2,7 @@ import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import Tabs, { TabItem } from '../Tabs';
-import { colors } from '@magnetis/astro-galaxy-tokens';
+import { colors as palette } from '@pedrohalmeida/astro-tokens/native';
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -10,10 +10,10 @@ beforeEach(() => {
 
 const items: TabItem[] = [
   { label: 'Item #1', value: 'item-1', icon: 'Cake' },
-  { label: 'Item #2', value: 'item-2', activeColor: colors.mars500, activeTextColor: colors.space700 },
+  { label: 'Item #2', value: 'item-2', activeColor: palette.red500, activeTextColor: palette.neutral700 },
   { label: 'Item #3', value: 'item-3', disabled: true },
-  { label: 'Item #4', value: 'item-4', activeColor: colors.venus500 },
-  { label: 'Item #5', value: 'item-5', activeTextColor: colors.earth500 },
+  { label: 'Item #4', value: 'item-4', activeColor: palette.pink500 },
+  { label: 'Item #5', value: 'item-5', activeTextColor: palette.green500 },
   { label: 'Item #6', value: 'item-6' },
 ];
 
@@ -22,11 +22,11 @@ const onChange = jest.fn();
 const props = {
   items,
   onChange,
-  backgroundColor: colors.space100,
-  textColor: colors.moon900,
-  activeItemColor: colors.uranus500,
-  activeTextColor: colors.space100,
-  disabledColor: colors.moon200,
+  backgroundColor: palette.white,
+  textColor: palette.neutral900,
+  activeItemColor: palette.blue600,
+  activeTextColor: palette.white,
+  disabledColor: palette.neutral200,
 };
 
 describe('Tabs', () => {
@@ -47,7 +47,7 @@ describe('Tabs', () => {
         borderRadius: 24,
         borderWidth: 1,
         borderColor: 'transparent',
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
       })
     );
 
@@ -68,26 +68,26 @@ describe('Tabs', () => {
 
     expect(getByTestId('Tabs.Item.Pressable-item-1').props.style[2]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.uranus500,
+        backgroundColor: palette.blue600,
         paddingHorizontal: 16 * 1.5,
       })
     );
     expect(getByText('Item #1').props.style).toEqual(
       expect.objectContaining({
-        color: colors.space100,
-        fontFamily: 'Lato-Regular',
+        color: palette.white,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
     expect(getByTestId('Tabs.Item.Pressable-item-2').props.style[2]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
       })
     );
     expect(getByText('Item #2').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
-        fontFamily: 'Lato-Regular',
+        color: palette.neutral900,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
@@ -98,44 +98,44 @@ describe('Tabs', () => {
     );
     expect(getByText('Item #3').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon200,
-        fontFamily: 'Lato-Regular',
+        color: palette.neutral200,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
     expect(getByTestId('Tabs.Item.Pressable-item-4').props.style[2]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
       })
     );
     expect(getByText('Item #4').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
-        fontFamily: 'Lato-Regular',
+        color: palette.neutral900,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
     expect(getByTestId('Tabs.Item.Pressable-item-5').props.style[2]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
       })
     );
     expect(getByText('Item #5').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
-        fontFamily: 'Lato-Regular',
+        color: palette.neutral900,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
     expect(getByTestId('Tabs.Item.Pressable-item-6').props.style[2]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
       })
     );
     expect(getByText('Item #6').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
-        fontFamily: 'Lato-Regular',
+        color: palette.neutral900,
+        fontFamily: 'Poppins-Regular',
       })
     );
   });
@@ -189,8 +189,8 @@ describe('Tabs', () => {
     );
     expect(getByText('Item #1').props.style).toEqual(
       expect.objectContaining({
-        color: colors.space100,
-        fontFamily: 'Lato-Regular',
+        color: palette.white,
+        fontFamily: 'Poppins-Regular',
       })
     );
   });
@@ -206,24 +206,24 @@ describe('Tabs', () => {
 
     expect(getByTestId('Tabs.Item.Pressable-item-1').props.style[2]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.uranus500,
+        backgroundColor: palette.blue600,
       })
     );
     expect(getByText('Item #1').props.style).toEqual(
       expect.objectContaining({
-        color: colors.space100,
+        color: palette.white,
       })
     );
 
     await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-2'));
     expect(getByTestId('Tabs.Item.Pressable-item-2').props.style[2]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.mars500,
+        backgroundColor: palette.red500,
       })
     );
     expect(getByText('Item #2').props.style).toEqual(
       expect.objectContaining({
-        color: colors.space700,
+        color: palette.neutral700,
       })
     );
 
@@ -235,43 +235,43 @@ describe('Tabs', () => {
     );
     expect(getByText('Item #3').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon200,
+        color: palette.neutral200,
       })
     );
 
     await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-4'));
     expect(getByTestId('Tabs.Item.Pressable-item-4').props.style[2]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.venus500,
+        backgroundColor: palette.pink500,
       })
     );
     expect(getByText('Item #4').props.style).toEqual(
       expect.objectContaining({
-        color: colors.space100,
+        color: palette.white,
       })
     );
 
     await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-5'));
     expect(getByTestId('Tabs.Item.Pressable-item-5').props.style[2]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.uranus500,
+        backgroundColor: palette.blue600,
       })
     );
     expect(getByText('Item #5').props.style).toEqual(
       expect.objectContaining({
-        color: colors.earth500,
+        color: palette.green500,
       })
     );
 
     await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-6'));
     expect(getByTestId('Tabs.Item.Pressable-item-6').props.style[2]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.uranus500,
+        backgroundColor: palette.blue600,
       })
     );
     expect(getByText('Item #6').props.style).toEqual(
       expect.objectContaining({
-        color: colors.space100,
+        color: palette.white,
       })
     );
   });
@@ -394,8 +394,8 @@ describe('Tabs', () => {
     );
     expect(getByText('Item #1').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon200,
-        fontFamily: 'Lato-Regular',
+        color: palette.neutral200,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
@@ -406,8 +406,8 @@ describe('Tabs', () => {
     );
     expect(getByText('Item #2').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon200,
-        fontFamily: 'Lato-Regular',
+        color: palette.neutral200,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
@@ -418,8 +418,8 @@ describe('Tabs', () => {
     );
     expect(getByText('Item #3').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon200,
-        fontFamily: 'Lato-Regular',
+        color: palette.neutral200,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
@@ -430,8 +430,8 @@ describe('Tabs', () => {
     );
     expect(getByText('Item #4').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon200,
-        fontFamily: 'Lato-Regular',
+        color: palette.neutral200,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
@@ -442,8 +442,8 @@ describe('Tabs', () => {
     );
     expect(getByText('Item #5').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon200,
-        fontFamily: 'Lato-Regular',
+        color: palette.neutral200,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
@@ -454,15 +454,15 @@ describe('Tabs', () => {
     );
     expect(getByText('Item #6').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon200,
-        fontFamily: 'Lato-Regular',
+        color: palette.neutral200,
+        fontFamily: 'Poppins-Regular',
       })
     );
   });
 
   it('renders correctly when borderBottom is true', async () => {
     const { getByTestId, getByText } = await render(
-      <Tabs {...props} disabledColor={colors.uranus600} borderBottom={true} />
+      <Tabs {...props} disabledColor={palette.blue700} borderBottom={true} />
     );
 
     // Check ScrolView styles
@@ -498,7 +498,7 @@ describe('Tabs', () => {
       expect.objectContaining({
         backgroundColor: 'transparent',
         paddingHorizontal: 24,
-        borderBottomColor: colors.space100,
+        borderBottomColor: palette.white,
       })
     );
     expect(getByTestId('Tabs.Item.Pressable-item-1').props.style[1]).toEqual(
@@ -511,8 +511,8 @@ describe('Tabs', () => {
     );
     expect(getByText('Item #1').props.style).toEqual(
       expect.objectContaining({
-        color: colors.space100,
-        fontFamily: 'Lato-Regular',
+        color: palette.white,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
@@ -520,7 +520,7 @@ describe('Tabs', () => {
       expect.objectContaining({
         backgroundColor: 'transparent',
         paddingHorizontal: 24,
-        borderBottomColor: colors.uranus600,
+        borderBottomColor: palette.blue700,
       })
     );
     expect(getByTestId('Tabs.Item.Pressable-item-3').props.style[1]).toEqual(
@@ -533,8 +533,8 @@ describe('Tabs', () => {
     );
     expect(getByText('Item #3').props.style).toEqual(
       expect.objectContaining({
-        color: colors.uranus600,
-        fontFamily: 'Lato-Regular',
+        color: palette.blue700,
+        fontFamily: 'Poppins-Regular',
       })
     );
   });

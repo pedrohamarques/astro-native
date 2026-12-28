@@ -1,8 +1,10 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import IconLinkButton from '../IconLinkButton';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 const onPress = jest.fn();
 
@@ -19,8 +21,8 @@ describe('Outline Icon Label Button', () => {
 
     expect(text.props.style).toEqual(
       expect.objectContaining({
-        color: colors.space100,
-        fontFamily: 'Lato-Regular',
+        color: light.action.foreground,
+        fontFamily: 'Poppins-Regular',
         fontSize: 16,
       })
     );
@@ -39,8 +41,8 @@ describe('Outline Icon Label Button', () => {
 
     expect(text.props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon300,
-        fontFamily: 'Lato-Regular',
+        color: light.text.disabled,
+        fontFamily: 'Poppins-Regular',
         fontSize: 16,
       })
     );
@@ -55,8 +57,8 @@ describe('Outline Icon Label Button', () => {
 
     expect(text.props.style).toEqual(
       expect.objectContaining({
-        color: colors.space100,
-        fontFamily: 'Lato-Regular',
+        color: light.action.foreground,
+        fontFamily: 'Poppins-Regular',
         fontSize: 16,
       })
     );

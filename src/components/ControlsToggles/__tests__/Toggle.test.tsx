@@ -1,9 +1,11 @@
 import React from 'react';
 import { fireEvent, render, act } from '@testing-library/react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import Toggle from '../Toggle';
 import { setupTimeTravel, timeTravel } from '../../../../timeTravel';
+import { themes, colors as palette } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 beforeEach(setupTimeTravel);
 afterEach(() => {
@@ -23,14 +25,14 @@ describe('Toggle', () => {
         width: 50,
         height: 30,
         borderRadius: 28,
-        backgroundColor: colors.moon400,
+        backgroundColor: light.control.track,
       })
     );
 
     expect(bulletStyle).toEqual(
       expect.objectContaining({
         transform: [{ translateX: 1 }],
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
         position: 'absolute',
         borderRadius: 28,
         height: 28,
@@ -50,14 +52,14 @@ describe('Toggle', () => {
         width: 50,
         height: 30,
         borderRadius: 28,
-        backgroundColor: colors.uranus500,
+        backgroundColor: light.control.trackActive,
       })
     );
 
     expect(bulletStyle).toEqual(
       expect.objectContaining({
         transform: [{ translateX: 21 }],
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
         position: 'absolute',
         borderRadius: 28,
         height: 28,
@@ -77,14 +79,14 @@ describe('Toggle', () => {
         width: 50,
         height: 30,
         borderRadius: 28,
-        backgroundColor: colors.moon200,
+        backgroundColor: light.background.disabled,
       })
     );
 
     expect(bulletStyle).toEqual(
       expect.objectContaining({
         transform: [{ translateX: 1 }],
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
         position: 'absolute',
         borderRadius: 28,
         height: 28,
@@ -107,14 +109,14 @@ describe('Toggle', () => {
         width: 50,
         height: 30,
         borderRadius: 28,
-        backgroundColor: colors.moon400,
+        backgroundColor: light.control.track,
       })
     );
 
     expect(bulletStyle).toEqual(
       expect.objectContaining({
         transform: [{ translateX: 1 }],
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
         position: 'absolute',
         borderRadius: 28,
         height: 28,
@@ -135,14 +137,14 @@ describe('Toggle', () => {
         width: 50,
         height: 30,
         borderRadius: 28,
-        backgroundColor: colors.uranus500,
+        backgroundColor: light.control.trackActive,
       })
     );
 
     expect(bulletStyle).toEqual(
       expect.objectContaining({
         transform: [{ translateX: 21 }],
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
         position: 'absolute',
         borderRadius: 28,
         height: 28,
@@ -162,14 +164,14 @@ describe('Toggle', () => {
         width: 50,
         height: 30,
         borderRadius: 28,
-        backgroundColor: colors.uranus500,
+        backgroundColor: light.control.trackActive,
       })
     );
 
     expect(bulletStyle).toEqual(
       expect.objectContaining({
         transform: [{ translateX: 21 }],
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
         position: 'absolute',
         borderRadius: 28,
         height: 28,
@@ -190,14 +192,14 @@ describe('Toggle', () => {
         width: 50,
         height: 30,
         borderRadius: 28,
-        backgroundColor: colors.moon400,
+        backgroundColor: light.control.track,
       })
     );
 
     expect(bulletStyle).toEqual(
       expect.objectContaining({
         transform: [{ translateX: 1 }],
-        backgroundColor: colors.space100,
+        backgroundColor: palette.white,
         position: 'absolute',
         borderRadius: 28,
         height: 28,

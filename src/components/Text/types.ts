@@ -1,8 +1,8 @@
 import { ReactNode } from 'react';
-import { TextProps } from 'react-native';
+import type { ColorValue, TextProps } from 'react-native';
 
 interface BaseTextProps extends TextProps {
-  color?: string;
+  color?: ColorValue;
   align?: 'auto' | 'left' | 'right' | 'center' | 'justify';
   children: ReactNode;
 }

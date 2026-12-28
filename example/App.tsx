@@ -1,20 +1,18 @@
-import { colors } from '@magnetis/astro-galaxy-tokens';
 import * as Astro from '@pedrohalmeida/astro-native';
-import type { IconProps, TabItem } from '@pedrohalmeida/astro-native';
+import type { ColorScheme, IconProps, TabItem } from '@pedrohalmeida/astro-native';
 import { useFonts } from 'expo-font';
+import { StatusBar } from 'expo-status-bar';
 import { ComponentType, ReactNode, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 const fonts = {
-  'Lato-Regular': require('../src/assets/fonts/Lato-Regular.ttf'),
-  'Lato-Bold': require('../src/assets/fonts/Lato-Bold.ttf'),
-  'Poppins-Regular': require('../src/assets/fonts/Poppins-Regular.ttf'),
-  'Poppins-Medium': require('../src/assets/fonts/Poppins-Medium.ttf'),
-  'Poppins-SemiBold': require('../src/assets/fonts/Poppins-SemiBold.ttf'),
-  'Poppins-Bold': require('../src/assets/fonts/Poppins-Bold.ttf'),
-  'Poppins-Black': require('../src/assets/fonts/Poppins-Black.ttf'),
+  'Poppins-Regular': require('./assets/fonts/Poppins-Regular.ttf'),
+  'Poppins-SemiBold': require('./assets/fonts/Poppins-SemiBold.ttf'),
+  'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
 };
+
+const schemes = [undefined, 'light', 'dark'] as const;
 
 const texts = [
   'TitleLarge',
@@ -44,9 +42,11 @@ const tabs: TabItem[] = [
 const noop = () => {};
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
+  const theme = Astro.useTheme();
+
   return (
     <View style={styles.section}>
-      <Text accessibilityRole="header" style={styles.heading}>
+      <Text accessibilityRole="header" style={[styles.heading, { color: theme.text.primary }]}>
         {title}
       </Text>
       {children}
@@ -57,14 +57,17 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function Buttons() {
   const [presses, setPresses] = useState(0);
   const press = () => setPresses((count) => count + 1);
+  const theme = Astro.useTheme();
 
   return (
     <Section title="Buttons">
-      <Text testID="presses">Pressed {presses} times</Text>
+      <Text testID="presses" style={{ color: theme.text.primary }}>
+        Pressed {presses} times
+      </Text>
       <Astro.PrimaryButton text="Primary" onPress={press} />
       <Astro.PrimaryButton text="Loading" loading onPress={press} />
       <Astro.PrimaryButton text="Disabled" disabled onPress={press} />
-      <Astro.OutlineButton text="Outline" color="mars" onPress={press} />
+      <Astro.OutlineButton text="Outline" intent="danger" onPress={press} />
       <Astro.IconLabelButton text="Icon and label" icon="Heart" onPress={press} />
       <Astro.GhostIconLabelButton text="Ghost icon and label" icon="Heart" onPress={press} />
       <Astro.OutlineIconLabelButton text="Outline icon and label" icon="Heart" onPress={press} />
@@ -73,8 +76,9 @@ function Buttons() {
         <Astro.GhostIconButton icon="Trash" accessibilityLabel="Delete" onPress={press} />
         <Astro.OutlineIconButton icon="Trash" accessibilityLabel="Delete" onPress={press} />
       </View>
-      <View style={[styles.row, styles.dark]}>
-        <Astro.IconLinkButton text="Icon link" icon="Link" onPress={press} />
+      <Astro.IconLinkButton text="Icon link" icon="Link" onPress={press} />
+      <View style={[styles.row, styles.inverse, { backgroundColor: theme.background.inverse }]}>
+        <Astro.OutlineButton text="Inverse" intent="inverse" onPress={press} />
       </View>
       <Astro.Link onPress={press}>
         <Astro.PrimaryTextMedium>Link</Astro.PrimaryTextMedium>
@@ -85,6 +89,7 @@ function Buttons() {
 
 function Controls() {
   const [sliderValue, setSliderValue] = useState(0);
+  const theme = Astro.useTheme();
 
   return (
     <Section title="Controls and toggles">
@@ -105,22 +110,11 @@ function Controls() {
         maximumValue={30}
         onValueChange={setSliderValue}
       />
-      <Text testID="slider">Slider value: {sliderValue}</Text>
-      <Astro.Tabs
-        items={tabs}
-        textColor={colors.moon900}
-        activeTextColor={colors.uranus500}
-        disabledColor={colors.moon300}
-        onChange={noop}
-      />
-      <Astro.Selection
-        items={tabs}
-        textColor={colors.moon900}
-        activeTextColor={colors.space100}
-        activeItemColor={colors.uranus500}
-        disabledColor={colors.moon300}
-        onChange={noop}
-      />
+      <Text testID="slider" style={{ color: theme.text.primary }}>
+        Slider value: {sliderValue}
+      </Text>
+      <Astro.Tabs items={tabs} onChange={noop} />
+      <Astro.Selection items={tabs} onChange={noop} />
     </Section>
   );
 }
@@ -142,9 +136,47 @@ function Inputs() {
   );
 }
 
+function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChange: () => void }) {
+  const [showIcons, setShowIcons] = useState(true);
+  const theme = Astro.useTheme();
+  const textStyle = { color: theme.text.primary };
+
+  return (
+    <SafeAreaView style={[styles.screen, { backgroundColor: theme.background.default }]}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <Pressable accessibilityRole="button" onPress={onSchemeChange}>
+          <Text style={textStyle}>Theme: {scheme ?? 'system'}</Text>
+        </Pressable>
+        <Section title="Text">
+          {texts.map((name) => {
+            const Component = Astro[name];
+            return <Component key={name}>{name}</Component>;
+          })}
+        </Section>
+        <Buttons />
+        <Controls />
+        <Inputs />
+        <Section title={`Icons (${icons.length})`}>
+          <Pressable accessibilityRole="button" onPress={() => setShowIcons(!showIcons)}>
+            <Text style={textStyle}>{showIcons ? 'Hide' : 'Show'} icons</Text>
+          </Pressable>
+          {showIcons && (
+            <View style={styles.row}>
+              {icons.map(([name, Icon]) => (
+                <Icon key={name} id={name} />
+              ))}
+              <Astro.HeartIcon id="gradient" gradient="milkyWay" size={48} />
+            </View>
+          )}
+        </Section>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
 export default function App() {
   const [fontsLoaded, fontError] = useFonts(fonts);
-  const [showIcons, setShowIcons] = useState(true);
+  const [scheme, setScheme] = useState<ColorScheme>();
 
   if (!fontsLoaded && !fontError) {
     return null;
@@ -152,41 +184,19 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.screen}>
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Section title="Text">
-            {texts.map((name) => {
-              const Component = Astro[name];
-              return <Component key={name}>{name}</Component>;
-            })}
-          </Section>
-          <Buttons />
-          <Controls />
-          <Inputs />
-          <Section title={`Icons (${icons.length})`}>
-            <Pressable accessibilityRole="button" onPress={() => setShowIcons(!showIcons)}>
-              <Text>{showIcons ? 'Hide' : 'Show'} icons</Text>
-            </Pressable>
-            {showIcons && (
-              <View style={styles.row}>
-                {icons.map(([name, Icon]) => (
-                  <Icon key={name} id={name} color={colors.moon900} />
-                ))}
-                <Astro.HeartIcon id="gradient" gradient="milkyWay" size={48} />
-              </View>
-            )}
-          </Section>
-        </ScrollView>
-      </SafeAreaView>
+      <Astro.ThemeProvider colorScheme={scheme}>
+        <StatusBar style={scheme === 'light' ? 'dark' : scheme === 'dark' ? 'light' : 'auto'} />
+        <Screen scheme={scheme} onSchemeChange={() => setScheme(schemes[(schemes.indexOf(scheme) + 1) % 3])} />
+      </Astro.ThemeProvider>
     </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#ffffff' },
+  screen: { flex: 1 },
   content: { padding: 16, width: '100%', maxWidth: 480, alignSelf: 'center' },
   section: { marginBottom: 32, gap: 8 },
   heading: { fontSize: 20, fontWeight: 'bold' },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
-  dark: { backgroundColor: '#22344a', padding: 8 },
+  inverse: { padding: 8, borderRadius: 8 },
 });

@@ -1,14 +1,14 @@
 import React, { ComponentRef, useRef, useState } from 'react';
 import { TextInput as RNTextInput, Pressable, StyleSheet, View, TextStyle } from 'react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { getFontSize } from '../../tokens/utils';
-import { lato } from '../../tokens/fonts';
+import { getFontSize } from '../sizes';
+import { textStyles } from '@pedrohalmeida/astro-tokens/native';
 import InputLabel from './InputLabel';
 import type { BaseInputProps } from './types';
 import InputStatusIcon from './InputStatusIcon';
 import InputErrorMessage from './InputErrorMessage';
 import { getInputBackgroundColor, getInputBorderColor } from './utils';
+import { useTheme } from '../../theme';
 
 interface MaskedInputProps extends BaseInputProps {
   /** A placeholder string generally describing value format */
@@ -40,6 +40,7 @@ function MaskedInput({
 }: MaskedInputProps) {
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
 
+  const theme = useTheme();
   const [hasFocus, setHasFocus] = useState(false);
 
   const hasError = touched && Boolean(error) && !disabled;
@@ -48,12 +49,13 @@ function MaskedInput({
   const baseSize = getFontSize(large ? 'large' : 'medium');
 
   const computedContainerStyles = {
-    backgroundColor: getInputBackgroundColor({ disabled }),
-    borderColor: getInputBorderColor({ disabled, hasError, validated, hasFocus }),
+    backgroundColor: getInputBackgroundColor(theme, { disabled }),
+    borderColor: getInputBorderColor(theme, { disabled, hasError, validated, hasFocus }),
   };
   const computedInputStyles = {
     paddingLeft: baseSize,
     fontSize: baseSize,
+    color: theme.text.primary,
     paddingRight: hasError || validated ? 56 : baseSize,
     textAlign: 'left' as TextStyle['textAlign'],
   };
@@ -93,7 +95,7 @@ function MaskedInput({
         <RNTextInput
           {...props}
           caretHidden={blockCursor}
-          placeholderTextColor={colors.moon300}
+          placeholderTextColor={theme.text.secondary}
           testID={testID}
           editable={!disabled}
           style={[styles.input, computedInputStyles]}
@@ -116,7 +118,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   input: {
-    fontFamily: lato,
+    fontFamily: textStyles.bodyMedium.fontFamily,
     paddingBottom: 8,
     paddingTop: 28,
   },

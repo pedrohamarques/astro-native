@@ -1,8 +1,11 @@
 import React from 'react';
+import { Platform } from 'react-native';
 import { fireEvent, render } from '@testing-library/react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import Slider from '../Slider';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 const mockOnValueChange = jest.fn();
 
@@ -16,19 +19,19 @@ describe('Slider', () => {
       <Slider onValueChange={mockOnValueChange} label="Deadline" minimumValue={1} maximumValue={10} />
     );
 
-    expect(getByTestId('Slider').props.minimumTrackTintColor).toEqual(colors.uranus500);
-    expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(colors.moon400);
+    expect(getByTestId('Slider').props.minimumTrackTintColor).toEqual(light.control.trackActive);
+    expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(light.control.track);
 
     expect(getByText('1 ').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
-        fontFamily: 'Lato-Bold',
+        color: light.text.primary,
+        fontFamily: 'Poppins-SemiBold',
       })
     );
     expect(getByText('Deadline').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
-        fontFamily: 'Lato-Regular',
+        color: light.text.primary,
+        fontFamily: 'Poppins-Regular',
       })
     );
   });
@@ -38,19 +41,19 @@ describe('Slider', () => {
       <Slider unit="days" onValueChange={mockOnValueChange} label="Deadline" minimumValue={1} maximumValue={10} />
     );
 
-    expect(getByTestId('Slider').props.minimumTrackTintColor).toEqual(colors.uranus500);
-    expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(colors.moon400);
+    expect(getByTestId('Slider').props.minimumTrackTintColor).toEqual(light.control.trackActive);
+    expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(light.control.track);
 
     expect(getByText('1 days').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
-        fontFamily: 'Lato-Bold',
+        color: light.text.primary,
+        fontFamily: 'Poppins-SemiBold',
       })
     );
     expect(getByText('Deadline').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
-        fontFamily: 'Lato-Regular',
+        color: light.text.primary,
+        fontFamily: 'Poppins-Regular',
       })
     );
   });
@@ -67,19 +70,19 @@ describe('Slider', () => {
       />
     );
 
-    expect(getByTestId('Slider').props.minimumTrackTintColor).toEqual(colors.uranus600);
-    expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(colors.uranus400);
+    expect(getByTestId('Slider').props.minimumTrackTintColor).toEqual(light.control.trackActive);
+    expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(light.control.trackActive);
 
     expect(getByText('1 day').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
-        fontFamily: 'Lato-Bold',
+        color: light.text.primary,
+        fontFamily: 'Poppins-SemiBold',
       })
     );
     expect(getByText('Deadline').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
-        fontFamily: 'Lato-Regular',
+        color: light.text.primary,
+        fontFamily: 'Poppins-Regular',
       })
     );
 
@@ -110,20 +113,20 @@ describe('Slider', () => {
       />
     );
 
-    expect(getByTestId('Slider').props.minimumTrackTintColor).toEqual(colors.moon200);
-    expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(colors.moon200);
+    expect(getByTestId('Slider').props.minimumTrackTintColor).toEqual(light.border.disabled);
+    expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(light.border.disabled);
     expect(getByTestId('Slider').props.disabled).toBe(true);
 
     expect(getByText('1 day').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon200,
-        fontFamily: 'Lato-Bold',
+        color: light.text.disabled,
+        fontFamily: 'Poppins-SemiBold',
       })
     );
     expect(getByText('Deadline').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon200,
-        fontFamily: 'Lato-Regular',
+        color: light.text.disabled,
+        fontFamily: 'Poppins-Regular',
       })
     );
   });
@@ -220,5 +223,13 @@ describe('Slider', () => {
 
     expect(mockHandleOnSlidingComplete).toHaveBeenCalledTimes(1);
     expect(mockHandleOnSlidingComplete).toHaveBeenCalledWith(9);
+  });
+
+  it('colors the thumb from the theme where the default is not white', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    const { getByTestId } = await render(<Slider minimumValue={0} maximumValue={10} onValueChange={jest.fn()} />);
+
+    expect(getByTestId('Slider').props.thumbTintColor).toEqual(light.control.trackActive);
+    jest.restoreAllMocks();
   });
 });

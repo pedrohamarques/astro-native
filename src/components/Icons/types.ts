@@ -1,8 +1,7 @@
-import { Colors } from '@magnetis/astro-galaxy-tokens';
-import { GradientID } from '../../tokens/gradients';
-
-import type { GestureResponderEvent } from 'react-native';
+import type { ColorValue, GestureResponderEvent } from 'react-native';
 import type { SvgProps } from 'react-native-svg';
+
+import type { GradientID } from './utils';
 
 export interface IconProps extends Omit<SvgProps, 'color' | 'onPress'> {
   /** Id for icon gradient. Recomended to pass a unique value. */
@@ -13,8 +12,8 @@ export interface IconProps extends Omit<SvgProps, 'color' | 'onPress'> {
   width?: number | string;
   /** Height value */
   height?: number | string;
-  /** A valid color for Astro's colors */
-  color?: Colors[keyof Colors];
+  /** Icon color. Defaults to the theme's primary text color. */
+  color?: ColorValue;
   /** Size value. This value will be used as icon's width and height internally */
   size?: number;
   /** Called when a single tap gesture is detected */

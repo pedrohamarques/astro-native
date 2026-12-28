@@ -13,5 +13,6 @@ Alysson Lopes, Luciano Lima, julianosbento, Carlos Berti, Victor Heringer,
 Tobias Ulrich, Renato Freire, Murillo de Miranda Pereira, Sarah Rúbia,
 Pedro Antonio Cerdeirinha, Michele-Camargo and an-mag.
 
-The fonts in src/assets/fonts are licensed separately under the SIL Open Font
-License 1.1. See the OFL-*.txt files in that folder.
+The Poppins fonts in example/assets/fonts are used by the example app and Storybook
+only. They are licensed separately under the SIL Open Font License 1.1. See
+OFL-Poppins.txt in that folder.

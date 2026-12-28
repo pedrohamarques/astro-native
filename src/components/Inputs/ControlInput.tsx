@@ -1,14 +1,15 @@
 import React, { ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
 import { TextInput, View, Pressable, StyleSheet } from 'react-native';
 
-import { getFontSize } from '../../tokens/utils';
-import { lato } from '../../tokens/fonts';
+import { getFontSize } from '../sizes';
+import { textStyles } from '@pedrohalmeida/astro-tokens/native';
 import InputLabel from './InputLabel';
 import { BaseInputProps } from './types';
 import InputErrorMessage from './InputErrorMessage';
 import { formatRawValueToCurrency, getInputBackgroundColor, getInputBorderColor } from './utils';
 import { CircleLessIcon, CircleMoreIcon } from '../Icons';
 import useDidMount from '../../hooks/useDidMount';
+import { useTheme } from '../../theme';
 
 interface ControlInputProps extends Omit<BaseInputProps, 'onChangeText'> {
   /** Amount which value will increase or decrease */
@@ -54,6 +55,7 @@ function ControlInput({
 }: ControlInputProps) {
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const didMount = useDidMount();
+  const theme = useTheme();
 
   const [hasFocus, setHasFocus] = useState(false);
   const [rawValue, setRawValue] = useState(initialValue);
@@ -61,7 +63,7 @@ function ControlInput({
   const hasError = touched && Boolean(error) && !disabled;
   const baseSize = getFontSize(large ? 'large' : 'medium');
   const iconSize = baseSize * 2;
-  const mainColor = getInputBorderColor({ disabled, hasError, validated, hasFocus });
+  const mainColor = getInputBorderColor(theme, { disabled, hasError, validated, hasFocus });
 
   const formattedValue = useMemo(
     () => (disabled ? '' : formatRawValueToCurrency({ decimalSeparator, milesimalSeparator, rawValue, enableCents })),
@@ -69,13 +71,14 @@ function ControlInput({
   );
 
   const computedContainerStyles = {
-    backgroundColor: getInputBackgroundColor({ disabled }),
+    backgroundColor: getInputBackgroundColor(theme, { disabled }),
     borderColor: mainColor,
     paddingRight: baseSize,
   };
   const computedInputStyles = {
     paddingLeft: baseSize,
     fontSize: baseSize,
+    color: theme.text.primary,
   };
 
   function handleInputPress() {
@@ -187,7 +190,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontFamily: lato,
+    fontFamily: textStyles.bodyMedium.fontFamily,
     paddingBottom: 8,
     paddingTop: 28,
   },

@@ -1,7 +1,7 @@
 import React from 'react';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { lato, latoBold } from '../../tokens/fonts';
+import { useTheme } from '../../theme';
+import { getTextStyle, Size } from '../sizes';
 import { BaseTextProps } from './types';
 import BaseText from './BaseText';
 
@@ -11,76 +11,73 @@ export interface SecondaryTextProps extends BaseTextProps {
 
 function BaseSecondaryText({
   bold = false,
-  color = colors.moon900,
+  color,
   align = 'center',
-  fontSize,
+  size,
   children,
   ...props
-}: SecondaryTextProps & { fontSize: number }) {
-  const baseProps = {
-    color,
-    align,
-    fontFamily: bold ? latoBold : lato,
-    fontSize,
-  };
+}: SecondaryTextProps & { size: Size }) {
+  const theme = useTheme();
+
   return (
-    <BaseText {...props} {...baseProps}>
+    <BaseText
+      {...props}
+      color={color ?? theme.text.primary}
+      align={align}
+      textStyle={getTextStyle(size, { strong: bold })}
+    >
       {children}
     </BaseText>
   );
 }
 
 /**
- * Very small primary text
+ * Very small secondary text
  *
- * - Font-family: Lato
- * - Size: 12px
+ * - Text style: `caption`
  */
 export function SecondaryTextVerySmall({ children, ...props }: SecondaryTextProps) {
   return (
-    <BaseSecondaryText {...props} fontSize={12}>
+    <BaseSecondaryText {...props} size="very-small">
       {children}
     </BaseSecondaryText>
   );
 }
 
 /**
- * Small primary text
+ * Small secondary text
  *
- * - Font-family: Lato
- * - Size: 14px
+ * - Text style: `bodySmall`
  */
 export function SecondaryTextSmall({ children, ...props }: SecondaryTextProps) {
   return (
-    <BaseSecondaryText {...props} fontSize={14}>
+    <BaseSecondaryText {...props} size="small">
       {children}
     </BaseSecondaryText>
   );
 }
 
 /**
- * Medium primary text
+ * Medium secondary text
  *
- * - Font-family: Lato
- * - Size: 16px
+ * - Text style: `bodyMedium`
  */
 export function SecondaryTextMedium({ children, ...props }: SecondaryTextProps) {
   return (
-    <BaseSecondaryText {...props} fontSize={16}>
+    <BaseSecondaryText {...props} size="medium">
       {children}
     </BaseSecondaryText>
   );
 }
 
 /**
- * Large primary text
+ * Large secondary text
  *
- * - Font-family: Lato
- * - Size: 24px
+ * - Text style: `bodyExtraLarge`, or `headingMedium` when bold
  */
 export function SecondaryTextLarge({ children, ...props }: SecondaryTextProps) {
   return (
-    <BaseSecondaryText {...props} fontSize={24}>
+    <BaseSecondaryText {...props} size="large">
       {children}
     </BaseSecondaryText>
   );

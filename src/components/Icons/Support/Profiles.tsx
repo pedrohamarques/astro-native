@@ -1,10 +1,9 @@
 import React from 'react';
 import { Path } from 'react-native-svg';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import { IconProps } from '../types';
 import BaseIcon from '../BaseIcon';
-import { getFill } from '../utils';
+import useIconFill from '../useIconFill';
 
 <svg width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path
@@ -27,15 +26,8 @@ import { getFill } from '../utils';
   />
 </svg>;
 
-function Profiles({
-  id = 'ProfilesIcon',
-  color = colors.space100,
-  viewBox = '0 0 32 32',
-  width = 32,
-  height = 32,
-  ...props
-}: IconProps) {
-  const fill = React.useMemo(() => getFill({ gradient: props.gradient, color, id }), [color, props.gradient, id]);
+function Profiles({ id = 'ProfilesIcon', color, viewBox = '0 0 32 32', width = 32, height = 32, ...props }: IconProps) {
+  const fill = useIconFill({ gradient: props.gradient, color, id });
 
   return (
     <BaseIcon id={id} color={color} width={width} height={height} viewBox={viewBox} {...props}>

@@ -4,7 +4,9 @@ import { render } from '@testing-library/react-native';
 
 import Link from '../Link';
 import { PrimaryTextMedium } from '../../Text';
-import { getButtonMainColor } from '../utils';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 const onPress = jest.fn();
 
@@ -23,14 +25,14 @@ describe('Link', () => {
     expect(getByText('this is a link').props.style).toEqual(
       expect.objectContaining({
         textDecorationLine: 'underline',
-        color: getButtonMainColor('uranus'),
+        color: light.action.foreground,
       })
     );
   });
 
-  it('renders correctly with mars color prop', async () => {
+  it('renders correctly with danger intent', async () => {
     const { getByText } = await render(
-      <Link onPress={onPress} color="mars">
+      <Link onPress={onPress} intent="danger">
         <PrimaryTextMedium>this is a link</PrimaryTextMedium>
       </Link>
     );
@@ -38,37 +40,7 @@ describe('Link', () => {
     expect(getByText('this is a link').props.style).toEqual(
       expect.objectContaining({
         textDecorationLine: 'underline',
-        color: getButtonMainColor('mars'),
-      })
-    );
-  });
-
-  it('renders correctly with string color prop', async () => {
-    const { getByText } = await render(
-      <Link onPress={onPress} color="yellow">
-        <PrimaryTextMedium>this is a link</PrimaryTextMedium>
-      </Link>
-    );
-
-    expect(getByText('this is a link').props.style).toEqual(
-      expect.objectContaining({
-        textDecorationLine: 'underline',
-        color: 'yellow',
-      })
-    );
-  });
-
-  it('renders correctly with hexadecimal color prop', async () => {
-    const { getByText } = await render(
-      <Link onPress={onPress} color="#30458C">
-        <PrimaryTextMedium>this is a link</PrimaryTextMedium>
-      </Link>
-    );
-
-    expect(getByText('this is a link').props.style).toEqual(
-      expect.objectContaining({
-        textDecorationLine: 'underline',
-        color: '#30458C',
+        color: light.action.danger.foreground,
       })
     );
   });

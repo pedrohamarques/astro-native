@@ -103,3 +103,6 @@ example/dist/
 example/android/
 example/ios/
 example/expo-env.d.ts
+
+# Storybook
+storybook-static/

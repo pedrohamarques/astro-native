@@ -1,8 +1,10 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import IconLabelButton from '../IconLabelButton';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 const onPress = jest.fn();
 
@@ -25,20 +27,20 @@ describe('Icon Label Button', () => {
         borderWidth: 2,
         paddingVertical: 8,
         paddingHorizontal: 23,
-        backgroundColor: colors.uranus500,
-        borderColor: colors.uranus500,
+        backgroundColor: light.action.background,
+        borderColor: light.action.background,
       })
     );
 
     expect(text.props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Poppins-SemiBold',
         alignItems: 'center',
       })
     );
     expect(text.props.style[1]).toEqual(
       expect.objectContaining({
-        color: colors.space100,
+        fontFamily: 'Poppins-SemiBold',
+        color: light.action.text,
         fontSize: 16,
         lineHeight: 24,
       })
@@ -54,7 +56,7 @@ describe('Icon Label Button', () => {
 
   it('renders correctly with color Mars', async () => {
     const { getByText, getByTestId } = await render(
-      <IconLabelButton color="mars" text="MyButton" {...props} icon="Alert" />
+      <IconLabelButton intent="danger" text="MyButton" {...props} icon="Alert" />
     );
     const button = getByTestId('IconLabelButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
@@ -66,54 +68,20 @@ describe('Icon Label Button', () => {
         borderWidth: 2,
         paddingVertical: 8,
         paddingHorizontal: 23,
-        backgroundColor: colors.mars500,
-        borderColor: colors.mars500,
+        backgroundColor: light.action.danger.background,
+        borderColor: light.action.danger.background,
       })
     );
 
     expect(text.props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Poppins-SemiBold',
         alignItems: 'center',
       })
     );
     expect(text.props.style[1]).toEqual(
       expect.objectContaining({
-        color: colors.space100,
-        fontSize: 16,
-        lineHeight: 24,
-      })
-    );
-  });
-
-  it('renders correctly with color Venus', async () => {
-    const { getByText, getByTestId } = await render(
-      <IconLabelButton color="venus" text="MyButton" {...props} icon="Alert" />
-    );
-    const button = getByTestId('IconLabelButton');
-    const buttonStyle = Object.assign({}, ...button.props.style);
-    const text = getByText('MyButton');
-
-    expect(buttonStyle).toEqual(
-      expect.objectContaining({
-        borderRadius: 24,
-        borderWidth: 2,
-        paddingVertical: 8,
-        paddingHorizontal: 23,
-        backgroundColor: colors.venus400,
-        borderColor: colors.venus400,
-      })
-    );
-
-    expect(text.props.style[0]).toEqual(
-      expect.objectContaining({
         fontFamily: 'Poppins-SemiBold',
-        alignItems: 'center',
-      })
-    );
-    expect(text.props.style[1]).toEqual(
-      expect.objectContaining({
-        color: colors.space100,
+        color: light.action.danger.text,
         fontSize: 16,
         lineHeight: 24,
       })
@@ -122,7 +90,7 @@ describe('Icon Label Button', () => {
 
   it('renders correctly with color Uranus', async () => {
     const { getByText, getByTestId } = await render(
-      <IconLabelButton color="uranus" text="MyButton" {...props} icon="Alert" />
+      <IconLabelButton intent="primary" text="MyButton" {...props} icon="Alert" />
     );
     const button = getByTestId('IconLabelButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
@@ -134,20 +102,20 @@ describe('Icon Label Button', () => {
         borderWidth: 2,
         paddingVertical: 8,
         paddingHorizontal: 23,
-        backgroundColor: colors.uranus500,
-        borderColor: colors.uranus500,
+        backgroundColor: light.action.background,
+        borderColor: light.action.background,
       })
     );
 
     expect(text.props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Poppins-SemiBold',
         alignItems: 'center',
       })
     );
     expect(text.props.style[1]).toEqual(
       expect.objectContaining({
-        color: colors.space100,
+        fontFamily: 'Poppins-SemiBold',
+        color: light.action.text,
         fontSize: 16,
         lineHeight: 24,
       })
@@ -156,7 +124,7 @@ describe('Icon Label Button', () => {
 
   it('renders correctly with color Earth', async () => {
     const { getByText, getByTestId } = await render(
-      <IconLabelButton color="earth" text="MyButton" {...props} icon="Alert" />
+      <IconLabelButton intent="success" text="MyButton" {...props} icon="Alert" />
     );
     const button = getByTestId('IconLabelButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
@@ -168,20 +136,20 @@ describe('Icon Label Button', () => {
         borderWidth: 2,
         paddingVertical: 8,
         paddingHorizontal: 23,
-        backgroundColor: colors.earth400,
-        borderColor: colors.earth400,
+        backgroundColor: light.action.success.background,
+        borderColor: light.action.success.background,
       })
     );
 
     expect(text.props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Poppins-SemiBold',
         alignItems: 'center',
       })
     );
     expect(text.props.style[1]).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
+        fontFamily: 'Poppins-SemiBold',
+        color: light.action.success.text,
         fontSize: 16,
         lineHeight: 24,
       })
@@ -199,24 +167,20 @@ describe('Icon Label Button', () => {
         borderWidth: 2,
         paddingVertical: 8,
         paddingHorizontal: 23,
-        backgroundColor: colors.uranus500,
-        borderColor: colors.uranus500,
+        backgroundColor: light.action.background,
+        borderColor: light.action.background,
       })
     );
 
-    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.space100);
+    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(light.action.text);
 
     // loading and Earth color
-    await rerender(<IconLabelButton text="MyButton" color="earth" loading {...props} icon="Alert" />);
-    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.moon900);
-
-    // loading and Venus color
-    await rerender(<IconLabelButton text="MyButton" color="venus" loading {...props} icon="Alert" />);
-    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.space100);
+    await rerender(<IconLabelButton text="MyButton" intent="success" loading {...props} icon="Alert" />);
+    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(light.action.success.text);
 
     // loading and Mars color
-    await rerender(<IconLabelButton text="MyButton" color="mars" loading {...props} icon="Alert" />);
-    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.space100);
+    await rerender(<IconLabelButton text="MyButton" intent="danger" loading {...props} icon="Alert" />);
+    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(light.action.danger.text);
   });
 
   it('renders correctly when disabled is true', async () => {
@@ -233,20 +197,20 @@ describe('Icon Label Button', () => {
         borderWidth: 2,
         paddingVertical: 8,
         paddingHorizontal: 23,
-        backgroundColor: colors.moon300,
-        borderColor: colors.moon300,
+        backgroundColor: light.background.disabled,
+        borderColor: light.background.disabled,
       })
     );
 
     expect(text.props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Poppins-SemiBold',
         alignItems: 'center',
       })
     );
     expect(text.props.style[1]).toEqual(
       expect.objectContaining({
-        color: colors.space100,
+        fontFamily: 'Poppins-SemiBold',
+        color: light.text.disabled,
         fontSize: 16,
         lineHeight: 24,
       })
@@ -268,20 +232,20 @@ describe('Icon Label Button', () => {
         borderWidth: 2,
         paddingVertical: 8,
         paddingHorizontal: 23,
-        backgroundColor: colors.moon300,
-        borderColor: colors.moon300,
+        backgroundColor: light.background.disabled,
+        borderColor: light.background.disabled,
       })
     );
 
     expect(text.props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Poppins-SemiBold',
         alignItems: 'center',
       })
     );
     expect(text.props.style[1]).toEqual(
       expect.objectContaining({
-        color: colors.space100,
+        fontFamily: 'Poppins-SemiBold',
+        color: light.text.disabled,
         fontSize: 16,
         lineHeight: 24,
       })
@@ -296,7 +260,7 @@ describe('Icon Label Button', () => {
   });
 
   it('fires onPress prop when pressed', async () => {
-    const { getByTestId } = await render(<IconLabelButton color="earth" text="MyButton" {...props} icon="Alert" />);
+    const { getByTestId } = await render(<IconLabelButton intent="success" text="MyButton" {...props} icon="Alert" />);
     const button = getByTestId('IconLabelButton');
 
     await fireEvent.press(button);

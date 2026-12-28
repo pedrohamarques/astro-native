@@ -1,7 +1,8 @@
 import React from 'react';
 import { LinearGradient, Stop } from 'react-native-svg';
+import { gradients } from '@pedrohalmeida/astro-tokens/native';
 
-import gradients, { GradientID } from '../../tokens/gradients';
+import type { GradientID } from './utils';
 
 interface GradientConfigProps {
   gradient: GradientID;
@@ -9,16 +10,13 @@ interface GradientConfigProps {
 }
 
 function GradientConfig({ gradient, id }: GradientConfigProps) {
-  return gradients[gradient].length === 3 ? (
+  const { colors, locations } = gradients[gradient];
+
+  return (
     <LinearGradient id={id} x1="0" y1="1" x2="1" y2="0">
-      <Stop offset="0%" stopColor={gradients[gradient][0]} stopOpacity="1" />
-      <Stop offset="50%" stopColor={gradients[gradient][1]} stopOpacity="1" />
-      <Stop offset="100%" stopColor={gradients[gradient][2]} stopOpacity="1" />
-    </LinearGradient>
-  ) : (
-    <LinearGradient id={id} x1="0" y1="1" x2="1" y2="0">
-      <Stop offset="0%" stopColor={gradients[gradient][0]} stopOpacity="1" />
-      <Stop offset="100%" stopColor={gradients[gradient][1]} stopOpacity="1" />
+      {colors.map((color, index) => (
+        <Stop key={index} offset={`${locations[index] * 100}%`} stopColor={color} stopOpacity="1" />
+      ))}
     </LinearGradient>
   );
 }

@@ -1,16 +1,4 @@
-import { colors } from '@magnetis/astro-galaxy-tokens';
-
-const BLUR_BORDER_COLOR = colors.moon900;
-const BLUR_LABEL_COLOR = colors.moon400;
-
-const FOCUS_COLOR = colors.uranus500;
-const ERROR_COLOR = colors.mars500;
-const VALIDATED_COLOR = colors.earth400;
-
-const DISABLED_BORDER_COLOR = colors.moon200;
-const DISABLED_TEXT_COLOR = colors.moon300;
-const DISABLED_BACKGROUND_COLOR = colors.moon100;
-const ENABLED_BACKGROUND_COLOR = colors.space100;
+import type { Theme } from '../../theme';
 
 const LABEL_FONT_SIZE = 12;
 const LABEL_FONT_SIZE_LARGE = 16;
@@ -20,43 +8,40 @@ const LABEL_BLUR_POSITION = 16;
 const LABEL_FOCUS_POSITION_LARGE = 8;
 const LABEL_BLUR_POSITION_LARGE = 18;
 
-/**
- * Calculates input border color based on input status
- */
-export function getInputBorderColor(status: {
+interface InputStatus {
   disabled: boolean;
   hasError: boolean;
   validated: boolean;
   hasFocus: boolean;
-}) {
-  if (status.disabled) return DISABLED_BORDER_COLOR;
-  if (status.hasError) return ERROR_COLOR;
-  if (status.validated) return VALIDATED_COLOR;
-  if (status.hasFocus) return FOCUS_COLOR;
-  return BLUR_BORDER_COLOR;
+}
+
+/**
+ * Calculates input border color based on input status
+ */
+export function getInputBorderColor(theme: Theme, status: InputStatus) {
+  if (status.disabled) return theme.border.disabled;
+  if (status.hasError) return theme.feedback.danger.text;
+  if (status.validated) return theme.feedback.success.text;
+  if (status.hasFocus) return theme.border.focus;
+  return theme.border.strong;
 }
 
 /**
  * Calculates input label color based on input status
  */
-export function getInputLabelColor(status: {
-  disabled: boolean;
-  hasError: boolean;
-  validated: boolean;
-  hasFocus: boolean;
-}) {
-  if (status.disabled) return DISABLED_TEXT_COLOR;
-  if (status.hasError) return ERROR_COLOR;
-  if (status.validated) return VALIDATED_COLOR;
-  if (status.hasFocus) return FOCUS_COLOR;
-  return BLUR_LABEL_COLOR;
+export function getInputLabelColor(theme: Theme, status: InputStatus) {
+  if (status.disabled) return theme.text.disabled;
+  if (status.hasError) return theme.feedback.danger.text;
+  if (status.validated) return theme.feedback.success.text;
+  if (status.hasFocus) return theme.action.foreground;
+  return theme.text.secondary;
 }
 
 /**
  *  Calculates input background color based on input status
  */
-export function getInputBackgroundColor({ disabled }: { disabled: boolean }) {
-  return disabled ? DISABLED_BACKGROUND_COLOR : ENABLED_BACKGROUND_COLOR;
+export function getInputBackgroundColor(theme: Theme, { disabled }: { disabled: boolean }) {
+  return disabled ? theme.background.disabled : theme.background.default;
 }
 
 /**

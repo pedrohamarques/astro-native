@@ -1,9 +1,11 @@
 import React from 'react';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 import { fireEvent, render } from '@testing-library/react-native';
 import { TextInput as RNTextInput } from 'react-native';
 
 import ControlInput from '../ControlInput';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 const onValueChange = jest.fn();
 const onBlur = jest.fn();
@@ -44,8 +46,8 @@ describe('ControlInput', () => {
     );
     expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.space100,
-        borderColor: colors.moon900,
+        backgroundColor: light.background.default,
+        borderColor: light.border.strong,
         paddingRight: 16,
       })
     );
@@ -53,7 +55,7 @@ describe('ControlInput', () => {
     expect(getByTestId('ControlInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
         flex: 1,
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -90,8 +92,8 @@ describe('ControlInput', () => {
     );
     expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.space100,
-        borderColor: colors.uranus500,
+        backgroundColor: light.background.default,
+        borderColor: light.border.focus,
         paddingRight: 16,
       })
     );
@@ -99,7 +101,7 @@ describe('ControlInput', () => {
     expect(getByTestId('ControlInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
         flex: 1,
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -134,8 +136,8 @@ describe('ControlInput', () => {
     );
     expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.space100,
-        borderColor: colors.moon900,
+        backgroundColor: light.background.default,
+        borderColor: light.border.strong,
         paddingRight: 24,
       })
     );
@@ -143,7 +145,7 @@ describe('ControlInput', () => {
     expect(getByTestId('ControlInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
         flex: 1,
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -166,8 +168,8 @@ describe('ControlInput', () => {
 
     expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.space100,
-        borderColor: colors.mars500,
+        backgroundColor: light.background.default,
+        borderColor: light.feedback.danger.text,
         paddingRight: 16,
       })
     );
@@ -178,8 +180,8 @@ describe('ControlInput', () => {
 
     expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.space100,
-        borderColor: colors.earth400,
+        backgroundColor: light.background.default,
+        borderColor: light.feedback.success.text,
         paddingRight: 16,
       })
     );
@@ -190,8 +192,8 @@ describe('ControlInput', () => {
 
     expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
       expect.objectContaining({
-        backgroundColor: colors.moon100,
-        borderColor: colors.moon200,
+        backgroundColor: light.background.disabled,
+        borderColor: light.border.disabled,
         paddingRight: 16,
       })
     );

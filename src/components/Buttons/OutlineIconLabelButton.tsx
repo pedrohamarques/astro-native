@@ -1,11 +1,11 @@
 import React from 'react';
 import { View } from 'react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { getButtonMainColor, getIconSize } from './utils';
+import { getForegroundColors, getIconSize } from './utils';
 import type { IconLabelButtonProps } from './types';
 import BaseButtonText from './BaseButtonText';
 import BaseButton from './BaseButton';
+import { useTheme } from '../../theme';
 import { getIcon } from './utils';
 
 /**
@@ -17,7 +17,7 @@ const OutlineIconLabelButton: React.FC<IconLabelButtonProps> = ({
   onPress,
   accessibilityLabel = '',
   loading = false,
-  color = 'uranus',
+  intent = 'primary',
   disabled = false,
   size = 'medium',
   fill = false,
@@ -25,14 +25,15 @@ const OutlineIconLabelButton: React.FC<IconLabelButtonProps> = ({
   iconPosition = 'left',
   ...props
 }) => {
-  const mainColor = disabled ? colors.moon300 : getButtonMainColor(color, { outline: true });
+  const theme = useTheme();
+  const { borderColor, textColor } = getForegroundColors(theme, intent, Boolean(disabled));
   const iconSize = getIconSize(size);
   const Icon = getIcon(props.icon);
   const baseProps = {
-    activityIndicatorColor: mainColor,
+    activityIndicatorColor: textColor,
     backgroundColor: 'transparent',
-    borderColor: mainColor,
-    textColor: mainColor,
+    borderColor,
+    textColor,
     accessibilityLabel,
     disabled,
     loading,
@@ -57,9 +58,9 @@ const OutlineIconLabelButton: React.FC<IconLabelButtonProps> = ({
         }}
       >
         <View testID="OutlineIconLabelButton.Icon" style={iconWrapperStyle}>
-          <Icon {...iconSize} color={mainColor} />
+          <Icon {...iconSize} color={textColor} />
         </View>
-        <BaseButtonText size={size} color={mainColor}>
+        <BaseButtonText size={size} color={textColor}>
           {text}
         </BaseButtonText>
       </View>

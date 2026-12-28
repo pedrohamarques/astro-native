@@ -1,15 +1,8 @@
-import gradients from './tokens/gradients';
-import zIndex from './tokens/z-index';
-
 /**
- * Tokens
+ * Theming
  */
 
-export const tokens = {
-  gradients,
-  zIndex,
-};
-export type { Gradient, GradientMap, GradientID } from './tokens/gradients';
+export * from './theme';
 
 /**
  * Components
@@ -25,7 +18,7 @@ export type { ButtonProps } from './components/Buttons';
 
 // Icons
 export * from './components/Icons';
-export type { IconProps } from './components/Icons';
+export type { IconProps, GradientID } from './components/Icons';
 
 // Controls & Toggles
 export * from './components/ControlsToggles';

@@ -1,20 +1,12 @@
 import React from 'react';
 import { Path } from 'react-native-svg';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import { IconProps } from '../types';
 import BaseIcon from '../BaseIcon';
-import { getFill } from '../utils';
+import useIconFill from '../useIconFill';
 
-function Play({
-  id = 'PlayIcon',
-  color = colors.space100,
-  viewBox = '0 0 32 32',
-  width = 32,
-  height = 32,
-  ...props
-}: IconProps) {
-  const fill = React.useMemo(() => getFill({ gradient: props.gradient, color, id }), [color, props.gradient, id]);
+function Play({ id = 'PlayIcon', color, viewBox = '0 0 32 32', width = 32, height = 32, ...props }: IconProps) {
+  const fill = useIconFill({ gradient: props.gradient, color, id });
 
   return (
     <BaseIcon id={id} color={color} width={width} height={height} viewBox={viewBox} {...props}>
