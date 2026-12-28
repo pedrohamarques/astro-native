@@ -1,8 +1,8 @@
 import React, { ComponentRef, useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { TextInput as RNTextInput, Pressable, StyleSheet, View } from 'react-native';
 
-import { lato } from '../../tokens/fonts';
-import { getFontSize } from '../../tokens/utils';
+import { textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { getFontSize } from '../sizes';
 
 import { getInputBackgroundColor, getInputBorderColor } from './utils';
 import InputLabel from './InputLabel';
@@ -10,6 +10,7 @@ import InputErrorMessage from './InputErrorMessage';
 import InputStatusIcon from './InputStatusIcon';
 
 import type { BaseInputProps } from './types';
+import { useTheme } from '../../theme';
 
 interface TextAreaInputProps extends BaseInputProps {
   /** Makes it have fixed, or grow according to given text */
@@ -37,6 +38,7 @@ function TextAreaInput({
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
   const hasValue = Boolean(props.defaultValue) || Boolean(props.value);
 
+  const theme = useTheme();
   const [isEmpty, setIsEmpty] = useState(!hasValue);
   const [hasFocus, setHasFocus] = useState(false);
 
@@ -47,20 +49,21 @@ function TextAreaInput({
 
   const computedContainerStyles = useMemo(
     () => ({
-      backgroundColor: getInputBackgroundColor({ disabled }),
-      borderColor: getInputBorderColor({ disabled, hasError, validated, hasFocus }),
+      backgroundColor: getInputBackgroundColor(theme, { disabled }),
+      borderColor: getInputBorderColor(theme, { disabled, hasError, validated, hasFocus }),
     }),
-    [disabled, hasError, validated, hasFocus]
+    [theme, disabled, hasError, validated, hasFocus]
   );
 
   const computedInputStyles = useMemo(
     () => ({
       paddingLeft: baseSize,
       fontSize: baseSize,
+      color: theme.text.primary,
       paddingRight: hasError || isValidated ? 56 : baseSize,
       height: elastic ? undefined : 160,
     }),
-    [baseSize, hasError, isValidated, elastic]
+    [theme, baseSize, hasError, isValidated, elastic]
   );
 
   useEffect(() => {
@@ -134,7 +137,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   input: {
-    fontFamily: lato,
+    fontFamily: textStyles.bodyMedium.fontFamily,
     paddingBottom: 8,
     paddingTop: 28,
   },

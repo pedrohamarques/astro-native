@@ -1,4 +1,3 @@
-import { colors } from '@magnetis/astro-galaxy-tokens';
 import {
   formatRawValueToCurrency,
   getInputBackgroundColor,
@@ -7,120 +6,123 @@ import {
   getInputLabelFontSize,
   getLabelPosition,
 } from '../utils';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 describe('Inputs/utils', () => {
   describe('getInputBorderColor', () => {
     it('when disabled is true', () => {
       expect(
-        getInputBorderColor({
+        getInputBorderColor(light, {
           disabled: true,
           hasError: false,
           validated: false,
           hasFocus: false,
         })
-      ).toEqual(colors.moon200);
+      ).toEqual(light.border.disabled);
     });
     it('when hasError is true', () => {
       expect(
-        getInputBorderColor({
+        getInputBorderColor(light, {
           disabled: false,
           hasError: true,
           validated: false,
           hasFocus: false,
         })
-      ).toEqual(colors.mars500);
+      ).toEqual(light.feedback.danger.text);
     });
     it('when validated is true', () => {
       expect(
-        getInputBorderColor({
+        getInputBorderColor(light, {
           disabled: false,
           hasError: false,
           validated: true,
           hasFocus: false,
         })
-      ).toEqual(colors.earth400);
+      ).toEqual(light.feedback.success.text);
     });
     it('when hasFocus is true', () => {
       expect(
-        getInputBorderColor({
+        getInputBorderColor(light, {
           disabled: false,
           hasError: false,
           validated: false,
           hasFocus: true,
         })
-      ).toEqual(colors.uranus500);
+      ).toEqual(light.border.focus);
     });
     it('when every status is false', () => {
       expect(
-        getInputBorderColor({
+        getInputBorderColor(light, {
           disabled: false,
           hasError: false,
           validated: false,
           hasFocus: false,
         })
-      ).toEqual(colors.moon900);
+      ).toEqual(light.border.strong);
     });
   });
 
   describe('getInputLabelColor', () => {
     it('when disabled is true', () => {
       expect(
-        getInputLabelColor({
+        getInputLabelColor(light, {
           disabled: true,
           hasError: false,
           validated: false,
           hasFocus: false,
         })
-      ).toEqual(colors.moon300);
+      ).toEqual(light.text.disabled);
     });
     it('when hasError is true', () => {
       expect(
-        getInputLabelColor({
+        getInputLabelColor(light, {
           disabled: false,
           hasError: true,
           validated: false,
           hasFocus: false,
         })
-      ).toEqual(colors.mars500);
+      ).toEqual(light.feedback.danger.text);
     });
     it('when validated is true', () => {
       expect(
-        getInputLabelColor({
+        getInputLabelColor(light, {
           disabled: false,
           hasError: false,
           validated: true,
           hasFocus: false,
         })
-      ).toEqual(colors.earth400);
+      ).toEqual(light.feedback.success.text);
     });
     it('when hasFocus is true', () => {
       expect(
-        getInputLabelColor({
+        getInputLabelColor(light, {
           disabled: false,
           hasError: false,
           validated: false,
           hasFocus: true,
         })
-      ).toEqual(colors.uranus500);
+      ).toEqual(light.action.foreground);
     });
     it('when every status is false', () => {
       expect(
-        getInputLabelColor({
+        getInputLabelColor(light, {
           disabled: false,
           hasError: false,
           validated: false,
           hasFocus: false,
         })
-      ).toEqual(colors.moon400);
+      ).toEqual(light.text.secondary);
     });
   });
 
   describe('getInputBackgroundColor', () => {
     it('when disabled is true', () => {
-      expect(getInputBackgroundColor({ disabled: true })).toEqual(colors.moon100);
+      expect(getInputBackgroundColor(light, { disabled: true })).toEqual(light.background.disabled);
     });
     it('when disabled is false', () => {
-      expect(getInputBackgroundColor({ disabled: false })).toEqual(colors.space100);
+      expect(getInputBackgroundColor(light, { disabled: false })).toEqual(light.background.default);
     });
   });
 

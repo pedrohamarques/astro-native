@@ -4,6 +4,6 @@
     "types": [],
     "paths": { "@pedrohalmeida/astro-native": ["../src/index.ts"] }
   },
-  "include": ["*.tsx", "../typings"],
+  "include": ["*.tsx"],
   "exclude": []
 }

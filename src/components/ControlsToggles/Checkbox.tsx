@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import { SecondaryTextMedium } from '../Text';
+import { useTheme } from '../../theme';
 import useDidMount from '../../hooks/useDidMount';
 
 interface CheckboxProps {
@@ -20,12 +20,12 @@ interface CheckboxProps {
   testID?: string;
 }
 
-const Check = () => (
+const Check = ({ color }: { color: string }) => (
   <View
     testID="Checkbox.Check"
     style={{
-      borderBottomColor: colors.space100,
-      borderLeftColor: colors.space100,
+      borderBottomColor: color,
+      borderLeftColor: color,
       borderBottomWidth: 2,
       borderLeftWidth: 2,
       width: 10,
@@ -38,11 +38,11 @@ const Check = () => (
   />
 );
 
-const Indeterminate = () => (
+const Indeterminate = ({ color }: { color: string }) => (
   <View
     testID="Checkbox.Indeterminate"
     style={{
-      borderBottomColor: colors.space100,
+      borderBottomColor: color,
       borderBottomWidth: 2,
       width: 8,
       height: 6,
@@ -66,9 +66,11 @@ function Checkbox({
   label,
 }: CheckboxProps) {
   const didMount = useDidMount();
+  const theme = useTheme();
   const [isChecked, setIsChecked] = useState(startChecked);
-  const borderColor = disabled ? colors.moon200 : isChecked ? colors.uranus500 : colors.moon500;
-  const backgroundColor = isChecked && !disabled ? colors.uranus500 : colors.space100;
+  const borderColor = disabled ? theme.border.disabled : isChecked ? theme.action.background : theme.border.strong;
+  const backgroundColor = isChecked && !disabled ? theme.action.background : theme.background.default;
+  const markColor = theme.action.text;
 
   function handleCheck() {
     setIsChecked((isChecked) => !isChecked);
@@ -90,9 +92,13 @@ function Checkbox({
       hitSlop={10}
     >
       <View testID="Checkbox.Box" style={[styles.box, { borderColor, backgroundColor }]}>
-        {indeterminate && isChecked && !disabled ? <Indeterminate /> : isChecked && !disabled ? <Check /> : null}
+        {indeterminate && isChecked && !disabled ? (
+          <Indeterminate color={markColor} />
+        ) : isChecked && !disabled ? (
+          <Check color={markColor} />
+        ) : null}
       </View>
-      <SecondaryTextMedium color={disabled ? colors.moon200 : colors.moon900}>{label}</SecondaryTextMedium>
+      <SecondaryTextMedium color={disabled ? theme.text.disabled : theme.text.primary}>{label}</SecondaryTextMedium>
     </Pressable>
   );
 }

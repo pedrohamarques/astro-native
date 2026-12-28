@@ -12,11 +12,11 @@ describe('GradientConfig', () => {
        gradient={
          [
            0,
-           -2518560,
+           -3044653,
            0.5,
-           -16726316,
+           -16728376,
            1,
-           -16717216,
+           -8133627,
          ]
        }
        gradientTransform={null}
@@ -38,9 +38,9 @@ describe('GradientConfig', () => {
        gradient={
          [
            0,
-           -12732949,
+           -9197570,
            1,
-           -6491772,
+           -6554813,
          ]
        }
        gradientTransform={null}

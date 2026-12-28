@@ -1,8 +1,10 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import OutlineIconButton from '../OutlineIconButton';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 const onPress = jest.fn();
 
@@ -24,13 +26,13 @@ describe('Outline Icon Button', () => {
         paddingVertical: 8,
         paddingHorizontal: 8,
         backgroundColor: 'transparent',
-        borderColor: colors.uranus500,
+        borderColor: light.action.foreground,
       })
     );
   });
 
   it('renders correctly with color Mars', async () => {
-    const { getByTestId } = await render(<OutlineIconButton color="mars" {...props} icon="Alert" />);
+    const { getByTestId } = await render(<OutlineIconButton intent="danger" {...props} icon="Alert" />);
     const button = getByTestId('OutlineIconButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
 
@@ -41,30 +43,13 @@ describe('Outline Icon Button', () => {
         paddingVertical: 8,
         paddingHorizontal: 8,
         backgroundColor: 'transparent',
-        borderColor: colors.mars500,
-      })
-    );
-  });
-
-  it('renders correctly with color Venus', async () => {
-    const { getByTestId } = await render(<OutlineIconButton color="venus" {...props} icon="Alert" />);
-    const button = getByTestId('OutlineIconButton');
-    const buttonStyle = Object.assign({}, ...button.props.style);
-
-    expect(buttonStyle).toEqual(
-      expect.objectContaining({
-        borderRadius: 40,
-        borderWidth: 2,
-        paddingVertical: 8,
-        paddingHorizontal: 8,
-        backgroundColor: 'transparent',
-        borderColor: colors.venus400,
+        borderColor: light.action.danger.foreground,
       })
     );
   });
 
   it('renders correctly with color Uranus', async () => {
-    const { getByTestId } = await render(<OutlineIconButton color="uranus" {...props} icon="Alert" />);
+    const { getByTestId } = await render(<OutlineIconButton intent="primary" {...props} icon="Alert" />);
     const button = getByTestId('OutlineIconButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
 
@@ -75,13 +60,13 @@ describe('Outline Icon Button', () => {
         paddingVertical: 8,
         paddingHorizontal: 8,
         backgroundColor: 'transparent',
-        borderColor: colors.uranus500,
+        borderColor: light.action.foreground,
       })
     );
   });
 
   it('renders correctly with color Earth', async () => {
-    const { getByTestId } = await render(<OutlineIconButton color="earth" {...props} icon="Alert" />);
+    const { getByTestId } = await render(<OutlineIconButton intent="success" {...props} icon="Alert" />);
     const button = getByTestId('OutlineIconButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
 
@@ -92,7 +77,7 @@ describe('Outline Icon Button', () => {
         paddingVertical: 8,
         paddingHorizontal: 8,
         backgroundColor: 'transparent',
-        borderColor: colors.earth600,
+        borderColor: light.action.success.foreground,
       })
     );
   });
@@ -109,23 +94,19 @@ describe('Outline Icon Button', () => {
         paddingVertical: 8,
         paddingHorizontal: 8,
         backgroundColor: 'transparent',
-        borderColor: colors.uranus500,
+        borderColor: light.action.foreground,
       })
     );
 
-    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.uranus500);
+    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(light.action.foreground);
 
     // loading and Earth color
-    await rerender(<OutlineIconButton color="earth" loading {...props} icon="Alert" />);
-    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.earth600);
-
-    // loading and Venus color
-    await rerender(<OutlineIconButton color="venus" loading {...props} icon="Alert" />);
-    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.venus400);
+    await rerender(<OutlineIconButton intent="success" loading {...props} icon="Alert" />);
+    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(light.action.success.foreground);
 
     // loading and Mars color
-    await rerender(<OutlineIconButton color="mars" loading {...props} icon="Alert" />);
-    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.mars500);
+    await rerender(<OutlineIconButton intent="danger" loading {...props} icon="Alert" />);
+    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(light.action.danger.foreground);
   });
 
   it('renders correctly when disabled is true', async () => {
@@ -140,13 +121,13 @@ describe('Outline Icon Button', () => {
         paddingVertical: 8,
         paddingHorizontal: 8,
         backgroundColor: 'transparent',
-        borderColor: colors.moon300,
+        borderColor: light.border.disabled,
       })
     );
   });
 
   it('fires onPress prop when pressed', async () => {
-    const { getByTestId } = await render(<OutlineIconButton color="earth" {...props} icon="Alert" />);
+    const { getByTestId } = await render(<OutlineIconButton intent="success" {...props} icon="Alert" />);
     const button = getByTestId('OutlineIconButton');
 
     await fireEvent.press(button);

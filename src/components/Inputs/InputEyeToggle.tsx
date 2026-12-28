@@ -3,6 +3,7 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { EyeClosedIcon, EyeOpenIcon } from '../Icons';
 import { getInputBorderColor } from './utils';
+import { useTheme } from '../../theme';
 
 interface InputEyeToggleProps {
   hasError?: boolean;
@@ -13,8 +14,9 @@ interface InputEyeToggleProps {
 }
 
 function InputEyeToggle({ hasError = false, hasFocus = false, visible, onPress, large }: InputEyeToggleProps) {
+  const theme = useTheme();
   const iconProps = {
-    color: getInputBorderColor({ disabled: false, hasError, hasFocus, validated: false }),
+    color: getInputBorderColor(theme, { disabled: false, hasError, hasFocus, validated: false }),
     width: 32,
     height: 32,
   };

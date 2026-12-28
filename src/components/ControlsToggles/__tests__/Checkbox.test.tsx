@@ -1,8 +1,10 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import Checkbox from '../Checkbox';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 const onPress = jest.fn();
 
@@ -28,13 +30,13 @@ describe('Checkbox', () => {
     );
     expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
       expect.objectContaining({
-        borderColor: colors.moon500,
-        backgroundColor: colors.space100,
+        borderColor: light.border.strong,
+        backgroundColor: light.background.default,
       })
     );
     expect(getByText('check this').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
+        color: light.text.primary,
       })
     );
   });
@@ -58,13 +60,13 @@ describe('Checkbox', () => {
     );
     expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
       expect.objectContaining({
-        borderColor: colors.uranus500,
-        backgroundColor: colors.uranus500,
+        borderColor: light.action.background,
+        backgroundColor: light.action.background,
       })
     );
     expect(getByText('check this').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
+        color: light.text.primary,
       })
     );
     expect(queryByTestId('Checkbox.Indeterminate')).toBeNull();
@@ -76,8 +78,8 @@ describe('Checkbox', () => {
     expect(queryByTestId('Checkbox.Check')).toBeNull();
     expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
       expect.objectContaining({
-        borderColor: colors.moon500,
-        backgroundColor: colors.space100,
+        borderColor: light.border.strong,
+        backgroundColor: light.background.default,
       })
     );
 
@@ -104,13 +106,13 @@ describe('Checkbox', () => {
     );
     expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
       expect.objectContaining({
-        borderColor: colors.moon500,
-        backgroundColor: colors.space100,
+        borderColor: light.border.strong,
+        backgroundColor: light.background.default,
       })
     );
     expect(getByText('check this').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon900,
+        color: light.text.primary,
       })
     );
     expect(queryByTestId('Checkbox.Check')).toBeNull();
@@ -123,8 +125,8 @@ describe('Checkbox', () => {
     expect(queryByTestId('Checkbox.Indeterminate')).not.toBeNull();
     expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
       expect.objectContaining({
-        borderColor: colors.uranus500,
-        backgroundColor: colors.uranus500,
+        borderColor: light.action.background,
+        backgroundColor: light.action.background,
       })
     );
 
@@ -151,13 +153,13 @@ describe('Checkbox', () => {
     );
     expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
       expect.objectContaining({
-        borderColor: colors.moon200,
-        backgroundColor: colors.space100,
+        borderColor: light.border.disabled,
+        backgroundColor: light.background.default,
       })
     );
     expect(getByText('check this').props.style).toEqual(
       expect.objectContaining({
-        color: colors.moon200,
+        color: light.text.disabled,
       })
     );
     expect(queryByTestId('Checkbox.Check')).toBeNull();
@@ -170,8 +172,8 @@ describe('Checkbox', () => {
     expect(queryByTestId('Checkbox.Indeterminate')).toBeNull();
     expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
       expect.objectContaining({
-        borderColor: colors.moon200,
-        backgroundColor: colors.space100,
+        borderColor: light.border.disabled,
+        backgroundColor: light.background.default,
       })
     );
   });

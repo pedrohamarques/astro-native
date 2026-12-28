@@ -1,10 +1,10 @@
 import React from 'react';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { getButtonMainColor, getButtonSecondaryColor } from './utils';
+import { getSolidColors } from './utils';
 import BaseButtonText from './BaseButtonText';
 import type { ButtonProps } from './types';
 import BaseButton from './BaseButton';
+import { useTheme } from '../../theme';
 
 /**
  * Primary buttons have a colored background.
@@ -17,15 +17,15 @@ const PrimaryButton: React.FC<ButtonProps> = ({
   onPress,
   accessibilityLabel = '',
   loading = false,
-  color = 'uranus',
+  intent = 'primary',
   disabled = false,
   size = 'medium',
   fill = false,
   testID,
   ...props
 }) => {
-  const backgroundColor = disabled ? colors.moon300 : getButtonMainColor(color);
-  const textColor = disabled ? colors.space100 : getButtonSecondaryColor(color);
+  const theme = useTheme();
+  const { backgroundColor, textColor } = getSolidColors(theme, intent, Boolean(disabled));
   const baseProps = {
     activityIndicatorColor: textColor,
     borderColor: backgroundColor,

@@ -1,7 +1,10 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { render } from '@testing-library/react-native';
 import InputErrorMessage from '../InputErrorMessage';
-import { colors } from '@magnetis/astro-galaxy-tokens';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 describe('InputErrorMessage', () => {
   it('renders correctly when hasError is true', async () => {
@@ -9,11 +12,11 @@ describe('InputErrorMessage', () => {
 
     expect(getByTestId('InputErrorMessage').props.style[0]).toEqual(expect.objectContaining({ margin: 5 }));
     expect(getByTestId('InputErrorMessage').props.style[1]).toEqual(expect.objectContaining({ opacity: 1 }));
-    expect(getByText('Error').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('Error').props.style)).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         fontSize: 12,
-        color: colors.mars500,
+        color: light.feedback.danger.text,
       })
     );
   });
@@ -23,11 +26,11 @@ describe('InputErrorMessage', () => {
 
     expect(getByTestId('InputErrorMessage').props.style[0]).toEqual(expect.objectContaining({ margin: 5 }));
     expect(getByTestId('InputErrorMessage').props.style[1]).toEqual(expect.objectContaining({ opacity: 0 }));
-    expect(getByText('Error').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('Error').props.style)).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         fontSize: 12,
-        color: colors.mars500,
+        color: light.feedback.danger.text,
       })
     );
   });

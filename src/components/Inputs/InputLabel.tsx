@@ -2,8 +2,9 @@ import React, { useEffect, useRef, useMemo } from 'react';
 import { Animated, StyleSheet, Text } from 'react-native';
 
 import useDidMount from '../../hooks/useDidMount';
-import { latoBold } from '../../tokens/fonts';
+import { durations, textStyles } from '@pedrohalmeida/astro-tokens/native';
 import { getInputLabelColor, getInputLabelFontSize, getLabelPosition, getInputBackgroundColor } from './utils';
+import { useTheme } from '../../theme';
 
 interface InputLabelProps {
   hasFocus: boolean;
@@ -29,21 +30,22 @@ function InputLabel({
   disableAnimation = false,
 }: InputLabelProps) {
   const didMount = useDidMount();
+  const theme = useTheme();
   const expandLabel = !disableAnimation && !hasFocus && isEmpty;
   const labelAnim = useRef(new Animated.Value(getLabelPosition({ expandLabel, large }))).current;
 
   const computedTextStyles = {
     fontSize: getInputLabelFontSize({ expandLabel, large, baseSize }),
-    color: getInputLabelColor({ disabled, hasError, validated, hasFocus }),
+    color: getInputLabelColor(theme, { disabled, hasError, validated, hasFocus }),
   };
 
   const computedLabelContainerStyles = useMemo(
     () => ({
-      backgroundColor: getInputBackgroundColor({ disabled }),
+      backgroundColor: getInputBackgroundColor(theme, { disabled }),
       top: large ? -8 : -6,
       left: baseSize,
     }),
-    [large, disabled, baseSize]
+    [theme, large, disabled, baseSize]
   );
 
   useEffect(() => {
@@ -51,7 +53,7 @@ function InputLabel({
       labelAnim.stopAnimation();
       Animated.timing(labelAnim, {
         useNativeDriver: true,
-        duration: 200,
+        duration: durations[200],
         toValue: getLabelPosition({ expandLabel, large }),
       }).start();
     }
@@ -79,7 +81,7 @@ const styles = StyleSheet.create({
     paddingBottom: 4,
   },
   label: {
-    fontFamily: latoBold,
+    fontFamily: textStyles.captionStrong.fontFamily,
   },
 });
 

@@ -44,16 +44,16 @@ Test in CI against 0.85 (the floor), 0.88 (Expo SDK 58, used for development) an
 
 ## Current state
 
-The components are small and well tested: 319 tests pass, with about 99–100% coverage. Type check and lint pass on LF line endings. The problems are in packaging, dependencies and behavior the tests do not cover.
+This section describes the code before phase 0. The components are small and well tested: 319 tests pass, with about 99–100% coverage. Type check and lint pass on LF line endings. The problems are in packaging, dependencies and behavior the tests do not cover.
 
 ### Release blockers
 
-- [ ] Peer dependencies are exact (`react` 17.0.2, `react-native` 0.68.7), so current apps cannot install the package
-- [ ] `react-native-svg` and `@react-native-community/slider` are regular dependencies; native modules must be peer dependencies
-- [ ] Published types are broken: the old tokens package points to type files it does not ship, so color props become `any`
-- [ ] No `LICENSE` file, although `package.json` declares Apache-2.0
-- [ ] Lato and Poppins are committed without their license text
-- [ ] No `exports` or `types` fields
+- [x] Peer dependencies are exact (`react` 17.0.2, `react-native` 0.68.7), so current apps cannot install the package
+- [x] `react-native-svg` and `@react-native-community/slider` are regular dependencies; native modules must be peer dependencies
+- [x] Published types are broken: the old tokens package points to type files it does not ship, so color props become `any`
+- [x] No `LICENSE` file, although `package.json` declares Apache-2.0
+- [x] Lato and Poppins are committed without their license text
+- [x] No `exports` or `types` fields
 
 ### Security
 
@@ -228,14 +228,22 @@ Notes from this phase:
 
 ### Phase 3: Tokens and theming
 
-- [ ] Add `ThemeProvider` and `useTheme()`
-- [ ] Apply the [token migration](#token-migration), then remove the old tokens package and `src/tokens/`
-- [ ] Use `gradients`, `durations` and `opacity` in place of the local and hard-coded values
-- [ ] Review the new icon gradients on screen
-- [ ] Set up Storybook again and replace knobs stories with Storybook controls
-- [ ] Add contrast checks for component color pairs in both themes
+- [x] Add `ThemeProvider` and `useTheme()`
+- [x] Apply the [token migration](#token-migration), then remove the old tokens package and `src/tokens/`
+- [x] Use `gradients`, `durations` and `opacity` in place of the local and hard-coded values
+- [x] Review the new icon gradients on screen
+- [x] Set up Storybook again and replace knobs stories with Storybook controls
+- [x] Add contrast checks for component color pairs in both themes
 
-**Done when:** no file imports `astro-galaxy-tokens`, and every component renders correctly in light and dark.
+**Done when:** no file imports `astro-galaxy-tokens`, and every component renders correctly in light and dark. Checked on the web; iOS and Android bundle but were not run.
+
+Notes from this phase:
+
+- The button and link `color` prop is now `intent`. `Link` no longer takes an arbitrary color.
+- The `tokens` export is removed. Import gradients from the tokens package.
+- Lato and the unused Poppins weights are removed. The three that remain belong to the example app.
+- The `blackHole` gradient is hard to see on the dark background, because gradients are the same in both themes.
+- With Vite, `Slider` needs `legacy.inconsistentCjsInterop`. Metro does not.
 
 ### Phase 4: Fix behavior and accessibility
 
@@ -267,7 +275,7 @@ Text, buttons and icons:
 - [ ] `Link` replaces the child's style and renders nothing for a plain `Text`
 - [ ] Icon buttons default to an empty accessible name
 - [ ] Icons with `width="100%"` get `NaN`
-- [ ] Icons default to white, and `IconLinkButton` text is always white
+- [x] Icons default to white, and `IconLinkButton` text is always white (fixed by the token migration in phase 3)
 - [ ] `Star`, `StarFilled` and `QuestionMark` are missing from `IconID`
 
 Then:

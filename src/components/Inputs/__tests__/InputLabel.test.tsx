@@ -1,9 +1,11 @@
 import React from 'react';
 import { render, act } from '@testing-library/react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import { setupTimeTravel, timeTravel } from '../../../../timeTravel';
 import InputLabel from '../InputLabel';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 const props = {
   baseSize: 16,
@@ -30,7 +32,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 16,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -40,11 +42,11 @@ describe('InputLabel', () => {
         transform: [{ translateY: 6 }],
       })
     );
-    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Lato-Bold' }));
+    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Poppins-SemiBold' }));
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 12,
-        color: colors.uranus500,
+        color: light.action.foreground,
       })
     );
   });
@@ -63,7 +65,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#f6f7f8',
+        backgroundColor: light.background.disabled,
         left: 16,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -73,11 +75,11 @@ describe('InputLabel', () => {
         transform: [{ translateY: 6 }],
       })
     );
-    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Lato-Bold' }));
+    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Poppins-SemiBold' }));
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 12,
-        color: colors.moon300,
+        color: light.text.disabled,
       })
     );
   });
@@ -96,7 +98,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 16,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -106,11 +108,11 @@ describe('InputLabel', () => {
         transform: [{ translateY: 6 }],
       })
     );
-    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Lato-Bold' }));
+    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Poppins-SemiBold' }));
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 12,
-        color: colors.mars500,
+        color: light.feedback.danger.text,
       })
     );
   });
@@ -129,7 +131,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 16,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -139,11 +141,11 @@ describe('InputLabel', () => {
         transform: [{ translateY: 6 }],
       })
     );
-    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Lato-Bold' }));
+    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Poppins-SemiBold' }));
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 12,
-        color: colors.earth400,
+        color: light.feedback.success.text,
       })
     );
   });
@@ -162,7 +164,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 16,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -172,11 +174,11 @@ describe('InputLabel', () => {
         transform: [{ translateY: 16 }],
       })
     );
-    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Lato-Bold' }));
+    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Poppins-SemiBold' }));
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 16,
-        color: colors.moon400,
+        color: light.text.secondary,
       })
     );
   });
@@ -196,7 +198,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 24,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -206,11 +208,11 @@ describe('InputLabel', () => {
         transform: [{ translateY: 8 }],
       })
     );
-    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Lato-Bold' }));
+    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Poppins-SemiBold' }));
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 16,
-        color: colors.uranus500,
+        color: light.action.foreground,
       })
     );
   });
@@ -230,7 +232,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#f6f7f8',
+        backgroundColor: light.background.disabled,
         left: 24,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -240,11 +242,11 @@ describe('InputLabel', () => {
         transform: [{ translateY: 8 }],
       })
     );
-    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Lato-Bold' }));
+    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Poppins-SemiBold' }));
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 16,
-        color: colors.moon300,
+        color: light.text.disabled,
       })
     );
   });
@@ -264,7 +266,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 24,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -274,11 +276,11 @@ describe('InputLabel', () => {
         transform: [{ translateY: 8 }],
       })
     );
-    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Lato-Bold' }));
+    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Poppins-SemiBold' }));
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 16,
-        color: colors.mars500,
+        color: light.feedback.danger.text,
       })
     );
   });
@@ -298,7 +300,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 24,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -308,11 +310,11 @@ describe('InputLabel', () => {
         transform: [{ translateY: 8 }],
       })
     );
-    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Lato-Bold' }));
+    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Poppins-SemiBold' }));
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 16,
-        color: colors.earth400,
+        color: light.feedback.success.text,
       })
     );
   });
@@ -332,7 +334,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 24,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -342,11 +344,11 @@ describe('InputLabel', () => {
         transform: [{ translateY: 18 }],
       })
     );
-    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Lato-Bold' }));
+    expect(getByText('Label').props.style[0]).toEqual(expect.objectContaining({ fontFamily: 'Poppins-SemiBold' }));
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 24,
-        color: colors.moon400,
+        color: light.text.secondary,
       })
     );
   });
@@ -365,7 +367,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 16,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -378,7 +380,7 @@ describe('InputLabel', () => {
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 16,
-        color: colors.moon400,
+        color: light.text.secondary,
       })
     );
 
@@ -390,7 +392,7 @@ describe('InputLabel', () => {
 
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 16,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -403,7 +405,7 @@ describe('InputLabel', () => {
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 12,
-        color: colors.uranus500,
+        color: light.action.foreground,
       })
     );
   });
@@ -423,7 +425,7 @@ describe('InputLabel', () => {
     );
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 24,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -436,7 +438,7 @@ describe('InputLabel', () => {
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 24,
-        color: colors.moon400,
+        color: light.text.secondary,
       })
     );
 
@@ -448,7 +450,7 @@ describe('InputLabel', () => {
 
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
-        backgroundColor: '#ffffff',
+        backgroundColor: light.background.default,
         left: 16,
         overflow: 'hidden',
         paddingBottom: 4,
@@ -461,7 +463,7 @@ describe('InputLabel', () => {
     expect(getByText('Label').props.style[1]).toEqual(
       expect.objectContaining({
         fontSize: 16,
-        color: colors.uranus500,
+        color: light.action.foreground,
       })
     );
   });

@@ -1,16 +1,15 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import BaseButtonText from '../BaseButtonText';
+import { colors as palette } from '@pedrohalmeida/astro-tokens/native';
 
 describe('BaseButtonText', () => {
   it('renders correctly with default props', async () => {
-    const { getByText } = await render(<BaseButtonText color={colors.uranus500}>text</BaseButtonText>);
+    const { getByText } = await render(<BaseButtonText color={palette.blue600}>text</BaseButtonText>);
 
     expect(getByText('text').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Poppins-SemiBold',
         alignItems: 'center',
       })
     );
@@ -19,7 +18,7 @@ describe('BaseButtonText', () => {
       expect.objectContaining({
         fontSize: 16,
         lineHeight: 16 * 1.5,
-        color: colors.uranus500,
+        color: palette.blue600,
       })
     );
   });

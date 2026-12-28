@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { lato } from '../../tokens/fonts';
+import { textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { useTheme } from '../../theme';
 
 interface InputErrorMessageProps {
   error?: string;
@@ -10,9 +10,11 @@ interface InputErrorMessageProps {
 }
 
 function InputErrorMessage({ error, hasError }: InputErrorMessageProps) {
+  const theme = useTheme();
+
   return (
     <View testID="InputErrorMessage" style={[styles.errorContainer, { opacity: hasError ? 1 : 0 }]}>
-      <Text style={styles.error}>{error}</Text>
+      <Text style={[styles.error, { color: theme.feedback.danger.text }]}>{error}</Text>
     </View>
   );
 }
@@ -22,9 +24,7 @@ const styles = StyleSheet.create({
     margin: 5,
   },
   error: {
-    fontFamily: lato,
-    fontSize: 12,
-    color: colors.mars500,
+    ...textStyles.caption,
   },
 });
 

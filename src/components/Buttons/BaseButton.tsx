@@ -8,6 +8,7 @@ import {
   LayoutChangeEvent,
   ViewStyle,
 } from 'react-native';
+import { borders, opacity as tokenOpacity } from '@pedrohalmeida/astro-tokens/native';
 
 import type { HitSlop } from '../types';
 import { getFixedHitSlop } from '../utils';
@@ -55,7 +56,7 @@ function BaseButton({
   hasIcon = false,
   loading = false,
   noHorizontalPadding = false,
-  opacity = 0.7,
+  opacity = tokenOpacity.pressed,
   size = 'medium',
   ...props
 }: BaseButtonProps) {
@@ -66,7 +67,7 @@ function BaseButton({
     backgroundColor: props.backgroundColor,
     borderRadius: getBorderRadius(size, { noHorizontalPadding, hasIcon }),
     borderColor: props.borderColor,
-    borderWidth: 2,
+    borderWidth: borders[2],
   };
 
   if (fill) {

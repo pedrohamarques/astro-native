@@ -88,7 +88,8 @@ You can run `npx cz` to build the commit message interactively. CommitLint check
 Pull requests target `main` of [pedrohamarques/astro-native](https://github.com/pedrohamarques/astro-native). Before opening one:
 
 - run `npm run lint`, `npm run typecheck` and `npm test`;
-- add or update tests for changed behavior, and show new components in the example app.
+- add or update tests for changed behavior;
+- show new components in the example app and add their stories (`npm run storybook`).
 
 Each phase of the [action plan](../ACTION_PLAN.md) has its own branch and pull request.
 

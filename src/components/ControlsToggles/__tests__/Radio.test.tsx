@@ -1,8 +1,10 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import Radio from '../Radio';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 const onSelect = jest.fn();
 
@@ -22,14 +24,17 @@ describe('Radio', () => {
         width: 18,
         height: 18,
         borderRadius: 18,
-        backgroundColor: colors.space100,
         marginRight: 8,
       })
     );
     expect(getByTestId('Radio.Circle').props.style[1]).toEqual(
-      expect.objectContaining({ borderWidth: 5, borderColor: colors.uranus500 })
+      expect.objectContaining({
+        backgroundColor: light.background.default,
+        borderWidth: 5,
+        borderColor: light.action.background,
+      })
     );
-    expect(getByText('Radio').props.style).toEqual(expect.objectContaining({ color: colors.moon900 }));
+    expect(getByText('Radio').props.style).toEqual(expect.objectContaining({ color: light.text.primary }));
   });
 
   it('renders correctly when not selected', async () => {
@@ -49,14 +54,17 @@ describe('Radio', () => {
         width: 18,
         height: 18,
         borderRadius: 18,
-        backgroundColor: colors.space100,
         marginRight: 8,
       })
     );
     expect(getByTestId('Radio.Circle').props.style[1]).toEqual(
-      expect.objectContaining({ borderWidth: 2, borderColor: colors.moon500 })
+      expect.objectContaining({
+        backgroundColor: light.background.default,
+        borderWidth: 2,
+        borderColor: light.border.strong,
+      })
     );
-    expect(getByText('Radio').props.style).toEqual(expect.objectContaining({ color: colors.moon900 }));
+    expect(getByText('Radio').props.style).toEqual(expect.objectContaining({ color: light.text.primary }));
   });
 
   it('renders correctly when disabled', async () => {
@@ -76,13 +84,16 @@ describe('Radio', () => {
         width: 18,
         height: 18,
         borderRadius: 18,
-        backgroundColor: colors.space100,
         marginRight: 8,
       })
     );
     expect(getByTestId('Radio.Circle').props.style[1]).toEqual(
-      expect.objectContaining({ borderWidth: 2, borderColor: colors.moon200 })
+      expect.objectContaining({
+        backgroundColor: light.background.default,
+        borderWidth: 2,
+        borderColor: light.border.disabled,
+      })
     );
-    expect(getByText('Radio').props.style).toEqual(expect.objectContaining({ color: colors.moon200 }));
+    expect(getByText('Radio').props.style).toEqual(expect.objectContaining({ color: light.text.disabled }));
   });
 });

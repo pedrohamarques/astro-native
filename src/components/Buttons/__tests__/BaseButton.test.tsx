@@ -1,19 +1,19 @@
 import React from 'react';
 import { Text } from 'react-native';
 import { render, act } from '@testing-library/react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import BaseButton from '../BaseButton';
+import { colors as palette } from '@pedrohalmeida/astro-tokens/native';
 
 const ButtonText = () => <Text testID="BaseButton.Text">MyBaseButton</Text>;
 
 const onPress = jest.fn();
 
 const props = {
-  activityIndicatorColor: colors.space100,
-  backgroundColor: colors.uranus500,
-  borderColor: colors.uranus500,
-  textColor: colors.space100,
+  activityIndicatorColor: palette.white,
+  backgroundColor: palette.blue600,
+  borderColor: palette.blue600,
+  textColor: palette.white,
   onPress,
   testID: 'BaseButton',
   style: {},
@@ -36,8 +36,8 @@ describe('BaseButton', () => {
     expect(baseButtonStyle).toEqual(
       expect.objectContaining({
         alignSelf: 'center',
-        backgroundColor: colors.uranus500,
-        borderColor: colors.uranus500,
+        backgroundColor: palette.blue600,
+        borderColor: palette.blue600,
         borderRadius: 24,
         borderWidth: 2,
         opacity: 0.7,
@@ -82,12 +82,12 @@ describe('BaseButton', () => {
         borderWidth: 2,
         paddingVertical: 8,
         paddingHorizontal: 46,
-        backgroundColor: colors.uranus500,
-        borderColor: colors.uranus500,
+        backgroundColor: palette.blue600,
+        borderColor: palette.blue600,
       })
     );
 
-    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.space100);
+    expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(palette.white);
   });
 
   it('has width of 100% when fill is true', async () => {

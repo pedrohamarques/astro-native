@@ -1,20 +1,20 @@
 import { PressableProps } from 'react-native';
 
 import { IconID } from '../Icons/types';
-import type { Size } from '../../tokens/sizes';
+import type { Size } from '../sizes';
 
 export type ButtonSize = Size;
 
-export type ButtonColor = 'uranus' | 'earth' | 'venus' | 'mars' | 'moon' | 'space';
+export type ButtonIntent = 'primary' | 'success' | 'danger' | 'neutral' | 'inverse';
 
 export interface ButtonProps extends PressableProps {
-  /** Color to be used as background color of button. Defaults to `"uranus"`. */
-  color?: ButtonColor;
+  /** Purpose of the button, which sets its colors. Use `"inverse"` on inverse backgrounds. Defaults to `"primary"`. */
+  intent?: ButtonIntent;
   /** Button fills entire parent when set to true. Defaults to `false`. */
   fill?: boolean;
   /** Shows activity indicator inside button when true. Defaults to `false`.  */
   loading?: boolean;
-  /** Feedback opacity for button. */
+  /** Opacity of the pressed button. */
   opacity?: number;
   /** Specifies button size. Defaults to `"medium"`. */
   size?: ButtonSize;

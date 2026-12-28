@@ -1,11 +1,11 @@
 import React from 'react';
 import { View } from 'react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { getButtonMainColor, getIconSize } from './utils';
+import { getForegroundColors, getIconSize } from './utils';
 import type { IconLabelButtonProps } from './types';
 import BaseButtonText from './BaseButtonText';
 import BaseButton from './BaseButton';
+import { useTheme } from '../../theme';
 import { getIcon } from './utils';
 
 /**
@@ -16,7 +16,7 @@ const GhostIconLabelButton: React.FC<IconLabelButtonProps> = ({
   onPress,
   accessibilityLabel = '',
   loading = false,
-  color = 'uranus',
+  intent = 'primary',
   disabled = false,
   size = 'medium',
   testID,
@@ -24,7 +24,8 @@ const GhostIconLabelButton: React.FC<IconLabelButtonProps> = ({
   ...props
 }) => {
   const backgroundColor = 'transparent';
-  const textColor = disabled ? colors.moon300 : getButtonMainColor(color, { outline: true });
+  const theme = useTheme();
+  const { textColor } = getForegroundColors(theme, intent, Boolean(disabled));
   const iconSize = getIconSize(size);
   const Icon = getIcon(props.icon);
   const baseProps = {

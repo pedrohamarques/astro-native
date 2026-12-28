@@ -7,7 +7,7 @@ module.exports = {
     'node_modules/(?!(@react-native|react-native|@react-native-community|react-native-svg|@pedrohalmeida/astro-tokens)/)',
   ],
   collectCoverageFrom: [
-    'src/components/**/*.{ts,tsx}',
+    'src/{components,theme}/**/*.{ts,tsx}',
     '!src/components/Icons/Dashboard/**/*.{ts,tsx}',
     '!src/components/Icons/Support/**/*.{ts,tsx}',
     '!src/components/**/stories/**/*',

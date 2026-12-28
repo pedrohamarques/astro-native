@@ -1,10 +1,10 @@
 import React from 'react';
 import { View } from 'react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { getButtonMainColor, getIconSize } from './utils';
+import { getForegroundColors, getIconSize } from './utils';
 import type { IconButtonProps } from './types';
 import BaseButton from './BaseButton';
+import { useTheme } from '../../theme';
 import { getIcon } from './utils';
 
 /**
@@ -14,20 +14,21 @@ const OutlineIconButton: React.FC<IconButtonProps> = ({
   onPress,
   accessibilityLabel = '',
   loading = false,
-  color = 'uranus',
+  intent = 'primary',
   disabled = false,
   size = 'medium',
   testID,
   ...props
 }) => {
-  const mainColor = disabled ? colors.moon300 : getButtonMainColor(color, { outline: true });
+  const theme = useTheme();
+  const { borderColor, textColor } = getForegroundColors(theme, intent, Boolean(disabled));
   const iconSize = getIconSize(size);
   const Icon = getIcon(props.icon);
   const baseProps = {
-    activityIndicatorColor: mainColor,
+    activityIndicatorColor: textColor,
     backgroundColor: 'transparent',
-    borderColor: mainColor,
-    textColor: mainColor,
+    borderColor,
+    textColor,
     accessibilityLabel,
     disabled,
     loading,
@@ -41,7 +42,7 @@ const OutlineIconButton: React.FC<IconButtonProps> = ({
   return (
     <BaseButton {...props} {...baseProps} noHorizontalPadding>
       <View testID="OutlineIconButton.Icon">
-        <Icon {...iconSize} color={mainColor} />
+        <Icon {...iconSize} color={textColor} />
       </View>
     </BaseButton>
   );

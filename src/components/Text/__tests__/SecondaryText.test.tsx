@@ -14,7 +14,7 @@ describe('Text', () => {
 
       expect(text.props.style).toEqual(
         expect.objectContaining({
-          fontFamily: 'Lato-Regular',
+          fontFamily: 'Poppins-Regular',
           fontSize: 12,
         })
       );
@@ -29,7 +29,7 @@ describe('Text', () => {
 
       expect(text.props.style).toEqual(
         expect.objectContaining({
-          fontFamily: 'Lato-Bold',
+          fontFamily: 'Poppins-SemiBold',
           fontSize: 12,
         })
       );
@@ -46,7 +46,7 @@ describe('Text', () => {
 
       expect(text.props.style).toEqual(
         expect.objectContaining({
-          fontFamily: 'Lato-Regular',
+          fontFamily: 'Poppins-Regular',
           fontSize: 14,
         })
       );
@@ -61,7 +61,7 @@ describe('Text', () => {
 
       expect(text.props.style).toEqual(
         expect.objectContaining({
-          fontFamily: 'Lato-Bold',
+          fontFamily: 'Poppins-SemiBold',
           fontSize: 14,
         })
       );
@@ -78,7 +78,7 @@ describe('Text', () => {
 
       expect(text.props.style).toEqual(
         expect.objectContaining({
-          fontFamily: 'Lato-Regular',
+          fontFamily: 'Poppins-Regular',
           fontSize: 16,
         })
       );
@@ -93,7 +93,7 @@ describe('Text', () => {
 
       expect(text.props.style).toEqual(
         expect.objectContaining({
-          fontFamily: 'Lato-Bold',
+          fontFamily: 'Poppins-SemiBold',
           fontSize: 16,
         })
       );
@@ -110,7 +110,7 @@ describe('Text', () => {
 
       expect(text.props.style).toEqual(
         expect.objectContaining({
-          fontFamily: 'Lato-Regular',
+          fontFamily: 'Poppins-Regular',
           fontSize: 24,
         })
       );
@@ -125,7 +125,7 @@ describe('Text', () => {
 
       expect(text.props.style).toEqual(
         expect.objectContaining({
-          fontFamily: 'Lato-Bold',
+          fontFamily: 'Poppins-SemiBold',
           fontSize: 24,
         })
       );

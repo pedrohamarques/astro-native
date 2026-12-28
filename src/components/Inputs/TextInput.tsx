@@ -3,12 +3,13 @@ import { TextInput as RNTextInput, StyleSheet, View } from 'react-native';
 
 import { getInputBackgroundColor, getInputBorderColor } from './utils';
 import type { BaseInputProps } from './types';
-import { lato } from '../../tokens/fonts';
-import { getFontSize } from '../../tokens/utils';
+import { textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { getFontSize } from '../sizes';
 import InputLabel from './InputLabel';
 import InputErrorMessage from './InputErrorMessage';
 import InputStatusIcon from './InputStatusIcon';
 import InputEyeToggle from './InputEyeToggle';
+import { useTheme } from '../../theme';
 
 interface TextInputProps extends BaseInputProps {
   /** Behaves as a password input when true */
@@ -36,6 +37,7 @@ function TextInput({
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
   const hasValue = Boolean(props.defaultValue) || Boolean(props.value);
 
+  const theme = useTheme();
   const [isEmpty, setIsEmpty] = useState(!hasValue);
   const [hasFocus, setHasFocus] = useState(false);
   const [showPassword, setShowPassword] = useState(password);
@@ -46,12 +48,13 @@ function TextInput({
   const baseSize = getFontSize(large ? 'large' : 'medium');
 
   const computedContainerStyles = {
-    backgroundColor: getInputBackgroundColor({ disabled }),
-    borderColor: getInputBorderColor({ disabled, hasError, validated, hasFocus }),
+    backgroundColor: getInputBackgroundColor(theme, { disabled }),
+    borderColor: getInputBorderColor(theme, { disabled, hasError, validated, hasFocus }),
   };
   const computedInputStyles = {
     paddingLeft: baseSize,
     fontSize: baseSize,
+    color: theme.text.primary,
     paddingRight: hasError || isValidated ? 56 : baseSize,
   };
 
@@ -131,7 +134,7 @@ const styles = StyleSheet.create({
     paddingBottom: 0,
   },
   input: {
-    fontFamily: lato,
+    fontFamily: textStyles.bodyMedium.fontFamily,
     paddingBottom: 8,
     paddingTop: 28,
     flexGrow: 1,

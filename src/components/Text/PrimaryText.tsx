@@ -1,7 +1,7 @@
 import React from 'react';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { poppins, poppinsBold, poppinsSemiBold } from '../../tokens/fonts';
+import { useTheme } from '../../theme';
+import { getTextStyle, Size } from '../sizes';
 import { BaseTextProps } from './types';
 import BaseText from './BaseText';
 
@@ -13,20 +13,21 @@ export interface PrimaryTextProps extends BaseTextProps {
 function BasePrimaryText({
   semiBold = false,
   bold = false,
-  color = colors.moon900,
+  color,
   align = 'center',
-  fontSize,
+  size,
   children,
   ...props
-}: PrimaryTextProps & { fontSize: number }) {
-  const baseProps = {
-    color,
-    align,
-    fontFamily: bold ? poppinsBold : semiBold ? poppinsSemiBold : poppins,
-    fontSize,
-  };
+}: PrimaryTextProps & { size: Size }) {
+  const theme = useTheme();
+
   return (
-    <BaseText {...props} {...baseProps}>
+    <BaseText
+      {...props}
+      color={color ?? theme.text.primary}
+      align={align}
+      textStyle={getTextStyle(size, { strong: bold || semiBold })}
+    >
       {children}
     </BaseText>
   );
@@ -35,12 +36,11 @@ function BasePrimaryText({
 /**
  * Very small primary text
  *
- * - Font-family: Poppins
- * - Size: 12px
+ * - Text style: `caption`
  */
 export function PrimaryTextVerySmall({ children, ...props }: PrimaryTextProps) {
   return (
-    <BasePrimaryText {...props} fontSize={12}>
+    <BasePrimaryText {...props} size="very-small">
       {children}
     </BasePrimaryText>
   );
@@ -49,12 +49,11 @@ export function PrimaryTextVerySmall({ children, ...props }: PrimaryTextProps) {
 /**
  * Small primary text
  *
- * - Font-family: Poppins
- * - Size: 14px
+ * - Text style: `bodySmall`
  */
 export function PrimaryTextSmall({ children, ...props }: PrimaryTextProps) {
   return (
-    <BasePrimaryText {...props} fontSize={14}>
+    <BasePrimaryText {...props} size="small">
       {children}
     </BasePrimaryText>
   );
@@ -63,12 +62,11 @@ export function PrimaryTextSmall({ children, ...props }: PrimaryTextProps) {
 /**
  * Medium primary text
  *
- * - Font-family: Poppins
- * - Size: 16px
+ * - Text style: `bodyMedium`
  */
 export function PrimaryTextMedium({ children, ...props }: PrimaryTextProps) {
   return (
-    <BasePrimaryText {...props} fontSize={16}>
+    <BasePrimaryText {...props} size="medium">
       {children}
     </BasePrimaryText>
   );
@@ -77,12 +75,11 @@ export function PrimaryTextMedium({ children, ...props }: PrimaryTextProps) {
 /**
  * Large primary text
  *
- * - Font-family: Poppins
- * - Size: 24px
+ * - Text style: `bodyExtraLarge`, or `headingMedium` when bold
  */
 export function PrimaryTextLarge({ children, ...props }: PrimaryTextProps) {
   return (
-    <BasePrimaryText {...props} fontSize={24}>
+    <BasePrimaryText {...props} size="large">
       {children}
     </BasePrimaryText>
   );

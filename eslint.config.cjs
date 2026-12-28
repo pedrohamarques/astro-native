@@ -5,8 +5,7 @@ const globals = require('globals');
 const tseslint = require('typescript-eslint');
 
 module.exports = defineConfig(
-  // Stories wait for the new Storybook setup.
-  globalIgnores(['dist/', 'coverage/', 'example/.expo/', 'example/dist/', 'src/components/**/stories/']),
+  globalIgnores(['dist/', 'coverage/', 'storybook-static/', 'example/.expo/', 'example/dist/']),
   js.configs.recommended,
   tseslint.configs.recommended,
   prettier,

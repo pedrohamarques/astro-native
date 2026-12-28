@@ -6,17 +6,17 @@ interface BaseTextProps extends TextProps {
   align: 'auto' | 'left' | 'right' | 'center' | 'justify';
   children: ReactNode;
   color: ColorValue;
-  fontFamily: string;
-  fontSize: number;
+  textStyle: TextStyle;
 }
 
-function BaseText({ color, align, fontFamily, fontSize, children, ...props }: BaseTextProps) {
+function BaseText({ color, align, textStyle, children, ...props }: BaseTextProps) {
   const style: StyleProp<TextStyle> = {
+    ...textStyle,
     ...(props.style as object),
     color,
     textAlign: align,
-    fontFamily: fontFamily,
-    fontSize: fontSize,
+    fontFamily: textStyle.fontFamily,
+    fontSize: textStyle.fontSize,
   };
 
   return (

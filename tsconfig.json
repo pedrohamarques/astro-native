@@ -13,6 +13,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "typings", "setupJest.ts", "timeTravel.ts"],
-  "exclude": ["src/components/**/stories"]
+  "include": ["src", ".storybook", "setupJest.ts", "timeTravel.ts"]
 }

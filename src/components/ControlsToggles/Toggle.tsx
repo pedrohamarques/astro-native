@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
+import { durations } from '@pedrohalmeida/astro-tokens/native';
 import useDidMount from '../../hooks/useDidMount';
+import { useTheme } from '../../theme';
 
 interface ToggleProps {
   /** Toggle starts enabled when set to true. Defaults to `false`. */
@@ -22,9 +23,14 @@ const ON_POSITION = 21;
  */
 function Toggle({ startEnabled = false, onValueChange, disabled = false, testID = 'Toggle' }: ToggleProps) {
   const didMount = useDidMount();
+  const theme = useTheme();
   const [isToggled, setIsToggled] = useState(disabled ? false : startEnabled);
   const bulletAnim = useRef(new Animated.Value(isToggled ? ON_POSITION : OFF_POSITION)).current;
-  const backgroundColor = disabled ? colors.moon200 : isToggled ? colors.uranus500 : colors.moon400;
+  const backgroundColor = disabled
+    ? theme.background.disabled
+    : isToggled
+      ? theme.control.trackActive
+      : theme.control.track;
 
   function handleChange() {
     setIsToggled((isToggled) => !isToggled);
@@ -37,7 +43,7 @@ function Toggle({ startEnabled = false, onValueChange, disabled = false, testID 
       Animated.timing(bulletAnim, {
         useNativeDriver: true,
         toValue: isToggled ? ON_POSITION : OFF_POSITION,
-        duration: 300,
+        duration: durations[300],
       }).start();
     }
   }, [isToggled]);
@@ -46,7 +52,10 @@ function Toggle({ startEnabled = false, onValueChange, disabled = false, testID 
     <Pressable testID={testID} disabled={disabled} onPress={handleChange} style={[styles.toggle, { backgroundColor }]}>
       <Animated.View
         testID="Toggle.Bullet"
-        style={[styles.bullet, { top: 1, transform: [{ translateX: bulletAnim }] }]}
+        style={[
+          styles.bullet,
+          { top: 1, backgroundColor: theme.control.thumb, transform: [{ translateX: bulletAnim }] },
+        ]}
       />
     </Pressable>
   );
@@ -63,7 +72,6 @@ const styles = StyleSheet.create({
     height: 28,
     borderRadius: 28,
     position: 'absolute',
-    backgroundColor: colors.space100,
   },
 });
 

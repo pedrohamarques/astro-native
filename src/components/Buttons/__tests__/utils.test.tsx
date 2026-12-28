@@ -1,5 +1,4 @@
 import React from 'react';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 import { render } from '@testing-library/react-native';
 
 import { AlertIcon } from '../../Icons';
@@ -8,11 +7,14 @@ import {
   getButtonPadding,
   getIconSize,
   getBorderRadius,
-  getLineHeight,
-  getButtonMainColor,
-  getButtonSecondaryColor,
+  getIntentColors,
+  getSolidColors,
+  getForegroundColors,
   getIcon,
 } from '../utils';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 describe('Button/utils', () => {
   it('getButtonPadding', async () => {
@@ -80,34 +82,31 @@ describe('Button/utils', () => {
     expect(getBorderRadius('large', options)).toBe(32);
   });
 
-  it('getLineHeight', async () => {
-    expect(getLineHeight('very-small')).toBe(18);
-    expect(getLineHeight('small')).toBe(21);
-    expect(getLineHeight('medium')).toBe(24);
-    expect(getLineHeight('large')).toBe(36);
+  it('getIntentColors', async () => {
+    expect(getIntentColors(light, 'primary')).toBe(light.action);
+    expect(getIntentColors(light, 'danger')).toBe(light.action.danger);
   });
 
-  it('getButtonMainColor', async () => {
-    expect(getButtonMainColor('venus')).toEqual(colors.venus400);
-    expect(getButtonMainColor('uranus')).toEqual(colors.uranus500);
-    expect(getButtonMainColor('mars')).toEqual(colors.mars500);
-    expect(getButtonMainColor('earth')).toEqual(colors.earth400);
-    expect(getButtonMainColor('moon')).toEqual(colors.moon600);
-    expect(getButtonMainColor('space')).toEqual(colors.moon100);
-
-    expect(getButtonMainColor('venus', { outline: true })).toEqual(colors.venus400);
-    expect(getButtonMainColor('uranus', { outline: true })).toEqual(colors.uranus500);
-    expect(getButtonMainColor('mars', { outline: true })).toEqual(colors.mars500);
-    expect(getButtonMainColor('earth', { outline: true })).toEqual(colors.earth600);
-    expect(getButtonMainColor('moon', { outline: true })).toEqual(colors.moon600);
-    expect(getButtonMainColor('space', { outline: true })).toEqual(colors.moon100);
+  it('getSolidColors', async () => {
+    expect(getSolidColors(light, 'success', false)).toEqual({
+      backgroundColor: light.action.success.background,
+      textColor: light.action.success.text,
+    });
+    expect(getSolidColors(light, 'success', true)).toEqual({
+      backgroundColor: light.background.disabled,
+      textColor: light.text.disabled,
+    });
   });
 
-  it('getButtonSecondaryColor', async () => {
-    expect(getButtonSecondaryColor('venus')).toEqual(colors.space100);
-    expect(getButtonSecondaryColor('uranus')).toEqual(colors.space100);
-    expect(getButtonSecondaryColor('mars')).toEqual(colors.space100);
-    expect(getButtonSecondaryColor('earth')).toEqual(colors.moon900);
+  it('getForegroundColors', async () => {
+    expect(getForegroundColors(light, 'neutral', false)).toEqual({
+      borderColor: light.action.neutral.foreground,
+      textColor: light.action.neutral.foreground,
+    });
+    expect(getForegroundColors(light, 'neutral', true)).toEqual({
+      borderColor: light.border.disabled,
+      textColor: light.text.disabled,
+    });
   });
 
   describe('getIcon', () => {

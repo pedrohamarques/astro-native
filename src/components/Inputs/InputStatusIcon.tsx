@@ -1,8 +1,8 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import { AlertIcon, CircleCheckIcon } from '../Icons';
+import { useTheme } from '../../theme';
 
 interface InputStatusIconProps {
   hasError: boolean;
@@ -11,16 +11,18 @@ interface InputStatusIconProps {
 }
 
 function InputStatusIcon({ hasError, isValidated, large }: InputStatusIconProps) {
+  const theme = useTheme();
+
   return (
     <>
       {hasError && (
         <View testID="InputStatusIcon.Error" style={[styles.iconView, { top: large ? 16 : 12 }]}>
-          <AlertIcon color={colors.mars500} width={32} height={32} />
+          <AlertIcon color={theme.feedback.danger.text} width={32} height={32} />
         </View>
       )}
       {!hasError && isValidated && (
         <View testID="InputStatusIcon.Validated" style={[styles.iconView, { top: large ? 16 : 12 }]}>
-          <CircleCheckIcon color={colors.earth400} width={32} height={32} />
+          <CircleCheckIcon color={theme.feedback.success.text} width={32} height={32} />
         </View>
       )}
     </>

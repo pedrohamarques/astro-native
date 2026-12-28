@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { ImageURISource } from 'react-native';
+import { ImageURISource, Platform } from 'react-native';
 import RNSlider from '@react-native-community/slider';
 import { SliderProps as RNSliderProps } from '@react-native-community/slider';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 import { StyleSheet, View } from 'react-native';
 import { SecondaryTextMedium } from '../Text';
 import useDidMount from '../../hooks/useDidMount';
+import { useTheme } from '../../theme';
 
 type Unit = string | { singular: string; plural: string };
 
@@ -55,12 +55,17 @@ function Slider({
   ...props
 }: SliderProps) {
   const didMount = useDidMount();
+  const theme = useTheme();
   const [value, setValue] = useState(props.minimumValue);
   const [slidingValue, setSlidingValue] = useState(value);
   const unitString = typeof unit === 'string' ? unit : slidingValue > 1 ? unit.plural : unit.singular;
   const sliderProps = {
-    minimumTrackTintColor: disabled ? colors.moon200 : fullFill ? colors.uranus600 : colors.uranus500,
-    maximumTrackTintColor: disabled ? colors.moon200 : fullFill ? colors.uranus400 : colors.moon400,
+    minimumTrackTintColor: disabled ? theme.border.disabled : theme.control.trackActive,
+    maximumTrackTintColor: disabled
+      ? theme.border.disabled
+      : fullFill
+        ? theme.control.trackActive
+        : theme.control.track,
   };
 
   function handleSlindingComplete(newValue: number) {
@@ -79,25 +84,25 @@ function Slider({
     }
   }, [value]);
 
+  const textColor = disabled ? theme.text.disabled : theme.text.primary;
+
   return (
     <View testID="Slider.Container" style={styles.container}>
       {!hideHeader && (
         <View testID="Slider.LabelContainer" style={styles.labelContainer}>
-          <SecondaryTextMedium
-            accessibilityLabel="valor selecionado"
-            color={disabled ? colors.moon200 : colors.moon900}
-            bold
-          >
+          <SecondaryTextMedium accessibilityLabel="valor selecionado" color={textColor} bold>
             {`${slidingValue} ${unitString}`}
           </SecondaryTextMedium>
           {label !== '' && (
-            <SecondaryTextMedium accessibilityLabel="tipo de valor" color={disabled ? colors.moon200 : colors.moon900}>
+            <SecondaryTextMedium accessibilityLabel="tipo de valor" color={textColor}>
               {label}
             </SecondaryTextMedium>
           )}
         </View>
       )}
       <RNSlider
+        // The iOS thumb is white by design. Elsewhere the default is a teal that is not in the theme.
+        thumbTintColor={Platform.OS === 'ios' ? undefined : sliderProps.minimumTrackTintColor}
         {...props}
         {...sliderProps}
         testID={testID}

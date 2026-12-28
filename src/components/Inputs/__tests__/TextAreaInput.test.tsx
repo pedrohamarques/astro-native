@@ -3,9 +3,11 @@ import { fireEvent, render, act } from '@testing-library/react-native';
 import { TextInput as RNTextInput } from 'react-native';
 
 import TextAreaInput from '../TextAreaInput';
-import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import { setupTimeTravel, timeTravel } from '../../../../timeTravel';
+import { themes } from '@pedrohalmeida/astro-tokens/native';
+
+const { light } = themes;
 
 const onChangeText = jest.fn();
 const onFocus = jest.fn();
@@ -37,12 +39,12 @@ describe('TextAreaInput', () => {
       })
     );
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.moon900 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.strong })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -79,12 +81,12 @@ describe('TextAreaInput', () => {
       })
     );
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.moon900 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.strong })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -123,12 +125,12 @@ describe('TextAreaInput', () => {
       })
     );
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.moon900 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.strong })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -182,12 +184,12 @@ describe('TextAreaInput', () => {
       })
     );
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.uranus500 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.focus })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -224,12 +226,12 @@ describe('TextAreaInput', () => {
       })
     );
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.uranus500 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.focus })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -268,12 +270,12 @@ describe('TextAreaInput', () => {
       })
     );
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.earth400 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.feedback.success.text })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -296,12 +298,12 @@ describe('TextAreaInput', () => {
       })
     );
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.mars500 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.feedback.danger.text })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -322,12 +324,12 @@ describe('TextAreaInput', () => {
       })
     );
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.moon900 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.strong })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -350,12 +352,12 @@ describe('TextAreaInput', () => {
       })
     );
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.uranus500 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.focus })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -378,12 +380,12 @@ describe('TextAreaInput', () => {
       })
     );
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.earth400 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.feedback.success.text })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -406,12 +408,12 @@ describe('TextAreaInput', () => {
       })
     );
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.mars500 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.feedback.danger.text })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
       expect.objectContaining({
-        fontFamily: 'Lato-Regular',
+        fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
@@ -433,7 +435,7 @@ describe('TextAreaInput', () => {
     const { getByTestId } = await render(<TextAreaInput {...props} touched={false} error="Error" />);
 
     expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
-      expect.objectContaining({ backgroundColor: colors.space100, borderColor: colors.moon900 })
+      expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.strong })
     );
   });
 

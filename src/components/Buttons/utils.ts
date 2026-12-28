@@ -1,11 +1,11 @@
 import type { ComponentType } from 'react';
 import type { IconProps } from '../Icons/types';
 import { ReactElement } from 'react';
-import { Colors, colors } from '@magnetis/astro-galaxy-tokens';
 
-import { ButtonColor, ButtonSize } from './types';
+import type { Theme } from '../../theme';
+import { ButtonIntent, ButtonSize } from './types';
 import * as icons from '../Icons';
-import { getFontSize } from '../../tokens/utils';
+import { getFontSize } from '../sizes';
 import {
   PrimaryTextLarge,
   PrimaryTextMedium,
@@ -89,50 +89,32 @@ export function getBorderRadius(size: ButtonSize, options: getPropertiesOptionsP
 }
 
 /**
- * Calculates button's text line-height based on size
- * @param size Valid **ButtonSize**
+ * Returns the theme colors of a button intent
  */
-export function getLineHeight(size: ButtonSize): number {
-  return getFontSize(size) * 1.5;
+export function getIntentColors(theme: Theme, intent: ButtonIntent) {
+  return intent === 'primary' ? theme.action : theme.action[intent];
 }
 
 /**
- * Checks button's main color based on base color and is its an outline button
- * @param color Valid **ButtonColor**
+ * Colors of a button with a solid background
  */
-export function getButtonMainColor(
-  color: ButtonColor,
-  { outline }: { outline?: boolean } = { outline: false }
-): Colors[keyof Colors] {
-  switch (color) {
-    case 'earth':
-      return outline ? colors.earth600 : colors.earth400;
-    case 'mars':
-      return colors.mars500;
-    case 'venus':
-      return colors.venus400;
-    case 'moon':
-      return colors.moon600;
-    case 'space':
-      return colors.moon100;
-    case 'uranus':
-      return colors.uranus500;
-    default:
-      return color;
+export function getSolidColors(theme: Theme, intent: ButtonIntent, disabled: boolean) {
+  if (disabled) {
+    return { backgroundColor: theme.background.disabled, textColor: theme.text.disabled };
   }
+  const { background, text } = getIntentColors(theme, intent);
+  return { backgroundColor: background, textColor: text };
 }
 
 /**
- * Checks button's secondary color based on base color
- * @param color Valid **ButtonColor**
+ * Colors of an outline or ghost button
  */
-export function getButtonSecondaryColor(color: ButtonColor): Colors[keyof Colors] {
-  switch (color) {
-    case 'earth':
-      return colors.moon900;
-    default:
-      return colors.space100;
+export function getForegroundColors(theme: Theme, intent: ButtonIntent, disabled: boolean) {
+  if (disabled) {
+    return { borderColor: theme.border.disabled, textColor: theme.text.disabled };
   }
+  const { foreground } = getIntentColors(theme, intent);
+  return { borderColor: foreground, textColor: foreground };
 }
 
 /**
