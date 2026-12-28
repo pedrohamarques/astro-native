@@ -1,6 +1,10 @@
 import type { ComponentRef, Ref } from 'react';
 import type { StyleProp, TextInput, TextInputProps, ViewStyle } from 'react-native';
 
+import type { Size } from '../sizes';
+
+export type InputSize = Extract<Size, 'medium' | 'large'>;
+
 export interface BaseInputProps extends Omit<TextInputProps, 'style'> {
   /** The native text input, to focus it for example. */
   ref?: Ref<ComponentRef<typeof TextInput>>;
@@ -18,8 +22,8 @@ export interface BaseInputProps extends Omit<TextInputProps, 'style'> {
   disabled?: boolean;
   /** Does not show error message when false */
   touched?: boolean;
-  /** Render input's large size when true */
-  large?: boolean;
+  /** Size of the input. Defaults to `"medium"`. */
+  size?: InputSize;
   /** Used to locate this component in end-to-end tests */
   testID?: string;
 }

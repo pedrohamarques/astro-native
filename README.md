@@ -77,6 +77,10 @@ levels in order, or set `aria-level`, or `role="none"` for text that is not a he
 `Button` has the variants `solid` (default), `outline`, `ghost` and `link`. `IconButton` has the
 first three, and needs an `accessibilityLabel`.
 
+`Button`, `IconButton`, `Selection` and `Tabs` take a `size` of `very-small`, `small`, `medium`
+(default) or `large`, and inputs take `medium` or `large`. No component adds space around itself, so
+set it in your layout, with the `sizes` tokens for example.
+
 Every component accepts `ref` and `style`. Components that hold a value work controlled, with
 `value`, or uncontrolled, with `defaultValue`, and report changes made by the user through
 `onValueChange` (`onChangeText` for text inputs). On inputs, `ref` is the native text input and

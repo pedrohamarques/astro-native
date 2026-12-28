@@ -32,4 +32,10 @@ export type {
 
 // Inputs
 export * from './components/Inputs';
-export type { TextInputProps, MaskedInputProps, CurrencyInputProps, ControlInputProps } from './components/Inputs';
+export type {
+  InputSize,
+  TextInputProps,
+  MaskedInputProps,
+  CurrencyInputProps,
+  ControlInputProps,
+} from './components/Inputs';

@@ -16,5 +16,5 @@ export const Default: Story = {};
 export const WithError: Story = { args: { error: 'This field is required', touched: true } };
 export const Validated: Story = { args: { validated: true } };
 export const Disabled: Story = { args: { disabled: true } };
-export const Large: Story = { args: { large: true } };
+export const Large: Story = { args: { size: 'large' } };
 export const Password: Story = { args: { password: true } };

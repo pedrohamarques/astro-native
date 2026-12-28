@@ -1,6 +1,6 @@
 import React, { ComponentRef, ComponentType, Ref } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import type { ColorValue, GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
+import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
 import type { IconProps } from '../Icons/types';
 import useControllableState from '../../hooks/useControllableState';
@@ -21,10 +21,6 @@ interface SelectionItem {
   icon?: ComponentType<IconProps>;
   /** Disables any user interaction with component. Defaults to `false`. */
   disabled?: boolean;
-  /** Items' backgroundColor color when active */
-  activeColor?: ColorValue;
-  /** Items' text color when active */
-  activeTextColor?: ColorValue;
 }
 
 interface SelectionProps {
@@ -40,24 +36,12 @@ interface SelectionProps {
   onValueChange?: (value: string, event: GestureResponderEvent) => void;
   /** Name of the group read by screen readers */
   accessibilityLabel?: string;
-  /** Items' text color when not active */
-  textColor?: ColorValue;
-  /** Items' text color when disabled */
-  disabledColor?: ColorValue;
-  /** Items' text color when active */
-  activeTextColor?: ColorValue;
-  /** Items' backgroundColor color when active */
-  activeItemColor?: ColorValue;
-  /** Items' backgroundColor color when not active */
-  backgroundColor?: ColorValue;
   /** Used to locate this component in end-to-end tests. Defaults to `"Selection"`. */
   testID?: string;
   /** Disables any user interaction with component. Defaults to `false`. */
   disabled?: boolean;
   /** Define which size selection will have. Defaults to `"medium"`. */
   size?: Size;
-  /** Selection border color */
-  borderColor?: ColorValue;
 }
 
 /**
@@ -72,24 +56,12 @@ function Selection({
   onValueChange,
   accessibilityLabel,
   disabled = false,
-  activeItemColor: activeItemColorProp,
-  activeTextColor: activeTextColorProp,
-  backgroundColor: backgroundColorProp,
-  disabledColor: disabledColorProp,
-  textColor: textColorProp,
-  borderColor: borderColorProp,
   size = 'medium',
   testID = 'Selection',
 }: SelectionProps) {
   const theme = useTheme();
   const [selected, setSelected] = useControllableState(value, defaultValue ?? items[0]?.value);
 
-  const activeItemColor = activeItemColorProp ?? theme.action.background;
-  const activeTextColor = activeTextColorProp ?? theme.action.text;
-  const backgroundColor = backgroundColorProp ?? theme.background.subtle;
-  const textColor = textColorProp ?? theme.action.foreground;
-  const disabledColor = disabledColorProp ?? theme.text.disabled;
-  const borderColor = borderColorProp ?? theme.action.background;
   const enabledItems = items.map((item) => ({ disabled: disabled || item.disabled }));
 
   function select(index: number, event: GestureResponderEvent) {
@@ -112,12 +84,12 @@ function Selection({
         const Icon = item.icon;
         const active = selected === item.value;
         const itemDisabled = disabled || Boolean(item.disabled);
-        const itemBackgroundColor = itemDisabled
+        const backgroundColor = itemDisabled
           ? theme.background.disabled
           : active
-            ? (item.activeColor ?? activeItemColor)
-            : backgroundColor;
-        const color = itemDisabled ? disabledColor : active ? (item.activeTextColor ?? activeTextColor) : textColor;
+            ? theme.action.background
+            : theme.background.subtle;
+        const color = itemDisabled ? theme.text.disabled : active ? theme.action.text : theme.action.foreground;
         const iconSize = getFontSize(size) * 1.5;
 
         return (
@@ -132,8 +104,8 @@ function Selection({
             style={({ hovered }: PressState) => [
               styles.item,
               {
-                backgroundColor: itemBackgroundColor,
-                borderColor: itemDisabled ? theme.border.disabled : borderColor,
+                backgroundColor,
+                borderColor: itemDisabled ? theme.border.disabled : theme.action.background,
                 borderWidth: active ? 0 : 1,
                 paddingHorizontal: getItemPadding(size),
               },

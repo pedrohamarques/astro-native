@@ -66,7 +66,18 @@ To keep the spacing of 0.2.0 on one component, pass it as `style`:
 | `RadioGroup` | `{ paddingVertical: 12 }` |
 | `RadioGroup` with `inline` | `{ paddingHorizontal: 12 }` |
 | `Selection` | `{ paddingVertical: 14, paddingHorizontal: 4 }` |
-| `Tabs` | `{ padding: 4 }` |
+| `Tabs` | `{ padding: 5 }` |
 
 `ControlInput` also no longer keeps room for its error message, so what follows it moves down when an
 error appears, as it does after the other inputs.
+
+## Component props
+
+- **Inputs.** `large` is replaced by `size`, as on buttons, `Tabs` and `Selection`. Change `large` to
+  `size="large"`. The default is `"medium"`.
+- **`Tabs` and `Selection`.** Both take every color from the theme, so these props are removed:
+  `textColor`, `activeTextColor`, `disabledColor`, `activeItemColor`, `backgroundColor` and
+  `borderColor`, and `activeColor` and `activeTextColor` on their items. To force the light or dark
+  colors, use a `ThemeProvider`.
+- **`Tabs` container.** It no longer has a transparent border with rounded corners. If you give it a
+  border or a background through `style`, set `borderRadius` too.

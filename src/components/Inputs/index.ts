@@ -4,6 +4,7 @@ export { default as ControlInput } from './ControlInput';
 export { default as TextAreaInput } from './TextAreaInput';
 export { default as CurrencyInput } from './CurrencyInput';
 
+export type { InputSize } from './types';
 export type { TextInputProps } from './TextInput';
 export type { MaskedInputProps } from './MaskedInput';
 export type { ControlInputProps } from './ControlInput';

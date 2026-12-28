@@ -36,7 +36,7 @@ function TextInput({
   validated = false,
   disabled = false,
   touched = false,
-  large = false,
+  size = 'medium',
   value,
   defaultValue,
   onBlur,
@@ -59,7 +59,8 @@ function TextInput({
   const hasError = touched && Boolean(error) && !disabled;
   const isValidated = !hasError && !disabled && validated;
 
-  const baseSize = getFontSize(large ? 'large' : 'medium');
+  const large = size === 'large';
+  const baseSize = getFontSize(size);
 
   const computedContainerStyles = {
     backgroundColor: getInputBackgroundColor(theme, { disabled }),

@@ -106,7 +106,7 @@ describe('ControlInput', () => {
   });
 
   it('renders correctly when large is true', async () => {
-    const { getByTestId } = await render(<ControlInput {...props} large />);
+    const { getByTestId } = await render(<ControlInput {...props} size="large" />);
 
     expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({

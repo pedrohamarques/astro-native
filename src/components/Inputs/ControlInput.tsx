@@ -63,7 +63,7 @@ function ControlInput({
   touched = false,
   validated = false,
   disabled = false,
-  large = false,
+  size = 'medium',
   label,
   onValueChange,
   testID = 'ControlInput.Input',
@@ -82,7 +82,8 @@ function ControlInput({
   const [draft, setDraft] = useState<number | null>(null);
 
   const hasError = touched && Boolean(error) && !disabled;
-  const baseSize = getFontSize(large ? 'large' : 'medium');
+  const large = size === 'large';
+  const baseSize = getFontSize(size);
   const iconSize = baseSize * 2;
   const mainColor = getInputBorderColor(theme, { disabled, hasError, validated, hasFocus });
 

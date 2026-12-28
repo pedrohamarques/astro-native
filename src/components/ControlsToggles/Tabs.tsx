@@ -1,6 +1,6 @@
 import React, { ComponentRef, ComponentType, Ref } from 'react';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
-import type { ColorValue, GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
+import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
 import type { IconProps } from '../Icons/types';
 import useControllableState from '../../hooks/useControllableState';
@@ -21,10 +21,6 @@ interface TabItem {
   icon?: ComponentType<IconProps>;
   /** Disables any user interaction with component. Defaults to `false`. */
   disabled?: boolean;
-  /** Items' backgroundColor color when active */
-  activeColor?: ColorValue;
-  /** Items' text color when active */
-  activeTextColor?: ColorValue;
 }
 
 interface TabsProps {
@@ -40,16 +36,6 @@ interface TabsProps {
   onValueChange?: (value: string, event: GestureResponderEvent) => void;
   /** Name of the tab list read by screen readers */
   accessibilityLabel?: string;
-  /** Items' text color when not active */
-  textColor?: ColorValue;
-  /** Items' text color when disabled */
-  disabledColor?: ColorValue;
-  /** Items' text color when active */
-  activeTextColor?: ColorValue;
-  /** Items' backgroundColor color when active */
-  activeItemColor?: ColorValue;
-  /** Items' backgroundColor color when not active */
-  backgroundColor?: ColorValue;
   /** Define items borderBottom if true */
   borderBottom?: boolean;
   /** Used to locate this component in end-to-end tests. Defaults to `"Tabs"`. */
@@ -58,8 +44,6 @@ interface TabsProps {
   disabled?: boolean;
   /** Define which size tab will have. Defaults to `"medium"`. */
   size?: Size;
-  /** Tab border color */
-  borderColor?: ColorValue;
   /** When provided, defines tab alignemt */
   alignment?: 'left' | 'center' | 'right';
 }
@@ -78,13 +62,7 @@ function Tabs({
   onValueChange,
   accessibilityLabel,
   disabled = false,
-  activeItemColor = 'transparent',
-  activeTextColor: activeTextColorProp,
-  backgroundColor = 'transparent',
   borderBottom = false,
-  disabledColor: disabledColorProp,
-  textColor: textColorProp,
-  borderColor = 'transparent',
   size = 'medium',
   testID = 'Tabs',
   alignment = 'left',
@@ -92,9 +70,6 @@ function Tabs({
   const theme = useTheme();
   const [selected, setSelected] = useControllableState(value, defaultValue ?? items[0]?.value);
 
-  const textColor = textColorProp ?? theme.text.primary;
-  const activeTextColor = activeTextColorProp ?? theme.action.foreground;
-  const disabledColor = disabledColorProp ?? theme.text.disabled;
   const enabledItems = items.map((item) => ({ disabled: disabled || item.disabled }));
 
   function select(index: number, event: GestureResponderEvent) {
@@ -117,7 +92,7 @@ function Tabs({
       testID={testID}
       role="tablist"
       aria-label={accessibilityLabel}
-      style={[styles.container, { backgroundColor, borderColor }, style]}
+      style={[styles.container, style]}
       horizontal
       contentContainerStyle={{
         flexGrow: 1,
@@ -130,13 +105,7 @@ function Tabs({
         const Icon = item.icon;
         const active = selected === item.value;
         const itemDisabled = disabled || Boolean(item.disabled);
-        const itemBackgroundColor =
-          itemDisabled || borderBottom
-            ? 'transparent'
-            : active
-              ? (item.activeColor ?? activeItemColor)
-              : backgroundColor;
-        const color = itemDisabled ? disabledColor : active ? (item.activeTextColor ?? activeTextColor) : textColor;
+        const color = itemDisabled ? theme.text.disabled : active ? theme.action.foreground : theme.text.primary;
         const iconSize = getFontSize(size) * 1.5;
 
         return (
@@ -152,7 +121,6 @@ function Tabs({
               styles.item,
               borderBottom && styles.itemWithBorderBottom,
               {
-                backgroundColor: itemBackgroundColor,
                 paddingHorizontal: getItemPadding(size),
                 borderBottomColor: color,
               },
@@ -184,8 +152,6 @@ const styles = StyleSheet.create({
     width: '100%',
     flexGrow: 0,
     flexShrink: 0,
-    borderRadius: radius[24],
-    borderWidth: borders[1],
   },
   item: {
     minWidth: 68,
