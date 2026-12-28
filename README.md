@@ -8,7 +8,6 @@ longer public.
 ## Status
 
 The library is before version 1.0, so component names, props and import paths can still change.
-[ACTION_PLAN.md](ACTION_PLAN.md) describes what comes next.
 
 [Storybook](https://pedrohamarques.github.io/astro-native/) shows the components on the web.
 
