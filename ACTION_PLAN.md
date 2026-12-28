@@ -193,7 +193,7 @@ Rules for every component:
 - [x] Add `LICENSE` (Apache-2.0) with attribution to Magnetis and the original contributors, and the font licenses while the fonts remain
 - [x] Delete `.travis.yml` (it holds the original author's encrypted npm token), the Slack workflow, `mention-to-slack.yml`, `CODEOWNERS`, `.flowconfig`, `.buckconfig` and the Buck files
 - [x] Rewrite the README, `CONTRIBUTING.md` and the code of conduct contacts
-- [ ] Delete the inherited version tags and their changelog entries from your fork; upstream keeps them
+- [ ] Delete the inherited version tags and their changelog entries from your fork. The changelog is deleted. The tags are not: `upstream` lacks `v1.10.0`, `v1.11.0`, `v1.11.1` and `v2.0.0-next.8` to `next.13` (without the `v` on `next.12` and `next.13`), and the original Magnetis repository is no longer public, so back them up before deleting
 - [x] Add `.gitattributes` (LF line endings), `.nvmrc` and `devEngines`
 - [ ] Check that `.npmrc` holds no credentials
 

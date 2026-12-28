@@ -1,8 +1,9 @@
 Astro Native
 Copyright 2026 Pedro Almeida
 
-This project is a fork of Astro Native (https://github.com/magnetis/astro-native),
-originally created by Magnetis and licensed under the Apache License 2.0.
+This project is a fork of Astro Native, originally created by Magnetis, published at
+https://github.com/magnetis/astro-native (no longer public) and licensed under the
+Apache License 2.0.
 Copyright 2020-2023 Magnetis and the Astro Native contributors.
 
 It has been modified from the original work. The Git history records each change.

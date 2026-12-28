@@ -2,8 +2,8 @@
 
 Components for building mobile apps with React Native, based on the Astro design system.
 
-This is an independently maintained fork of
-[Magnetis Astro Native](https://github.com/magnetis/astro-native).
+This is an independently maintained fork of Magnetis Astro Native. The original repository is no
+longer public.
 
 ## Status
 
