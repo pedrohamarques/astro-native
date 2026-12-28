@@ -1,21 +1,26 @@
-import React, { ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
-import { TextInput, View, Pressable, StyleSheet } from 'react-native';
-
-import { getFontSize } from '../sizes';
+import React, { ComponentRef, useId, useImperativeHandle, useRef, useState } from 'react';
+import { Platform, TextInput, View, Pressable, StyleSheet } from 'react-native';
+import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { textStyles } from '@pedrohalmeida/astro-tokens/native';
-import InputLabel from './InputLabel';
-import { BaseInputProps } from './types';
-import InputErrorMessage from './InputErrorMessage';
-import { formatRawValueToCurrency, getInputBackgroundColor, getInputBorderColor } from './utils';
-import { CircleLessIcon, CircleMoreIcon } from '../Icons';
-import useDidMount from '../../hooks/useDidMount';
-import { useTheme } from '../../theme';
 
-interface ControlInputProps extends Omit<BaseInputProps, 'onChangeText'> {
+import useControllableState from '../../hooks/useControllableState';
+import { getFontSize } from '../sizes';
+import InputLabel from './InputLabel';
+import type { BaseInputProps } from './types';
+import InputErrorMessage from './InputErrorMessage';
+import { formatRawValueToCurrency, getInputBackgroundColor, getInputBorderColor, parseCurrencyText } from './utils';
+import CircleLessIcon from '../../icons/CircleLessIcon';
+import CircleMoreIcon from '../../icons/CircleMoreIcon';
+import { useTheme } from '../../theme';
+import { getWebTargetStyle } from '../web';
+
+interface ControlInputProps extends Omit<BaseInputProps, 'onChangeText' | 'value' | 'defaultValue' | 'validated'> {
   /** Amount which value will increase or decrease */
   step: number;
-  /** Value set initially for input */
-  initialValue: number;
+  /** Value of a controlled input */
+  value?: number;
+  /** Value an uncontrolled input starts with. Defaults to `minValue`, or `0`. */
+  defaultValue?: number;
   /** Use currency cents when true */
   enableCents?: boolean;
   /** Char to use as decimal separator */
@@ -26,21 +31,32 @@ interface ControlInputProps extends Omit<BaseInputProps, 'onChangeText'> {
   minValue?: number;
   /** Limits increment to be less or equal to provided maxValue */
   maxValue?: number;
-  /** Input change callback who provides two values: raw and formatted */
-  onValueChange: (rawValue: number, formattedValue?: string) => void;
+  /** Show validated visual feedback when true */
+  validated?: boolean;
+  /** Accessible name of the increment button. Defaults to `"Increase"`. */
+  incrementLabel?: string;
+  /** Accessible name of the decrement button. Defaults to `"Decrease"`. */
+  decrementLabel?: string;
+  /** Called when the user changes the value, with the raw and the formatted value */
+  onValueChange?: (rawValue: number, formattedValue: string) => void;
 }
 
 /**
  * These inputs are commonly used for money input data, in contexts that require increasing and decreasing the value in large amounts while still enabling users to type in numbers manually.
  */
 function ControlInput({
+  ref,
+  style,
   step,
-  initialValue,
+  value,
+  defaultValue,
   enableCents = false,
   decimalSeparator = ',',
   milesimalSeparator = '.',
   minValue,
   maxValue,
+  incrementLabel = 'Increase',
+  decrementLabel = 'Decrease',
   onFocus,
   onBlur,
   error = '',
@@ -52,130 +68,143 @@ function ControlInput({
   onValueChange,
   testID = 'ControlInput.Input',
   caretHidden = true,
+  ...props
 }: ControlInputProps) {
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
-  const didMount = useDidMount();
-  const theme = useTheme();
+  useImperativeHandle(ref, () => inputRef.current!, []);
 
+  const theme = useTheme();
+  const errorId = useId();
   const [hasFocus, setHasFocus] = useState(false);
-  const [rawValue, setRawValue] = useState(initialValue);
+  const [rawValue, setRawValue] = useControllableState(value, defaultValue ?? minValue ?? 0);
+  // Holds what the user has typed while it is still below `minValue`, so that "500" can be typed past a
+  // minimum of 100. It is not reported, and leaving the input raises it to the minimum.
+  const [draft, setDraft] = useState<number | null>(null);
 
   const hasError = touched && Boolean(error) && !disabled;
   const baseSize = getFontSize(large ? 'large' : 'medium');
   const iconSize = baseSize * 2;
   const mainColor = getInputBorderColor(theme, { disabled, hasError, validated, hasFocus });
 
-  const formattedValue = useMemo(
-    () => (disabled ? '' : formatRawValueToCurrency({ decimalSeparator, milesimalSeparator, rawValue, enableCents })),
-    [decimalSeparator, milesimalSeparator, rawValue, enableCents, disabled]
-  );
+  const format = (raw: number) =>
+    formatRawValueToCurrency({ decimalSeparator, milesimalSeparator, rawValue: raw, enableCents });
 
-  const computedContainerStyles = {
-    backgroundColor: getInputBackgroundColor(theme, { disabled }),
-    borderColor: mainColor,
-    paddingRight: baseSize,
-  };
-  const computedInputStyles = {
-    paddingLeft: baseSize,
-    fontSize: baseSize,
-    color: theme.text.primary,
-  };
+  function clamp(next: number) {
+    const belowMax = maxValue === undefined ? next : Math.min(next, maxValue);
 
-  function handleInputPress() {
-    inputRef.current?.focus();
+    return minValue === undefined ? belowMax : Math.max(belowMax, minValue);
   }
 
-  function handleInputFocus() {
+  function commit(next: number) {
+    setDraft(null);
+    if (next === rawValue) return;
+
+    setRawValue(next);
+    onValueChange?.(next, format(next));
+  }
+
+  function change(offset: number) {
     setHasFocus(true);
-    onFocus?.();
+
+    const changed = (draft ?? rawValue) + offset;
+    commit(clamp(enableCents ? Math.round(changed * 100) / 100 : Math.floor(changed)));
   }
 
-  function handleInputBlur() {
-    setHasFocus(false);
-    onBlur?.();
-  }
+  function handleOnChangeText(text: string) {
+    const typed = parseCurrencyText(text, enableCents) ?? 0;
+    const next = maxValue === undefined ? typed : Math.min(typed, maxValue);
 
-  function increment() {
-    if (!hasFocus) setHasFocus(true);
-
-    setRawValue((rawValue) => {
-      const incremented = enableCents ? rawValue + step : Math.floor(rawValue + step);
-      const validMaxResult = maxValue !== undefined ? Math.min(incremented, maxValue) : incremented;
-      const validMinResult = minValue ? Math.max(validMaxResult, minValue) : validMaxResult;
-
-      return enableCents ? Math.floor(validMinResult * 100) / 100 : validMinResult;
-    });
-  }
-
-  function decrement() {
-    if (!hasFocus) setHasFocus(true);
-
-    setRawValue((rawValue) => {
-      const decremented = enableCents ? rawValue - step : Math.floor(rawValue - step);
-      const validMinResult = minValue !== undefined ? Math.max(decremented, minValue) : decremented;
-      const validMaxResult = maxValue ? Math.min(validMinResult, maxValue) : validMinResult;
-
-      return enableCents ? Math.floor(validMaxResult * 100) / 100 : validMaxResult;
-    });
-  }
-
-  function handleOnChangeText(_value: string) {
-    const onlyNums = _value.replace(/\D/g, '').substr(0, enableCents ? 13 : 11);
-
-    if (!onlyNums) {
-      setRawValue(minValue || 0);
+    if (minValue !== undefined && next < minValue) {
+      setDraft(next);
     } else {
-      setRawValue(enableCents ? parseFloat(onlyNums) / 100 : parseInt(onlyNums, 10));
+      commit(next);
     }
   }
 
-  useEffect(() => {
-    if (didMount) {
-      onValueChange(rawValue, formattedValue);
-    }
-  }, [rawValue]);
+  const handleInputFocus: NonNullable<RNTextInputProps['onFocus']> = (event) => {
+    setHasFocus(true);
+    onFocus?.(event);
+  };
+
+  const handleInputBlur: NonNullable<RNTextInputProps['onBlur']> = (event) => {
+    setHasFocus(false);
+    if (draft !== null) commit(clamp(draft));
+    onBlur?.(event);
+  };
+
+  const controls = [
+    { testID: 'ControlInput.Decrement', label: decrementLabel, Icon: CircleLessIcon, offset: -step },
+    { testID: 'ControlInput.Increment', label: incrementLabel, Icon: CircleMoreIcon, offset: step },
+  ];
 
   return (
-    <View testID="ControlInput" style={styles.wrapper}>
-      <Pressable
-        testID="ControlInput.Container"
-        onPress={handleInputPress}
-        style={[styles.container, computedContainerStyles]}
-        disabled={disabled}
-      >
-        <InputLabel
-          isEmpty={disabled}
-          hasFocus={hasFocus}
+    <View testID="ControlInput" style={[styles.wrapper, style]}>
+      <View>
+        <Pressable
+          testID="ControlInput.Container"
+          // The input is the accessible element. This only widens the area that focuses it.
+          accessible={false}
+          tabIndex={-1}
+          onPress={() => inputRef.current?.focus()}
+          style={[
+            styles.container,
+            {
+              backgroundColor: getInputBackgroundColor(theme, { disabled }),
+              borderColor: mainColor,
+              paddingEnd: baseSize,
+            },
+          ]}
           disabled={disabled}
-          hasError={hasError}
-          validated={validated}
-          large={large}
-          baseSize={baseSize}
-          label={label}
-        />
-        <TextInput
-          caretHidden={caretHidden}
-          editable={!disabled}
-          keyboardType="numeric"
-          autoComplete="off"
-          value={formattedValue}
-          testID={testID}
-          style={[styles.input, computedInputStyles]}
-          onFocus={handleInputFocus}
-          onBlur={handleInputBlur}
-          ref={inputRef}
-          onChangeText={handleOnChangeText}
-        />
-        <View style={styles.controls}>
-          <Pressable testID="ControlInput.Decrement" onPress={decrement} disabled={disabled}>
-            <CircleLessIcon width={iconSize} height={iconSize} color={mainColor} />
-          </Pressable>
-          <Pressable testID="ControlInput.Increment" onPress={increment} disabled={disabled}>
-            <CircleMoreIcon width={iconSize} height={iconSize} color={mainColor} />
-          </Pressable>
+        >
+          <InputLabel
+            isEmpty={disabled}
+            hasFocus={hasFocus}
+            disabled={disabled}
+            hasError={hasError}
+            validated={validated}
+            large={large}
+            baseSize={baseSize}
+            label={label}
+          />
+          <TextInput
+            aria-label={label}
+            accessibilityHint={hasError ? error : undefined}
+            aria-disabled={disabled}
+            {...(Platform.OS === 'web' && hasError ? { 'aria-invalid': true, 'aria-describedby': errorId } : {})}
+            keyboardType="numeric"
+            autoComplete="off"
+            {...props}
+            caretHidden={caretHidden}
+            editable={!disabled}
+            value={disabled ? '' : format(draft ?? rawValue)}
+            testID={testID}
+            style={[styles.input, { paddingStart: baseSize, fontSize: baseSize, color: theme.text.primary }]}
+            onFocus={handleInputFocus}
+            onBlur={handleInputBlur}
+            ref={inputRef}
+            onChangeText={handleOnChangeText}
+          />
+        </Pressable>
+        {/* Outside the container, so screen readers and the keyboard reach the buttons. */}
+        <View style={styles.controls} pointerEvents="box-none">
+          {controls.map((control) => (
+            <Pressable
+              key={control.testID}
+              testID={control.testID}
+              role="button"
+              aria-label={control.label}
+              aria-disabled={disabled}
+              onPress={() => change(control.offset)}
+              disabled={disabled}
+              hitSlop={8}
+              style={[styles.control, getWebTargetStyle()]}
+            >
+              <control.Icon width={iconSize} height={iconSize} color={mainColor} />
+            </Pressable>
+          ))}
         </View>
-      </Pressable>
-      <InputErrorMessage error={error} hasError={hasError} />
+      </View>
+      <InputErrorMessage id={errorId} error={error} hasError={hasError} />
     </View>
   );
 }
@@ -190,6 +219,9 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
+    // Leaves room for the buttons.
+    marginEnd: 96,
+    minWidth: 0,
     fontFamily: textStyles.bodyMedium.fontFamily,
     paddingBottom: 8,
     paddingTop: 28,
@@ -198,8 +230,12 @@ const styles = StyleSheet.create({
     zIndex: 2,
     position: 'absolute',
     flexDirection: 'row',
-    right: 20,
+    alignItems: 'center',
+    top: 0,
+    bottom: 0,
+    end: 16,
   },
+  control: { alignItems: 'center', justifyContent: 'center' },
 });
 
 export default ControlInput;

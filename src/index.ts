@@ -14,10 +14,8 @@ export type { PrimaryTextProps, SecondaryTextProps } from './components/Text';
 
 // Buttons
 export * from './components/Buttons';
-export type { ButtonProps } from './components/Buttons';
 
-// Icons
-export * from './components/Icons';
+// Icons come from `@pedrohalmeida/astro-native/icons`, so apps bundle only the ones they import.
 export type { IconProps, GradientID } from './components/Icons';
 
 // Controls & Toggles

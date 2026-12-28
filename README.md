@@ -25,19 +25,59 @@ Components take every color, text style and duration from
 system's light or dark setting. Wrap them in a `ThemeProvider` to force one:
 
 ```tsx
-import { PrimaryButton, ThemeProvider } from '@pedrohalmeida/astro-native';
+import { Button, ThemeProvider } from '@pedrohalmeida/astro-native';
 
 <ThemeProvider colorScheme="dark">
-  <PrimaryButton text="Delete" intent="danger" onPress={remove} />
+  <Button intent="danger" onPress={remove}>
+    Delete
+  </Button>
 </ThemeProvider>;
 ```
 
-`useTheme()` returns the semantic colors of the current theme, for your own views. Buttons and
-`Link` take an `intent`: `primary` (default), `success`, `danger`, `neutral`, or `inverse` for use
-on inverse backgrounds.
+`useTheme()` returns the semantic colors of the current theme, for your own views. `Button`,
+`IconButton` and `Link` take an `intent`: `primary` (default), `success`, `danger`, `neutral`, or
+`inverse` for use on inverse backgrounds.
 
 In an Expo app, set `"userInterfaceStyle": "automatic"` in `app.json`, so the app receives the
 system setting.
+
+## Components
+
+| Kind     | Components                                                                                |
+| -------- | ----------------------------------------------------------------------------------------- |
+| Buttons  | `Button`, `IconButton`, `Link`                                                          |
+| Controls | `Checkbox`, `Radio`, `RadioGroup`, `Selection`, `Slider`, `Tabs`, `Toggle`              |
+| Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`               |
+| Text     | `TitleLarge`, `TitleMedium`, `TitleSmall`, `PrimaryText…` and `SecondaryText…` in 4 sizes |
+
+`Button` has the variants `solid` (default), `outline`, `ghost` and `link`. `IconButton` has the
+first three, and needs an `accessibilityLabel`.
+
+Every component accepts `ref` and `style`. Components that hold a value work controlled, with
+`value`, or uncontrolled, with `defaultValue`, and report changes made by the user through
+`onValueChange` (`onChangeText` for text inputs). On inputs, `ref` is the native text input and
+`style` applies to the container.
+
+The library names some controls itself, in English. Override these names to translate them:
+`showPasswordLabel` and `hidePasswordLabel` on `TextInput`, and `incrementLabel` and
+`decrementLabel` on `ControlInput`.
+
+## Icons
+
+Icons have their own entry point, so that the root import does not bring all 100 of them. Metro does
+not remove unused exports by default, so import each icon from its own module to bundle only the ones
+you use:
+
+```tsx
+import { IconButton } from '@pedrohalmeida/astro-native';
+import TrashIcon from '@pedrohalmeida/astro-native/icons/TrashIcon';
+
+<IconButton icon={TrashIcon} accessibilityLabel="Delete" onPress={remove} />;
+```
+
+Components take icons as components: `startIcon` and `endIcon` on `Button`, `icon` on `IconButton`
+and on the items of `Tabs` and `Selection`. An icon on its own is hidden from screen readers unless
+it has an `accessibilityLabel` or an `onPress`.
 
 ## Fonts
 
@@ -56,6 +96,10 @@ load them.
 The components run on the web through `react-native-web`. The example app is built with Metro. With
 Vite, set `legacy.inconsistentCjsInterop` to `true` so `Slider` can read the default export of
 `@react-native-community/slider`, as [the Storybook config](.storybook/main.ts) does.
+
+On the web, buttons, controls and sliders are at least 48 px tall, because `react-native-web`
+ignores `hitSlop`. They work with the keyboard: Space and Enter press them, and the arrow keys move
+through radio groups, tabs and sliders.
 
 ## Development
 
@@ -82,6 +126,9 @@ toolbar:
 ```bash
 npm run storybook
 ```
+
+The icons in [src/icons](src/icons) are generated from the SVG files in [icons](icons). After
+changing an SVG, run `npm run icons`.
 
 See the [contributing guide](.github/CONTRIBUTING.md) before opening a pull request.
 

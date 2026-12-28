@@ -11,8 +11,9 @@ const meta = {
       { label: 'Option one', value: 'one' },
       { label: 'Option two', value: 'two' },
     ],
-    defaultOption: 'one',
-    onOptionChange: fn(),
+    defaultValue: 'one',
+    accessibilityLabel: 'Options',
+    onValueChange: fn(),
   },
 } satisfies Meta<typeof RadioGroup>;
 

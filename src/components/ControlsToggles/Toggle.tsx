@@ -1,14 +1,24 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Pressable, StyleSheet } from 'react-native';
+import React, { ComponentRef, Ref, useEffect, useRef, useState } from 'react';
+import { Animated, I18nManager, Platform, Pressable, StyleSheet, View } from 'react-native';
+import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 import { durations } from '@pedrohalmeida/astro-tokens/native';
-import useDidMount from '../../hooks/useDidMount';
+
+import useControllableState from '../../hooks/useControllableState';
 import { useTheme } from '../../theme';
+import { MIN_HIT_SLOP } from '../constants';
+import { getWebFocusStyle, getWebKeyProps, HOVER_OPACITY, PressState } from '../web';
 
 interface ToggleProps {
-  /** Toggle starts enabled when set to true. Defaults to `false`. */
-  startEnabled?: boolean;
-  /** Callback called when user changes toggle state */
-  onValueChange: (newValue: boolean) => void;
+  ref?: Ref<ComponentRef<typeof View>>;
+  style?: StyleProp<ViewStyle>;
+  /** Name read by screen readers, since the toggle shows no text */
+  accessibilityLabel: string;
+  /** Whether a controlled toggle is on */
+  value?: boolean;
+  /** Whether an uncontrolled toggle starts on. Defaults to `false`. */
+  defaultValue?: boolean;
+  /** Called when the user changes the toggle */
+  onValueChange?: (value: boolean, event: GestureResponderEvent) => void;
   /** Disables any user interaction with component. Defaults to `false`. */
   disabled?: boolean;
   /** Used to locate this component in end-to-end tests. Defaults to `"Toggle"`. */
@@ -21,57 +31,88 @@ const ON_POSITION = 21;
 /**
  * A simple control that is used to quickly switch between two possible states.
  */
-function Toggle({ startEnabled = false, onValueChange, disabled = false, testID = 'Toggle' }: ToggleProps) {
-  const didMount = useDidMount();
+function Toggle({
+  ref,
+  style,
+  accessibilityLabel,
+  value,
+  defaultValue = false,
+  onValueChange,
+  disabled = false,
+  testID = 'Toggle',
+}: ToggleProps) {
   const theme = useTheme();
-  const [isToggled, setIsToggled] = useState(disabled ? false : startEnabled);
-  const bulletAnim = useRef(new Animated.Value(isToggled ? ON_POSITION : OFF_POSITION)).current;
+  const [checked, setChecked] = useControllableState(value, defaultValue);
+  // Transforms are not mirrored in right-to-left layouts, so the direction of travel is.
+  const direction = I18nManager.isRTL ? -1 : 1;
+  const position = (checked ? ON_POSITION : OFF_POSITION) * direction;
+  const [bulletAnim] = useState(() => new Animated.Value(position));
+  const previousPosition = useRef(position);
   const backgroundColor = disabled
-    ? theme.background.disabled
-    : isToggled
+    ? checked
+      ? theme.text.disabled
+      : theme.background.disabled
+    : checked
       ? theme.control.trackActive
       : theme.control.track;
 
-  function handleChange() {
-    setIsToggled((isToggled) => !isToggled);
-  }
-
   useEffect(() => {
-    if (didMount) {
+    if (previousPosition.current !== position) {
+      previousPosition.current = position;
       bulletAnim.stopAnimation();
-      onValueChange(isToggled);
       Animated.timing(bulletAnim, {
-        useNativeDriver: true,
-        toValue: isToggled ? ON_POSITION : OFF_POSITION,
+        useNativeDriver: Platform.OS !== 'web',
+        toValue: position,
         duration: durations[300],
       }).start();
     }
-  }, [isToggled]);
+  }, [position, bulletAnim]);
+
+  function handlePress(event: GestureResponderEvent) {
+    setChecked(!checked);
+    onValueChange?.(!checked, event);
+  }
 
   return (
-    <Pressable testID={testID} disabled={disabled} onPress={handleChange} style={[styles.toggle, { backgroundColor }]}>
-      <Animated.View
-        testID="Toggle.Bullet"
-        style={[
-          styles.bullet,
-          { top: 1, backgroundColor: theme.control.thumb, transform: [{ translateX: bulletAnim }] },
-        ]}
-      />
+    <Pressable
+      ref={ref}
+      testID={testID}
+      role="switch"
+      aria-label={accessibilityLabel}
+      aria-checked={checked}
+      aria-disabled={disabled}
+      disabled={disabled}
+      onPress={handlePress}
+      {...getWebKeyProps({ ' ': handlePress })}
+      hitSlop={{ top: 9, bottom: 9 }}
+      style={({ hovered }: PressState) => [
+        styles.target,
+        getWebFocusStyle(theme.border.focus),
+        Platform.OS === 'web' && { minHeight: MIN_HIT_SLOP },
+        hovered && { opacity: HOVER_OPACITY },
+        style,
+      ]}
+    >
+      <View testID={`${testID}.Track`} style={[styles.track, { backgroundColor }]}>
+        <Animated.View
+          testID="Toggle.Bullet"
+          style={[styles.bullet, { backgroundColor: theme.control.thumb, transform: [{ translateX: bulletAnim }] }]}
+        />
+      </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  toggle: {
-    width: 50,
-    height: 30,
-    borderRadius: 28,
-  },
+  target: { alignSelf: 'flex-start', justifyContent: 'center' },
+  track: { width: 50, height: 30, borderRadius: 28 },
   bullet: {
     width: 28,
     height: 28,
     borderRadius: 28,
     position: 'absolute',
+    top: 1,
+    start: 0,
   },
 });
 

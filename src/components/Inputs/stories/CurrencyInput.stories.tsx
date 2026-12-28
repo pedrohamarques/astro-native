@@ -6,7 +6,7 @@ import CurrencyInput from '../CurrencyInput';
 const meta = {
   title: 'Inputs/CurrencyInput',
   component: CurrencyInput,
-  args: { label: 'Amount', placeholder: '0,00', initialValue: 1234, onValueChange: fn() },
+  args: { label: 'Amount', placeholder: '0,00', defaultValue: 1234, onValueChange: fn() },
 } satisfies Meta<typeof CurrencyInput>;
 
 export default meta;

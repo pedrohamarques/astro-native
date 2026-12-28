@@ -1,17 +1,4 @@
-import React from 'react';
-import { render } from '@testing-library/react-native';
-
-import { AlertIcon } from '../../Icons';
-
-import {
-  getButtonPadding,
-  getIconSize,
-  getBorderRadius,
-  getIntentColors,
-  getSolidColors,
-  getForegroundColors,
-  getIcon,
-} from '../utils';
+import { getButtonPadding, getIconSize, getBorderRadius, getIntentColors, getButtonColors } from '../utils';
 import { themes } from '@pedrohalmeida/astro-tokens/native';
 
 const { light } = themes;
@@ -87,42 +74,27 @@ describe('Button/utils', () => {
     expect(getIntentColors(light, 'danger')).toBe(light.action.danger);
   });
 
-  it('getSolidColors', async () => {
-    expect(getSolidColors(light, 'success', false)).toEqual({
-      backgroundColor: light.action.success.background,
-      textColor: light.action.success.text,
+  it('getButtonColors', () => {
+    const state = { intent: 'success', disabled: false, pressed: false } as const;
+    const { success } = light.action;
+
+    expect(getButtonColors(light, { ...state, variant: 'solid' })).toEqual({
+      backgroundColor: success.background,
+      borderColor: success.background,
+      textColor: success.text,
     });
-    expect(getSolidColors(light, 'success', true)).toEqual({
+    expect(getButtonColors(light, { ...state, variant: 'solid', disabled: true })).toEqual({
       backgroundColor: light.background.disabled,
+      borderColor: light.background.disabled,
       textColor: light.text.disabled,
     });
-  });
-
-  it('getForegroundColors', async () => {
-    expect(getForegroundColors(light, 'neutral', false)).toEqual({
-      borderColor: light.action.neutral.foreground,
-      textColor: light.action.neutral.foreground,
-    });
-    expect(getForegroundColors(light, 'neutral', true)).toEqual({
-      borderColor: light.border.disabled,
-      textColor: light.text.disabled,
-    });
-  });
-
-  describe('getIcon', () => {
-    it('when iconName is valid, returns Icon', async () => {
-      const Icon = getIcon('Alert');
-      const { getByTestId: getIconByTestId } = await render(<Icon testID="Icon" />);
-      const { getByTestId } = await render(<AlertIcon testID="Alert" />);
-
-      expect(getIconByTestId('Icon').props.id).toEqual(getByTestId('Alert').props.id);
-    });
-
-    it('when iconName is not valid, returns null', async () => {
-      const Icon = getIcon('NotValidIconName');
-      const { queryByTestId } = await render(<Icon testID="NotValidIconName" />);
-
-      expect(queryByTestId('Icon')).toBeNull();
-    });
+    expect(getButtonColors(light, { ...state, variant: 'outline' }).borderColor).toBe(success.foreground);
+    expect(getButtonColors(light, { ...state, variant: 'outline', disabled: true }).borderColor).toBe(
+      light.border.disabled
+    );
+    expect(getButtonColors(light, { ...state, variant: 'ghost' }).borderColor).toBe('transparent');
+    expect(getButtonColors(light, { ...state, variant: 'link', pressed: true }).textColor).toBe(
+      success.backgroundPressed
+    );
   });
 });

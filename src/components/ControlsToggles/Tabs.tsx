@@ -1,22 +1,23 @@
-import React, { useEffect, useState } from 'react';
-
-import { IconID } from '../Icons/types';
+import React, { ComponentRef, ComponentType, Ref } from 'react';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
-import type { ColorValue } from 'react-native';
+import type { ColorValue, GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
+
+import type { IconProps } from '../Icons/types';
+import useControllableState from '../../hooks/useControllableState';
+import useRovingFocus from '../../hooks/useRovingFocus';
 import { getSecondaryTextFromSize } from '../Text/utils';
-import { getIcon } from '../Buttons/utils';
 import { getFontSize } from '../sizes';
 import type { Size } from '../sizes';
 import { useTheme } from '../../theme';
-import useDidMount from '../../hooks/useDidMount';
+import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
 
 interface TabItem {
   /** Text to be shown inside tab */
   label: string;
   /** Value that will be returned when tab is selected */
   value: string;
-  /** When provided, shows Icon aside tab text. */
-  icon?: IconID;
+  /** When provided, shows the icon aside the tab text. */
+  icon?: ComponentType<IconProps>;
   /** Disables any user interaction with component. Defaults to `false`. */
   disabled?: boolean;
   /** Items' backgroundColor color when active */
@@ -26,8 +27,18 @@ interface TabItem {
 }
 
 interface TabsProps {
+  ref?: Ref<ComponentRef<typeof ScrollView>>;
+  style?: StyleProp<ViewStyle>;
   /** List of tab items */
   items: TabItem[];
+  /** Selected value of controlled tabs */
+  value?: string;
+  /** Value uncontrolled tabs start with. Defaults to the first item. */
+  defaultValue?: string;
+  /** Called when the user selects another tab */
+  onValueChange?: (value: string, event: GestureResponderEvent) => void;
+  /** Name of the tab list read by screen readers */
+  accessibilityLabel?: string;
   /** Items' text color when not active */
   textColor?: ColorValue;
   /** Items' text color when disabled */
@@ -48,103 +59,97 @@ interface TabsProps {
   size?: Size;
   /** Tab border color */
   borderColor?: ColorValue;
-  /** Callback called when a tab is selected */
-  onChange: (value: string) => void;
-  /** When provided, defines which tab will be selected at first */
-  defaultSelected?: string;
   /** When provided, defines tab alignemt */
   alignment?: 'left' | 'center' | 'right';
 }
+
+const ALIGNMENT = { left: 'flex-start', center: 'center', right: 'flex-end' } as const;
 
 /**
  * Tabs are used when the user can quickly navigate and switch between views and states of the same context.
  */
 function Tabs({
+  ref,
+  style,
+  items,
+  value,
+  defaultValue,
+  onValueChange,
+  accessibilityLabel,
   disabled = false,
   activeItemColor = 'transparent',
   activeTextColor: activeTextColorProp,
   backgroundColor = 'transparent',
   borderBottom = false,
-  defaultSelected,
   disabledColor: disabledColorProp,
   textColor: textColorProp,
-  onChange,
-  items,
   borderColor = 'transparent',
   size = 'medium',
   testID = 'Tabs',
   alignment = 'left',
 }: TabsProps) {
-  const didMount = useDidMount();
   const theme = useTheme();
   const TextComponent = getSecondaryTextFromSize(size);
-  const [selectedItem, setSelectedItem] = useState(defaultSelected || items[0].value);
+  const [selected, setSelected] = useControllableState(value, defaultValue ?? items[0]?.value);
 
   const textColor = textColorProp ?? theme.text.primary;
   const activeTextColor = activeTextColorProp ?? theme.action.foreground;
   const disabledColor = disabledColorProp ?? theme.text.disabled;
+  const enabledItems = items.map((item) => ({ disabled: disabled || item.disabled }));
 
-  const scrollViewStyle = [
-    styles.container,
-    {
-      backgroundColor,
-      borderRadius: 24,
-      borderWidth: 1,
-      borderColor,
-    },
-  ];
+  function select(index: number, event: GestureResponderEvent) {
+    const next = items[index].value;
+    if (next === selected) return;
 
-  function handlePress(value: string) {
-    return function () {
-      if (value !== selectedItem) {
-        setSelectedItem(value);
-      }
-    };
+    setSelected(next);
+    onValueChange?.(next, event);
   }
 
-  useEffect(() => {
-    if (didMount) {
-      onChange(selectedItem);
-    }
-  }, [selectedItem]);
-
-  enum tabsAlignemt {
-    left = 'flex-start',
-    center = 'center',
-    right = 'flex-end',
-  }
+  const getItemProps = useRovingFocus(
+    enabledItems,
+    items.findIndex((item) => item.value === selected),
+    select
+  );
 
   return (
     <ScrollView
+      ref={ref}
       testID={testID}
-      style={scrollViewStyle}
+      role="tablist"
+      aria-label={accessibilityLabel}
+      style={[styles.container, { backgroundColor, borderColor }, style]}
       horizontal
       contentContainerStyle={{
         flexGrow: 1,
         flexDirection: 'row',
-        justifyContent: tabsAlignemt[alignment],
-        paddingRight: items.length * 2 - 1,
+        justifyContent: ALIGNMENT[alignment],
+        paddingEnd: Math.max(items.length * 2 - 1, 0),
       }}
       showsHorizontalScrollIndicator={false}
     >
-      {items.map((item) => {
-        const Icon = getIcon(item.icon ?? '');
-        const active = selectedItem === item.value;
+      {items.map((item, index) => {
+        const Icon = item.icon;
+        const active = selected === item.value;
+        const itemDisabled = disabled || Boolean(item.disabled);
         const itemBackgroundColor =
-          item.disabled || disabled || borderBottom
+          itemDisabled || borderBottom
             ? 'transparent'
             : active
               ? (item.activeColor ?? activeItemColor)
               : backgroundColor;
-        const color =
-          item.disabled || disabled ? disabledColor : active ? (item.activeTextColor ?? activeTextColor) : textColor;
+        const color = itemDisabled ? disabledColor : active ? (item.activeTextColor ?? activeTextColor) : textColor;
         const iconSize = getFontSize(size) * 1.5;
 
         return (
           <Pressable
+            {...getItemProps(index)}
             testID={`Tabs.Item.Pressable-${item.value}`}
             key={item.value}
-            style={[
+            role="tab"
+            aria-label={item.label}
+            aria-selected={active}
+            aria-disabled={itemDisabled}
+            style={({ hovered }: PressState) => [
               styles.item,
               borderBottom && styles.itemWithBorderBottom,
               {
@@ -152,12 +157,15 @@ function Tabs({
                 paddingHorizontal: iconSize,
                 borderBottomColor: color,
               },
+              getWebTargetStyle(),
+              getWebFocusStyle(theme.border.focus),
+              hovered && { opacity: HOVER_OPACITY },
             ]}
-            onPress={handlePress(item.value)}
-            disabled={item.disabled || disabled}
+            onPress={(event) => select(index, event)}
+            disabled={itemDisabled}
           >
-            <Icon testID={`Tabs.Item.Icon-${item.value}`} color={color} width={iconSize} height={iconSize} />
-            <TextComponent style={{ marginLeft: item.icon ? 8 : 0 }} color={color}>
+            {Icon && <Icon testID={`Tabs.Item.Icon-${item.value}`} color={color} size={iconSize} />}
+            <TextComponent style={{ marginStart: Icon ? 8 : 0 }} color={color}>
               {item.label}
             </TextComponent>
           </Pressable>
@@ -168,7 +176,7 @@ function Tabs({
 }
 
 const styles = StyleSheet.create({
-  container: { width: '100%', flexGrow: 0, flexShrink: 0, padding: 4 },
+  container: { width: '100%', flexGrow: 0, flexShrink: 0, padding: 4, borderRadius: 24, borderWidth: 1 },
   item: {
     minWidth: 68,
     paddingVertical: 4,

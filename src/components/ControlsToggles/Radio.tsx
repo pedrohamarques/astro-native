@@ -1,16 +1,23 @@
-import React from 'react';
+import React, { ComponentRef, Ref } from 'react';
 import { StyleSheet, View, Pressable } from 'react-native';
+import type { GestureResponderEvent, PressableProps, StyleProp, ViewStyle } from 'react-native';
 
+import useControllableState from '../../hooks/useControllableState';
 import { SecondaryTextMedium } from '../Text';
 import { useTheme } from '../../theme';
+import { getWebFocusStyle, getWebKeyProps, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
 
 interface RadioProps {
+  ref?: Ref<ComponentRef<typeof View>>;
+  style?: StyleProp<ViewStyle>;
   /** Text to be rendered aside radio button */
   label: string;
-  /** Starts Radio as selected when true */
-  selected: boolean;
-  /** Radio select callback */
-  onSelect: () => void;
+  /** Whether a controlled radio is selected */
+  value?: boolean;
+  /** Whether an uncontrolled radio starts selected. Defaults to `false`. */
+  defaultValue?: boolean;
+  /** Called when the user selects the radio */
+  onValueChange?: (value: true, event: GestureResponderEvent) => void;
   /** Disables any user interaction with component. Defaults to `false`. */
   disabled?: boolean;
   /** Used to locate this component in end-to-end tests. Defaults to `"Radio"`. */
@@ -20,17 +27,48 @@ interface RadioProps {
 /**
  * Radio buttons appear when the user must select only one option from more than two.
  */
-function Radio({ label, disabled = false, selected, onSelect, testID = 'Radio' }: RadioProps) {
+function Radio({
+  ref,
+  style,
+  label,
+  value,
+  defaultValue = false,
+  onValueChange,
+  disabled = false,
+  testID = 'Radio',
+  // Extra props let `RadioGroup` manage the keyboard.
+  ...props
+}: RadioProps & Pick<PressableProps, 'tabIndex'>) {
   const theme = useTheme();
+  const [selected, setSelected] = useControllableState(value, defaultValue);
+
+  function handlePress(event: GestureResponderEvent) {
+    if (selected) return;
+
+    setSelected(true);
+    onValueChange?.(true, event);
+  }
 
   return (
     <Pressable
-      disabled={disabled}
+      {...getWebKeyProps({ ' ': handlePress })}
+      {...props}
+      ref={ref}
       testID={testID}
-      accessibilityRole="radio"
-      onPress={onSelect}
-      style={styles.wrapper}
+      role="radio"
+      aria-label={label}
+      aria-checked={selected}
+      aria-disabled={disabled}
+      disabled={disabled}
+      onPress={handlePress}
       hitSlop={10}
+      style={({ hovered }: PressState) => [
+        styles.wrapper,
+        getWebTargetStyle(),
+        getWebFocusStyle(theme.border.focus),
+        hovered && { opacity: HOVER_OPACITY },
+        style,
+      ]}
     >
       <View
         testID="Radio.Circle"
@@ -58,7 +96,7 @@ const styles = StyleSheet.create({
     width: 18,
     height: 18,
     borderRadius: 18,
-    marginRight: 8,
+    marginEnd: 8,
   },
 });
 

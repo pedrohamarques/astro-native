@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useMemo } from 'react';
-import { Animated, StyleSheet, Text } from 'react-native';
+import { Animated, Platform, StyleSheet, Text } from 'react-native';
 
 import useDidMount from '../../hooks/useDidMount';
 import { durations, textStyles } from '@pedrohalmeida/astro-tokens/native';
@@ -43,7 +43,7 @@ function InputLabel({
     () => ({
       backgroundColor: getInputBackgroundColor(theme, { disabled }),
       top: large ? -8 : -6,
-      left: baseSize,
+      start: baseSize,
     }),
     [theme, large, disabled, baseSize]
   );
@@ -52,7 +52,7 @@ function InputLabel({
     if (didMount && !disableAnimation) {
       labelAnim.stopAnimation();
       Animated.timing(labelAnim, {
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== 'web',
         duration: durations[200],
         toValue: getLabelPosition({ expandLabel, large }),
       }).start();
@@ -62,6 +62,7 @@ function InputLabel({
   return (
     <Animated.View
       testID="InputLabel"
+      aria-hidden
       pointerEvents="none"
       style={[styles.labelContainer, { transform: [{ translateY: labelAnim }] }, computedLabelContainerStyles]}
     >
@@ -76,7 +77,7 @@ const styles = StyleSheet.create({
   labelContainer: {
     position: 'absolute',
     overflow: 'hidden',
-    left: 0,
+    start: 0,
     paddingTop: 8,
     paddingBottom: 4,
   },

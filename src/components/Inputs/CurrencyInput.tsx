@@ -1,21 +1,22 @@
-import useDidMount from '../../hooks/useDidMount';
-import React, { useEffect, useMemo, useState } from 'react';
-import MaskedInput, { MaskedInputProps } from './MaskedInput';
-import { formatRawValueToCurrency } from './utils';
+import React from 'react';
 
-interface CurrencyInputProps extends Omit<MaskedInputProps, 'onChangeText' | 'value'> {
-  /** Value set initially for input */
-  initialValue?: number;
+import useControllableState from '../../hooks/useControllableState';
+import MaskedInput, { MaskedInputProps } from './MaskedInput';
+import { formatRawValueToCurrency, parseCurrencyText } from './utils';
+
+interface CurrencyInputProps extends Omit<MaskedInputProps, 'onChangeText' | 'value' | 'defaultValue'> {
+  /** Raw value of a controlled input. `null` leaves it empty. */
+  value?: number | null;
+  /** Raw value an uncontrolled input starts with */
+  defaultValue?: number | null;
   /** Use currency cents when true. Defaults to `false`. */
   enableCents?: boolean;
   /** Char to use as decimal separator. Defaults to `,` */
   decimalSeparator?: string;
   /** Char to use as milesimal separator/ Defaults to `.` */
   milesimalSeparator?: string;
-  /** Input change callback who provides two values: raw and formatted */
-  onValueChange: (rawValue: number | null, formattedValue?: string) => void;
-  /** Raw value for controlled inputs. To know more about controlled components, check https://reactjs.org/docs/forms.html#controlled-components */
-  value?: number;
+  /** Called when the user changes the value, with the raw and the formatted value */
+  onValueChange?: (rawValue: number | null, formattedValue: string) => void;
 }
 
 function CurrencyInput({
@@ -23,56 +24,32 @@ function CurrencyInput({
   milesimalSeparator = '.',
   enableCents = false,
   disabled = false,
-  initialValue,
-  onValueChange,
   value,
+  defaultValue = null,
+  onValueChange,
   testID = 'CurrencyInput',
   ...props
 }: CurrencyInputProps) {
-  const didMount = useDidMount();
-  const [rawValue, setRawValue] = useState<number | null>((initialValue || value) ?? null);
-  const formattedValue = useMemo(
-    () =>
-      disabled || rawValue === null
-        ? ''
-        : formatRawValueToCurrency({ decimalSeparator, milesimalSeparator, rawValue: rawValue, enableCents }),
-    [decimalSeparator, milesimalSeparator, rawValue, enableCents, disabled]
-  );
+  const [rawValue, setRawValue] = useControllableState(value, defaultValue);
+  const format = (raw: number | null) =>
+    raw === null ? '' : formatRawValueToCurrency({ decimalSeparator, milesimalSeparator, rawValue: raw, enableCents });
 
-  function handleOnChangeText(_value: string) {
-    const onlyNums = _value.replace(/\D/g, '').substr(0, enableCents ? 13 : 11);
+  function handleOnChangeText(text: string) {
+    const next = parseCurrencyText(text, enableCents);
+    if (next === rawValue) return;
 
-    if (!onlyNums) {
-      setRawValue(null);
-    } else {
-      setRawValue(enableCents ? parseFloat(onlyNums) / 100 : parseInt(onlyNums, 10));
-    }
+    setRawValue(next);
+    onValueChange?.(next, format(next));
   }
-
-  useEffect(() => {
-    if (didMount) {
-      onValueChange(rawValue, formattedValue);
-    }
-  }, [rawValue]);
-
-  useEffect(() => {
-    if (didMount) {
-      if (value) {
-        setRawValue(value);
-      } else {
-        setRawValue(null);
-      }
-    }
-  }, [value]);
 
   return (
     <MaskedInput
-      {...props}
-      disabled={disabled}
       autoComplete="off"
       blockCursor
       keyboardType="numeric"
-      value={formattedValue}
+      {...props}
+      disabled={disabled}
+      value={disabled ? '' : format(rawValue)}
       testID={testID}
       onChangeText={handleOnChangeText}
     />

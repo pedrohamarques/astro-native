@@ -16,7 +16,7 @@
 
 # QA
 
-<!-- Add instructions for QA >
+<!-- Add instructions for QA -->
 
 <!-- ✅ TODOs -->
 <!-- Assign at least one maintainer to review this PR -->

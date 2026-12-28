@@ -1,20 +1,33 @@
-import React, { useEffect, useState } from 'react';
-import { ImageURISource, Platform } from 'react-native';
+import React, { ComponentProps, useState } from 'react';
+import { ImageURISource, Platform, StyleSheet, View } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
 import RNSlider from '@react-native-community/slider';
-import { SliderProps as RNSliderProps } from '@react-native-community/slider';
-import { StyleSheet, View } from 'react-native';
+import type { SliderProps as RNSliderProps } from '@react-native-community/slider';
+
+import useControllableState from '../../hooks/useControllableState';
 import { SecondaryTextMedium } from '../Text';
-import useDidMount from '../../hooks/useDidMount';
 import { useTheme } from '../../theme';
+import { MIN_HIT_SLOP } from '../constants';
+import { getWebFocusStyle, getWebKeyProps } from '../web';
 
 type Unit = string | { singular: string; plural: string };
 
-interface SliderProps extends RNSliderProps {
+interface SliderProps extends Omit<RNSliderProps, 'value' | 'style' | 'ref' | 'onValueChange'> {
+  // The slider's own type, which differs between React type versions.
+  ref?: ComponentProps<typeof RNSlider>['ref'];
+  /** Style of the component's container */
+  style?: StyleProp<ViewStyle>;
   /** Mininum range value */
   minimumValue: number;
   /** Maximum range value */
   maximumValue: number;
-  /** Text to be rendered on top of slider */
+  /** Value of a controlled slider */
+  value?: number;
+  /** Value an uncontrolled slider starts with. Defaults to `minimumValue`. */
+  defaultValue?: number;
+  /** Called while the user moves the slider. Use `onSlidingComplete` for the value they release it at. */
+  onValueChange?: (value: number) => void;
+  /** Text to be rendered on top of slider, which also names it for screen readers */
   label?: string;
   /** Disables any user interaction with component. Defaults to `false`. */
   disabled?: boolean;
@@ -22,8 +35,6 @@ interface SliderProps extends RNSliderProps {
   unit?: Unit;
   /** Fills entire slider with color when set to true. Defaults to `false` */
   fullFill?: boolean;
-  /** Slider swipe callback */
-  onValueChange: (newValue: number) => void;
   /** Used to locate this component in end-to-end tests. Defaults to `"Slider"`. */
   testID?: string;
   /** Hides the header when is needed to display only the slider */
@@ -44,72 +55,107 @@ interface SliderProps extends RNSliderProps {
  * Adjust `minimumValue` and `maximumValue` attributes to set the value range.
  */
 function Slider({
+  ref,
+  style,
+  value: valueProp,
+  defaultValue,
+  onValueChange,
+  onSlidingComplete,
   disabled = false,
   fullFill = false,
   hideHeader = false,
-  onValueChange,
   label = '',
   unit = '',
   testID = 'Slider',
   step = 1,
+  minimumValue,
+  maximumValue,
+  accessibilityLabel,
   ...props
 }: SliderProps) {
-  const didMount = useDidMount();
   const theme = useTheme();
-  const [value, setValue] = useState(props.minimumValue);
-  const [slidingValue, setSlidingValue] = useState(value);
-  const unitString = typeof unit === 'string' ? unit : slidingValue > 1 ? unit.plural : unit.singular;
-  const sliderProps = {
-    minimumTrackTintColor: disabled ? theme.border.disabled : theme.control.trackActive,
-    maximumTrackTintColor: disabled
-      ? theme.border.disabled
-      : fullFill
-        ? theme.control.trackActive
-        : theme.control.track,
-  };
-
-  function handleSlindingComplete(newValue: number) {
-    setValue(newValue);
-    setSlidingValue(newValue);
-    props.onSlidingComplete?.(newValue);
-  }
-
-  function handleValueChange(currentValue: number) {
-    setSlidingValue(currentValue);
-  }
-
-  useEffect(() => {
-    if (didMount) {
-      onValueChange(value);
-    }
-  }, [value]);
-
+  const [value, setValue] = useControllableState(valueProp, defaultValue ?? minimumValue);
+  const [slidingValue, setSlidingValue] = useState<number | null>(null);
+  const shownValue = slidingValue ?? value;
+  const unitString = typeof unit === 'string' ? unit : shownValue > 1 ? unit.plural : unit.singular;
+  const valueText = `${shownValue} ${unitString}`.trim();
+  const trackColor = disabled ? theme.border.disabled : theme.control.trackActive;
   const textColor = disabled ? theme.text.disabled : theme.text.primary;
 
+  function handleValueChange(next: number) {
+    setSlidingValue(next);
+    onValueChange?.(next);
+  }
+
+  function handleSlidingComplete(next: number) {
+    setSlidingValue(null);
+    setValue(next);
+    onSlidingComplete?.(next);
+  }
+
+  function moveTo(next: number) {
+    const clamped = Math.min(Math.max(next, minimumValue), maximumValue);
+    if (disabled || clamped === value) return;
+
+    onValueChange?.(clamped);
+    handleSlidingComplete(clamped);
+  }
+
+  // The web slider cannot be reached or moved with the keyboard by itself.
+  const keyStep = step || (maximumValue - minimumValue) / 100;
+  const webProps =
+    Platform.OS === 'web'
+      ? ({
+          tabIndex: disabled ? -1 : 0,
+          role: 'slider',
+          'aria-valuemin': minimumValue,
+          'aria-valuemax': maximumValue,
+          'aria-valuenow': shownValue,
+          'aria-valuetext': valueText,
+          'aria-disabled': disabled,
+          ...getWebKeyProps({
+            ArrowRight: () => moveTo(value + keyStep),
+            ArrowUp: () => moveTo(value + keyStep),
+            ArrowLeft: () => moveTo(value - keyStep),
+            ArrowDown: () => moveTo(value - keyStep),
+            PageUp: () => moveTo(value + keyStep * 10),
+            PageDown: () => moveTo(value - keyStep * 10),
+            Home: () => moveTo(minimumValue),
+            End: () => moveTo(maximumValue),
+          }),
+        } as Partial<ComponentProps<typeof RNSlider>>)
+      : {};
+
   return (
-    <View testID="Slider.Container" style={styles.container}>
+    <View testID="Slider.Container" style={[styles.container, style]}>
       {!hideHeader && (
         <View testID="Slider.LabelContainer" style={styles.labelContainer}>
-          <SecondaryTextMedium accessibilityLabel="valor selecionado" color={textColor} bold>
-            {`${slidingValue} ${unitString}`}
+          <SecondaryTextMedium color={textColor} bold>
+            {`${shownValue} ${unitString}`}
           </SecondaryTextMedium>
-          {label !== '' && (
-            <SecondaryTextMedium accessibilityLabel="tipo de valor" color={textColor}>
-              {label}
-            </SecondaryTextMedium>
-          )}
+          {label !== '' && <SecondaryTextMedium color={textColor}>{label}</SecondaryTextMedium>}
         </View>
       )}
       <RNSlider
         // The iOS thumb is white by design. Elsewhere the default is a teal that is not in the theme.
-        thumbTintColor={Platform.OS === 'ios' ? undefined : sliderProps.minimumTrackTintColor}
+        thumbTintColor={Platform.OS === 'ios' ? undefined : trackColor}
         {...props}
-        {...sliderProps}
+        {...webProps}
+        ref={ref}
+        accessibilityLabel={accessibilityLabel ?? (label || undefined)}
+        accessibilityValue={{ min: minimumValue, max: maximumValue, now: shownValue, text: valueText }}
+        minimumTrackTintColor={trackColor}
+        maximumTrackTintColor={disabled || fullFill ? trackColor : theme.control.track}
+        // Passing the committed value, not the one being dragged, keeps the thumb from jumping.
+        value={value}
+        minimumValue={minimumValue}
+        maximumValue={maximumValue}
         testID={testID}
         step={step}
         disabled={disabled}
-        onSlidingComplete={handleSlindingComplete}
+        onSlidingComplete={handleSlidingComplete}
         onValueChange={handleValueChange}
+        style={[Platform.OS === 'web' && { minHeight: MIN_HIT_SLOP }, getWebFocusStyle(theme.border.focus)]}
       />
     </View>
   );

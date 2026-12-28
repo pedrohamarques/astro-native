@@ -10,8 +10,12 @@ describe('InputErrorMessage', () => {
   it('renders correctly when hasError is true', async () => {
     const { getByText, getByTestId } = await render(<InputErrorMessage error="Error" hasError />);
 
-    expect(getByTestId('InputErrorMessage').props.style[0]).toEqual(expect.objectContaining({ margin: 5 }));
-    expect(getByTestId('InputErrorMessage').props.style[1]).toEqual(expect.objectContaining({ opacity: 1 }));
+    expect(StyleSheet.flatten(getByTestId('InputErrorMessage').props.style)).toEqual(
+      expect.objectContaining({ margin: 5 })
+    );
+    expect(StyleSheet.flatten(getByTestId('InputErrorMessage').props.style)).toEqual(
+      expect.objectContaining({ opacity: 1 })
+    );
     expect(StyleSheet.flatten(getByText('Error').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
@@ -24,8 +28,12 @@ describe('InputErrorMessage', () => {
   it('renders correctly when hasError is false', async () => {
     const { getByText, getByTestId } = await render(<InputErrorMessage error="Error" hasError={false} />);
 
-    expect(getByTestId('InputErrorMessage').props.style[0]).toEqual(expect.objectContaining({ margin: 5 }));
-    expect(getByTestId('InputErrorMessage').props.style[1]).toEqual(expect.objectContaining({ opacity: 0 }));
+    expect(StyleSheet.flatten(getByTestId('InputErrorMessage').props.style)).toEqual(
+      expect.objectContaining({ margin: 5 })
+    );
+    expect(StyleSheet.flatten(getByTestId('InputErrorMessage').props.style)).toEqual(
+      expect.objectContaining({ opacity: 0 })
+    );
     expect(StyleSheet.flatten(getByText('Error').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',

@@ -20,6 +20,7 @@ describe('BaseIcon', () => {
     expect(toJSON()).toMatchInlineSnapshot(`
      <RNSVGSvgView
        align="xMidYMid"
+       aria-hidden={true}
        bbHeight={32}
        bbWidth={32}
        focusable={false}
@@ -110,6 +111,7 @@ describe('BaseIcon', () => {
     expect(toJSON()).toMatchInlineSnapshot(`
      <RNSVGSvgView
        align="xMidYMid"
+       aria-hidden={true}
        bbHeight={32}
        bbWidth={32}
        focusable={false}

@@ -44,7 +44,7 @@ Test in CI against 0.85 (the floor), 0.88 (Expo SDK 58, used for development) an
 
 ## Current state
 
-This section describes the code before phase 0. The components are small and well tested: 319 tests pass, with about 99–100% coverage. Type check and lint pass on LF line endings. The problems are in packaging, dependencies and behavior the tests do not cover.
+This section describes the code before phase 0, and is kept as the reason for this plan. The components are small and well tested: 319 tests pass, with about 99–100% coverage. Type check and lint pass on LF line endings. The problems are in packaging, dependencies and behavior the tests do not cover.
 
 ### Release blockers
 
@@ -168,7 +168,7 @@ The ten button components become two, and icons are passed as components instead
 
 Rules for every component:
 
-- forwards `ref` and merges the `style` prop;
+- forwards `ref` and merges the `style` prop (on inputs, `ref` is the text input and `style` applies to the container);
 - supports both controlled and uncontrolled use (`value` and `defaultValue`);
 - calls callbacks from event handlers, with the original event where one exists;
 - has a role, an accessible name and a state on native and web;
@@ -251,40 +251,50 @@ Write a failing test for each item before fixing it.
 
 Inputs:
 
-- [ ] With `defaultValue`, the label covers the text (`TextInput`, `TextAreaInput`)
-- [ ] `TextInput` ignores `secureTextEntry`
-- [ ] `ControlInput` accepts typed values outside `minValue` and `maxValue`
-- [ ] `ControlInput` with cents rounds down wrongly (0.57 + 0.57 gives 1.13)
-- [ ] 0.999 formats as `0,1.00`
-- [ ] `CurrencyInput` shows nothing for `initialValue={0}`
-- [ ] `onFocus` and `onBlur` drop the event
-- [ ] No input forwards `ref` or has an accessible name
+- [x] With `defaultValue`, the label covers the text (`TextInput`, `TextAreaInput`)
+- [x] `TextInput` ignores `secureTextEntry`
+- [x] `ControlInput` accepts typed values outside `minValue` and `maxValue`
+- [x] `ControlInput` with cents rounds down wrongly (0.57 + 0.57 gives 1.13)
+- [x] 0.999 formats as `0,1.00`
+- [x] `CurrencyInput` shows nothing for `initialValue={0}`
+- [x] `onFocus` and `onBlur` drop the event
+- [x] No input forwards `ref` or has an accessible name
 
 Controls:
 
-- [ ] `Slider` with `value={50}` shows 0 in the header
-- [ ] Disabled and checked `Checkbox` and `Toggle` look unchecked
-- [ ] `Tabs` and `Selection` crash with an empty `items` array
-- [ ] `Toggle` has no role or state; `Checkbox`, `Radio`, `Tabs` and `Selection` do not expose their state
-- [ ] `Slider` labels are hard-coded in Portuguese and replace the spoken value
+- [x] `Slider` with `value={50}` shows 0 in the header
+- [x] Disabled and checked `Checkbox` and `Toggle` look unchecked
+- [x] `Tabs` and `Selection` crash with an empty `items` array
+- [x] `Toggle` has no role or state; `Checkbox`, `Radio`, `Tabs` and `Selection` do not expose their state
+- [x] `Slider` labels are hard-coded in Portuguese and replace the spoken value
 
 Text, buttons and icons:
 
-- [ ] Text components lose an array `style`
-- [ ] Buttons discard the `style` prop
-- [ ] `Link` replaces the child's style and renders nothing for a plain `Text`
-- [ ] Icon buttons default to an empty accessible name
-- [ ] Icons with `width="100%"` get `NaN`
+- [x] Text components lose an array `style`
+- [x] Buttons discard the `style` prop
+- [x] `Link` replaces the child's style and renders nothing for a plain `Text`
+- [x] Icon buttons default to an empty accessible name
+- [x] Icons with `width="100%"` get `NaN`
 - [x] Icons default to white, and `IconLinkButton` text is always white (fixed by the token migration in phase 3)
-- [ ] `Star`, `StarFilled` and `QuestionMark` are missing from `IconID`
+- [x] `Star`, `StarFilled` and `QuestionMark` are missing from `IconID` (`IconID` is removed)
 
 Then:
 
-- [ ] Apply the [component rules](#components) and the new button API
-- [ ] Generate the 100 icons from SVG files, so apps bundle only the ones they import
-- [ ] Handle the [web differences](#web-differences-to-handle)
+- [x] Apply the [component rules](#components) and the new button API
+- [x] Generate the 100 icons from SVG files, so apps bundle only the ones they import
+- [x] Handle the [web differences](#web-differences-to-handle)
 
-**Done when:** all items pass their tests, and a screen reader and keyboard walkthrough passes on iOS, Android and web.
+**Done when:** all items pass their tests, and a screen reader and keyboard walkthrough passes on iOS, Android and web. The tests pass, and the keyboard walkthrough and accessibility tree are checked on the web in Edge. No screen reader was run, and iOS and Android bundle but were not run.
+
+Notes from this phase:
+
+- `Button` and `IconButton` replace nine components. `Link` stays, because it styles inline text.
+- Components take icons as components. `IconID` is removed, and icons are imported from `@pedrohalmeida/astro-native/icons/<Name>Icon`.
+- Props renamed: `startChecked`, `startEnabled`, `selected`, `defaultOption`, `defaultSelected` and `initialValue` are now `value` or `defaultValue`. `onPress` (checkbox), `onSelect`, `onOptionChange` and `onChange` are now `onValueChange`.
+- Callbacks fire only for changes made by the user. Changing a prop no longer calls them.
+- `Slider` calls `onValueChange` while it moves and `onSlidingComplete` on release.
+- `ControlInput` applies `maxValue` while typing and `minValue` when the input loses focus.
+- Text inputs and `Link` have no hover style beyond the cursor.
 
 ### Phase 5: Release
 
@@ -314,4 +324,4 @@ The old React Native architecture, React Native versions before 0.85, TV, Window
 
 ## Not yet checked
 
-The iOS and Android apps were not built, Storybook was not run, and contrast was not measured. The versions in this plan come from package metadata and official pages; none of them has been tried with this code.
+The iOS and Android apps were not run on a device or emulator, and no screen reader has been used on any platform.

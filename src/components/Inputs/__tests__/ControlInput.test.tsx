@@ -1,6 +1,6 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
-import { TextInput as RNTextInput } from 'react-native';
+import { StyleSheet, TextInput as RNTextInput } from 'react-native';
 
 import ControlInput from '../ControlInput';
 import { themes } from '@pedrohalmeida/astro-tokens/native';
@@ -14,7 +14,7 @@ const onFocus = jest.fn();
 const props = {
   onValueChange,
   step: 10,
-  initialValue: 0,
+  defaultValue: 0,
   label: 'Value (R$)',
   onFocus,
   onBlur,
@@ -30,13 +30,13 @@ describe('ControlInput', () => {
 
     await fireEvent(getByTestId('ControlInput.Input'), 'blur');
 
-    expect(getByTestId('ControlInput').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput').props.style)).toEqual(
       expect.objectContaining({
         paddingBottom: 22,
       })
     );
 
-    expect(getByTestId('ControlInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({
         flexDirection: 'row',
         alignItems: 'center',
@@ -44,15 +44,15 @@ describe('ControlInput', () => {
         borderRadius: 8,
       })
     );
-    expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: light.background.default,
         borderColor: light.border.strong,
-        paddingRight: 16,
+        paddingEnd: 16,
       })
     );
 
-    expect(getByTestId('ControlInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Input').props.style)).toEqual(
       expect.objectContaining({
         flex: 1,
         fontFamily: 'Poppins-Regular',
@@ -60,9 +60,9 @@ describe('ControlInput', () => {
         paddingTop: 28,
       })
     );
-    expect(getByTestId('ControlInput.Input').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Input').props.style)).toEqual(
       expect.objectContaining({
-        paddingLeft: 16,
+        paddingStart: 16,
         fontSize: 16,
       })
     );
@@ -76,13 +76,13 @@ describe('ControlInput', () => {
 
     await fireEvent(getByTestId('ControlInput.Input'), 'focus');
 
-    expect(getByTestId('ControlInput').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput').props.style)).toEqual(
       expect.objectContaining({
         paddingBottom: 22,
       })
     );
 
-    expect(getByTestId('ControlInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({
         flexDirection: 'row',
         alignItems: 'center',
@@ -90,15 +90,15 @@ describe('ControlInput', () => {
         borderRadius: 8,
       })
     );
-    expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: light.background.default,
         borderColor: light.border.focus,
-        paddingRight: 16,
+        paddingEnd: 16,
       })
     );
 
-    expect(getByTestId('ControlInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Input').props.style)).toEqual(
       expect.objectContaining({
         flex: 1,
         fontFamily: 'Poppins-Regular',
@@ -106,9 +106,9 @@ describe('ControlInput', () => {
         paddingTop: 28,
       })
     );
-    expect(getByTestId('ControlInput.Input').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Input').props.style)).toEqual(
       expect.objectContaining({
-        paddingLeft: 16,
+        paddingStart: 16,
         fontSize: 16,
       })
     );
@@ -120,13 +120,13 @@ describe('ControlInput', () => {
   it('renders correctly when large is true', async () => {
     const { getByTestId } = await render(<ControlInput {...props} large />);
 
-    expect(getByTestId('ControlInput').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput').props.style)).toEqual(
       expect.objectContaining({
         paddingBottom: 22,
       })
     );
 
-    expect(getByTestId('ControlInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({
         flexDirection: 'row',
         alignItems: 'center',
@@ -134,15 +134,15 @@ describe('ControlInput', () => {
         borderRadius: 8,
       })
     );
-    expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: light.background.default,
         borderColor: light.border.strong,
-        paddingRight: 24,
+        paddingEnd: 24,
       })
     );
 
-    expect(getByTestId('ControlInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Input').props.style)).toEqual(
       expect.objectContaining({
         flex: 1,
         fontFamily: 'Poppins-Regular',
@@ -150,9 +150,9 @@ describe('ControlInput', () => {
         paddingTop: 28,
       })
     );
-    expect(getByTestId('ControlInput.Input').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Input').props.style)).toEqual(
       expect.objectContaining({
-        paddingLeft: 24,
+        paddingStart: 24,
         fontSize: 24,
       })
     );
@@ -166,11 +166,11 @@ describe('ControlInput', () => {
 
     expect(getByText('Error')).toBeDefined();
 
-    expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: light.background.default,
         borderColor: light.feedback.danger.text,
-        paddingRight: 16,
+        paddingEnd: 16,
       })
     );
   });
@@ -178,11 +178,11 @@ describe('ControlInput', () => {
   it('renders correctly when validated is true', async () => {
     const { getByTestId } = await render(<ControlInput {...props} touched validated />);
 
-    expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: light.background.default,
         borderColor: light.feedback.success.text,
-        paddingRight: 16,
+        paddingEnd: 16,
       })
     );
   });
@@ -190,11 +190,11 @@ describe('ControlInput', () => {
   it('renders correctly when disabled is true', async () => {
     const { getByTestId } = await render(<ControlInput {...props} disabled />);
 
-    expect(getByTestId('ControlInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: light.background.disabled,
         borderColor: light.border.disabled,
-        paddingRight: 16,
+        paddingEnd: 16,
       })
     );
 
@@ -239,7 +239,7 @@ describe('ControlInput', () => {
     });
 
     it('increases value to maxValue when next step is bigger than maxValue and increment is pressed', async () => {
-      const { getByTestId } = await render(<ControlInput {...props} initialValue={10} maxValue={15} />);
+      const { getByTestId } = await render(<ControlInput {...props} defaultValue={10} maxValue={15} />);
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('10');
 
@@ -249,7 +249,7 @@ describe('ControlInput', () => {
     });
 
     it('changes value to maxValue when current value is bigger and increment is pressed', async () => {
-      const { getByTestId } = await render(<ControlInput {...props} initialValue={1000} maxValue={15} />);
+      const { getByTestId } = await render(<ControlInput {...props} defaultValue={1000} maxValue={15} />);
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('1.000');
 
@@ -259,7 +259,7 @@ describe('ControlInput', () => {
     });
 
     it('changes value to minValue when next step is smaller than minValue and increment is pressed', async () => {
-      const { getByTestId } = await render(<ControlInput {...props} initialValue={0} maxValue={1000} minValue={100} />);
+      const { getByTestId } = await render(<ControlInput {...props} defaultValue={0} maxValue={1000} minValue={100} />);
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('0');
 
@@ -269,7 +269,7 @@ describe('ControlInput', () => {
     });
 
     it('decreases value when decrement is pressed', async () => {
-      const { getByTestId } = await render(<ControlInput {...props} initialValue={10} />);
+      const { getByTestId } = await render(<ControlInput {...props} defaultValue={10} />);
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('10');
 
@@ -279,7 +279,7 @@ describe('ControlInput', () => {
     });
 
     it('decreases value to minValue when next step is smaller than minValue and  decrement is pressed', async () => {
-      const { getByTestId } = await render(<ControlInput {...props} initialValue={10} minValue={5} />);
+      const { getByTestId } = await render(<ControlInput {...props} defaultValue={10} minValue={5} />);
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('10');
 
@@ -289,7 +289,7 @@ describe('ControlInput', () => {
     });
 
     it('changes value to minValue when current value is smaller and decrement is pressed', async () => {
-      const { getByTestId } = await render(<ControlInput {...props} initialValue={0} minValue={15} />);
+      const { getByTestId } = await render(<ControlInput {...props} defaultValue={0} minValue={15} />);
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('0');
 
@@ -300,7 +300,7 @@ describe('ControlInput', () => {
 
     it('changes value to maxValue when next step is bigger than maxValue and decrement is pressed', async () => {
       const { getByTestId } = await render(
-        <ControlInput {...props} initialValue={2000} maxValue={1000} minValue={100} />
+        <ControlInput {...props} defaultValue={2000} maxValue={1000} minValue={100} />
       );
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('2.000');
@@ -343,7 +343,7 @@ describe('ControlInput', () => {
     });
 
     it('increases value to maxValue when next step is bigger than maxValue', async () => {
-      const { getByTestId } = await render(<ControlInput {...props} enableCents initialValue={10} maxValue={15} />);
+      const { getByTestId } = await render(<ControlInput {...props} enableCents defaultValue={10} maxValue={15} />);
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('10,00');
 
@@ -353,7 +353,7 @@ describe('ControlInput', () => {
     });
 
     it('changes value to maxValue when current value is bigger and increment is pressed', async () => {
-      const { getByTestId } = await render(<ControlInput {...props} enableCents initialValue={1000} maxValue={15} />);
+      const { getByTestId } = await render(<ControlInput {...props} enableCents defaultValue={1000} maxValue={15} />);
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('1.000,00');
 
@@ -364,7 +364,7 @@ describe('ControlInput', () => {
 
     it('changes value to minValue when next step is smaller than minValue and increment is pressed', async () => {
       const { getByTestId } = await render(
-        <ControlInput {...props} initialValue={0} maxValue={1000} minValue={100} enableCents />
+        <ControlInput {...props} defaultValue={0} maxValue={1000} minValue={100} enableCents />
       );
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('0,00');
@@ -375,7 +375,7 @@ describe('ControlInput', () => {
     });
 
     it('decreases value when decrement is pressed', async () => {
-      const { getByTestId } = await render(<ControlInput {...props} enableCents initialValue={10} />);
+      const { getByTestId } = await render(<ControlInput {...props} enableCents defaultValue={10} />);
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('10,00');
 
@@ -385,7 +385,7 @@ describe('ControlInput', () => {
     });
 
     it('decreases value to minValue when next step is smaller than minValue', async () => {
-      const { getByTestId } = await render(<ControlInput {...props} enableCents initialValue={10} minValue={5} />);
+      const { getByTestId } = await render(<ControlInput {...props} enableCents defaultValue={10} minValue={5} />);
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('10,00');
 
@@ -395,7 +395,7 @@ describe('ControlInput', () => {
     });
 
     it('changes value to minValue when current value is smaller and decrement is pressed', async () => {
-      const { getByTestId } = await render(<ControlInput {...props} enableCents initialValue={0} minValue={15} />);
+      const { getByTestId } = await render(<ControlInput {...props} enableCents defaultValue={0} minValue={15} />);
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('0,00');
 
@@ -406,7 +406,7 @@ describe('ControlInput', () => {
 
     it('changes value to maxValue when next step is bigger than maxValue and decrement is pressed', async () => {
       const { getByTestId } = await render(
-        <ControlInput {...props} initialValue={2000} maxValue={1000} minValue={100} enableCents />
+        <ControlInput {...props} defaultValue={2000} maxValue={1000} minValue={100} enableCents />
       );
 
       expect(getByTestId('ControlInput.Input').props.value).toEqual('2.000,00');

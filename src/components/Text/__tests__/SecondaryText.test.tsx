@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { render } from '@testing-library/react-native';
 
 import { SecondaryTextVerySmall, SecondaryTextSmall, SecondaryTextMedium, SecondaryTextLarge } from '../SecondaryText';
@@ -12,7 +13,7 @@ describe('Text', () => {
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
-      expect(text.props.style).toEqual(
+      expect(StyleSheet.flatten(text.props.style)).toEqual(
         expect.objectContaining({
           fontFamily: 'Poppins-Regular',
           fontSize: 12,
@@ -27,7 +28,7 @@ describe('Text', () => {
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
-      expect(text.props.style).toEqual(
+      expect(StyleSheet.flatten(text.props.style)).toEqual(
         expect.objectContaining({
           fontFamily: 'Poppins-SemiBold',
           fontSize: 12,
@@ -44,7 +45,7 @@ describe('Text', () => {
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
-      expect(text.props.style).toEqual(
+      expect(StyleSheet.flatten(text.props.style)).toEqual(
         expect.objectContaining({
           fontFamily: 'Poppins-Regular',
           fontSize: 14,
@@ -59,7 +60,7 @@ describe('Text', () => {
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
-      expect(text.props.style).toEqual(
+      expect(StyleSheet.flatten(text.props.style)).toEqual(
         expect.objectContaining({
           fontFamily: 'Poppins-SemiBold',
           fontSize: 14,
@@ -76,7 +77,7 @@ describe('Text', () => {
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
-      expect(text.props.style).toEqual(
+      expect(StyleSheet.flatten(text.props.style)).toEqual(
         expect.objectContaining({
           fontFamily: 'Poppins-Regular',
           fontSize: 16,
@@ -91,7 +92,7 @@ describe('Text', () => {
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
-      expect(text.props.style).toEqual(
+      expect(StyleSheet.flatten(text.props.style)).toEqual(
         expect.objectContaining({
           fontFamily: 'Poppins-SemiBold',
           fontSize: 16,
@@ -108,7 +109,7 @@ describe('Text', () => {
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
-      expect(text.props.style).toEqual(
+      expect(StyleSheet.flatten(text.props.style)).toEqual(
         expect.objectContaining({
           fontFamily: 'Poppins-Regular',
           fontSize: 24,
@@ -123,7 +124,7 @@ describe('Text', () => {
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
-      expect(text.props.style).toEqual(
+      expect(StyleSheet.flatten(text.props.style)).toEqual(
         expect.objectContaining({
           fontFamily: 'Poppins-SemiBold',
           fontSize: 24,

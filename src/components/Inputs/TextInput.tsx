@@ -1,9 +1,10 @@
-import React, { ComponentRef, useEffect, useRef, useState } from 'react';
-import { TextInput as RNTextInput, StyleSheet, View } from 'react-native';
+import React, { ComponentRef, useId, useImperativeHandle, useRef, useState } from 'react';
+import { Platform, TextInput as RNTextInput, StyleSheet, View } from 'react-native';
+import type { TextInputProps as RNTextInputProps } from 'react-native';
+import { textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import { getInputBackgroundColor, getInputBorderColor } from './utils';
 import type { BaseInputProps } from './types';
-import { textStyles } from '@pedrohalmeida/astro-tokens/native';
 import { getFontSize } from '../sizes';
 import InputLabel from './InputLabel';
 import InputErrorMessage from './InputErrorMessage';
@@ -14,6 +15,10 @@ import { useTheme } from '../../theme';
 interface TextInputProps extends BaseInputProps {
   /** Behaves as a password input when true */
   password?: boolean;
+  /** Accessible name of the button that reveals a password. Defaults to `"Show password"`. */
+  showPasswordLabel?: string;
+  /** Accessible name of the button that hides a password. Defaults to `"Hide password"`. */
+  hidePasswordLabel?: string;
 }
 
 /**
@@ -21,12 +26,19 @@ interface TextInputProps extends BaseInputProps {
  * The regular input. Labels appear on the default state and slightly move upwards when the user starts interacting and typing on the component.
  */
 function TextInput({
+  ref,
+  style,
   error = '',
   password = false,
+  showPasswordLabel = 'Show password',
+  hidePasswordLabel = 'Hide password',
+  secureTextEntry,
   validated = false,
   disabled = false,
   touched = false,
   large = false,
+  value,
+  defaultValue,
   onBlur,
   onFocus,
   onChangeText,
@@ -35,13 +47,15 @@ function TextInput({
   ...props
 }: TextInputProps) {
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
-  const hasValue = Boolean(props.defaultValue) || Boolean(props.value);
+  useImperativeHandle(ref, () => inputRef.current!, []);
 
   const theme = useTheme();
-  const [isEmpty, setIsEmpty] = useState(!hasValue);
+  const errorId = useId();
+  const [text, setText] = useState(defaultValue ?? '');
   const [hasFocus, setHasFocus] = useState(false);
-  const [showPassword, setShowPassword] = useState(password);
+  const [hidden, setHidden] = useState(true);
 
+  const isEmpty = !(value ?? text);
   const hasError = touched && Boolean(error) && !disabled;
   const isValidated = !hasError && !disabled && validated;
 
@@ -52,75 +66,73 @@ function TextInput({
     borderColor: getInputBorderColor(theme, { disabled, hasError, validated, hasFocus }),
   };
   const computedInputStyles = {
-    paddingLeft: baseSize,
+    paddingStart: baseSize,
     fontSize: baseSize,
     color: theme.text.primary,
-    paddingRight: hasError || isValidated ? 56 : baseSize,
+    paddingEnd: password || hasError || isValidated ? 56 : baseSize,
   };
 
-  useEffect(() => {
-    if (!props.value !== isEmpty) {
-      setIsEmpty(!props.value);
-    }
-  }, [props.value]);
-
-  function handleInputFocus() {
+  const handleInputFocus: NonNullable<RNTextInputProps['onFocus']> = (event) => {
     setHasFocus(true);
-    onFocus?.();
-  }
+    onFocus?.(event);
+  };
 
-  function handleInputBlur() {
+  const handleInputBlur: NonNullable<RNTextInputProps['onBlur']> = (event) => {
     setHasFocus(false);
-    onBlur?.();
-  }
+    onBlur?.(event);
+  };
 
-  function handleOnChangeText(value: string) {
-    if (!value !== isEmpty) {
-      setIsEmpty(!value);
-    }
-    onChangeText(value);
-  }
-
-  function togglePasswordVisibility() {
-    setShowPassword((value) => !value);
+  function handleOnChangeText(next: string) {
+    setText(next);
+    onChangeText?.(next);
   }
 
   return (
-    <View testID="TextInput" style={styles.wrapper}>
-      <View testID="TextInput.Container" style={[styles.container, computedContainerStyles]}>
-        <InputLabel
-          hasFocus={hasFocus}
-          disabled={disabled}
-          hasError={hasError}
-          validated={validated}
-          isEmpty={isEmpty}
-          large={large}
-          baseSize={baseSize}
-          label={label}
-        />
-        <RNTextInput
-          {...props}
-          secureTextEntry={showPassword}
-          testID={testID}
-          editable={!disabled}
-          style={[styles.input, computedInputStyles]}
-          onFocus={handleInputFocus}
-          onBlur={handleInputBlur}
-          ref={inputRef}
-          onChangeText={handleOnChangeText}
-        />
-        {!password && <InputStatusIcon hasError={hasError} isValidated={isValidated} large={large} />}
+    <View testID="TextInput" style={[styles.wrapper, style]}>
+      <View>
+        <View testID="TextInput.Container" style={[styles.container, computedContainerStyles]}>
+          <InputLabel
+            hasFocus={hasFocus}
+            disabled={disabled}
+            hasError={hasError}
+            validated={validated}
+            isEmpty={isEmpty}
+            large={large}
+            baseSize={baseSize}
+            label={label}
+          />
+          <RNTextInput
+            aria-label={label}
+            accessibilityHint={hasError ? error : undefined}
+            aria-disabled={disabled}
+            // The web has no accessibility hint, so point to the message there.
+            {...(Platform.OS === 'web' && hasError ? { 'aria-invalid': true, 'aria-describedby': errorId } : {})}
+            {...props}
+            value={value}
+            defaultValue={defaultValue}
+            secureTextEntry={password ? hidden : secureTextEntry}
+            testID={testID}
+            editable={!disabled}
+            style={[styles.input, computedInputStyles]}
+            onFocus={handleInputFocus}
+            onBlur={handleInputBlur}
+            ref={inputRef}
+            onChangeText={handleOnChangeText}
+          />
+          {!password && <InputStatusIcon hasError={hasError} isValidated={isValidated} large={large} />}
+        </View>
+        {password && (
+          <InputEyeToggle
+            hasError={hasError}
+            hasFocus={hasFocus}
+            large={large}
+            visible={hidden}
+            accessibilityLabel={hidden ? showPasswordLabel : hidePasswordLabel}
+            onPress={() => setHidden((current) => !current)}
+          />
+        )}
       </View>
-      {password && (
-        <InputEyeToggle
-          hasError={hasError}
-          hasFocus={hasFocus}
-          large={large}
-          visible={showPassword}
-          onPress={togglePasswordVisibility}
-        />
-      )}
-      {hasError && <InputErrorMessage error={error} hasError={hasError} />}
+      {hasError && <InputErrorMessage id={errorId} error={error} hasError={hasError} />}
     </View>
   );
 }

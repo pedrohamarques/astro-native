@@ -18,6 +18,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Fails when an SVG changed without `npm run icons`.
+      - run: npm run icons && git add --intent-to-add src/icons && git diff --exit-code src/icons
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:ci

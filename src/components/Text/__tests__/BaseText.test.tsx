@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { render } from '@testing-library/react-native';
 import React from 'react';
 import BaseText from '../BaseText';
@@ -15,7 +16,7 @@ describe('BaseText', () => {
       </BaseText>
     );
 
-    expect(getByText('Sample Text').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('Sample Text').props.style)).toEqual(
       expect.objectContaining({
         color: 'red',
         fontFamily: 'Poppins-Regular',

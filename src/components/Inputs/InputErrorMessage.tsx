@@ -5,16 +5,24 @@ import { textStyles } from '@pedrohalmeida/astro-tokens/native';
 import { useTheme } from '../../theme';
 
 interface InputErrorMessageProps {
+  id?: string;
   error?: string;
   hasError: boolean;
 }
 
-function InputErrorMessage({ error, hasError }: InputErrorMessageProps) {
+function InputErrorMessage({ id, error, hasError }: InputErrorMessageProps) {
   const theme = useTheme();
 
   return (
-    <View testID="InputErrorMessage" style={[styles.errorContainer, { opacity: hasError ? 1 : 0 }]}>
-      <Text style={[styles.error, { color: theme.feedback.danger.text }]}>{error}</Text>
+    <View
+      testID="InputErrorMessage"
+      aria-hidden={!hasError}
+      aria-live="polite"
+      style={[styles.errorContainer, { opacity: hasError ? 1 : 0 }]}
+    >
+      <Text nativeID={id} style={[styles.error, { color: theme.feedback.danger.text }]}>
+        {error}
+      </Text>
     </View>
   );
 }

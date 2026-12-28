@@ -3,7 +3,7 @@ import React, { ComponentType } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { gradients } from '@pedrohalmeida/astro-tokens/native';
 
-import * as icons from '..';
+import * as icons from '../../../icons';
 import type { GradientID, IconProps } from '..';
 import { PrimaryTextVerySmall } from '../../Text';
 

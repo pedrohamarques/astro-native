@@ -1,51 +1,47 @@
 import React from 'react';
 import { View } from 'react-native';
+import { borders } from '@pedrohalmeida/astro-tokens/native';
 
-import { getSolidColors, getIconSize } from './utils';
-import type { IconButtonProps } from './types';
-import BaseButton from './BaseButton';
 import { useTheme } from '../../theme';
-import { getIcon } from './utils';
+import BaseButton from './BaseButton';
+import type { IconButtonProps } from './types';
+import { getBorderRadius, getButtonColors, getButtonPadding, getIconSize } from './utils';
 
 /**
- * Icon buttons can be used for simple microinteractions and commands.
+ * A button that shows only an icon, for simple microinteractions and commands.
  */
-const IconButton: React.FC<IconButtonProps> = ({
-  onPress,
-  accessibilityLabel = '',
-  loading = false,
+function IconButton({
+  icon: Icon,
+  variant = 'solid',
   intent = 'primary',
-  disabled = false,
   size = 'medium',
-  testID,
+  disabled = false,
   ...props
-}) => {
+}: IconButtonProps) {
   const theme = useTheme();
-  const { backgroundColor, textColor } = getSolidColors(theme, intent, Boolean(disabled));
-  const iconSize = getIconSize(size);
-  const Icon = getIcon(props.icon);
-  const baseProps = {
-    activityIndicatorColor: textColor,
-    borderColor: backgroundColor,
-    accessibilityLabel,
-    backgroundColor,
-    disabled,
-    textColor,
-    loading,
-    onPress,
-    testID,
-    size,
-    fill: false,
-    hasIcon: true,
-  };
+  const paddingOptions = { noHorizontalPadding: true, hasIcon: true };
+  const colors = getButtonColors(theme, { variant, intent, disabled: Boolean(disabled), pressed: false });
 
   return (
-    <BaseButton {...props} {...baseProps} noHorizontalPadding>
-      <View testID="IconButton.Icon">
-        <Icon {...iconSize} color={textColor} />
-      </View>
+    <BaseButton
+      {...props}
+      disabled={disabled}
+      activityIndicatorColor={colors.textColor}
+      containerStyle={{
+        ...getButtonPadding(size, paddingOptions),
+        borderRadius: getBorderRadius(size, paddingOptions),
+        borderWidth: borders[2],
+        backgroundColor: colors.backgroundColor,
+        borderColor: colors.borderColor,
+      }}
+    >
+      {() => (
+        <View testID="IconButton.Icon">
+          <Icon {...getIconSize(size)} color={colors.textColor} />
+        </View>
+      )}
     </BaseButton>
   );
-};
+}
 
 export default IconButton;

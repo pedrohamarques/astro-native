@@ -6,7 +6,7 @@ import ControlInput from '../ControlInput';
 const meta = {
   title: 'Inputs/ControlInput',
   component: ControlInput,
-  args: { label: 'Amount', step: 10, initialValue: 100, onValueChange: fn() },
+  args: { label: 'Amount', step: 10, defaultValue: 100, onValueChange: fn() },
 } satisfies Meta<typeof ControlInput>;
 
 export default meta;
