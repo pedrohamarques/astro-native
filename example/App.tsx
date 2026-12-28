@@ -1,6 +1,6 @@
 import * as Astro from '@pedrohalmeida/astro-native';
 import * as Icons from '@pedrohalmeida/astro-native/icons';
-import type { ColorScheme, IconProps, TabItem } from '@pedrohalmeida/astro-native';
+import type { ColorScheme, IconProps, TabItem, TextVariant } from '@pedrohalmeida/astro-native';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { ComponentType, ReactNode, useState } from 'react';
@@ -15,19 +15,23 @@ const fonts = {
 
 const schemes = [undefined, 'light', 'dark'] as const;
 
-const texts = [
-  'TitleLarge',
-  'TitleMedium',
-  'TitleSmall',
-  'PrimaryTextLarge',
-  'PrimaryTextMedium',
-  'PrimaryTextSmall',
-  'PrimaryTextVerySmall',
-  'SecondaryTextLarge',
-  'SecondaryTextMedium',
-  'SecondaryTextSmall',
-  'SecondaryTextVerySmall',
-] as const;
+const textVariants: TextVariant[] = [
+  'display',
+  'headingExtraLarge',
+  'headingLarge',
+  'headingMedium',
+  'headingSmall',
+  'bodyExtraLarge',
+  'bodyLarge',
+  'bodyLargeStrong',
+  'bodyMedium',
+  'bodyMediumStrong',
+  'bodySmall',
+  'bodySmallStrong',
+  'label',
+  'caption',
+  'captionStrong',
+];
 
 const icons = Object.entries(Icons) as [string, ComponentType<IconProps>][];
 const { HeartIcon, HouseIcon, LinkIcon, TrashIcon } = Icons;
@@ -91,7 +95,7 @@ function Buttons() {
         </Astro.Button>
       </View>
       <Astro.Link onPress={press}>
-        <Astro.PrimaryTextMedium>Link</Astro.PrimaryTextMedium>
+        <Astro.Text>Link</Astro.Text>
       </Astro.Link>
     </Section>
   );
@@ -158,10 +162,11 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
           <Text style={textStyle}>Theme: {scheme ?? 'system'}</Text>
         </Pressable>
         <Section title="Text">
-          {texts.map((name) => {
-            const Component = Astro[name];
-            return <Component key={name}>{name}</Component>;
-          })}
+          {textVariants.map((variant) => (
+            <Astro.Text key={variant} variant={variant}>
+              {variant}
+            </Astro.Text>
+          ))}
         </Section>
         <Buttons />
         <Controls />

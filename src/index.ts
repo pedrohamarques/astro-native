@@ -10,7 +10,7 @@ export * from './theme';
 
 // Text
 export * from './components/Text';
-export type { PrimaryTextProps, SecondaryTextProps, TextProps, TextVariant } from './components/Text';
+export type { TextProps, TextVariant } from './components/Text';
 
 // Buttons
 export * from './components/Buttons';

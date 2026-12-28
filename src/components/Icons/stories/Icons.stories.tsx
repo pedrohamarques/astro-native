@@ -5,7 +5,7 @@ import { gradients } from '@pedrohalmeida/astro-tokens/native';
 
 import * as icons from '../../../icons';
 import type { GradientID, IconProps } from '..';
-import { PrimaryTextVerySmall } from '../../Text';
+import { Text } from '../../Text';
 
 const entries = Object.entries(icons) as unknown as [string, ComponentType<IconProps>][];
 const gradientIds = Object.keys(gradients) as GradientID[];
@@ -26,7 +26,7 @@ function Gradients({ size }: { size: number }) {
       {gradientIds.map((gradient) => (
         <View key={gradient} style={styles.sample}>
           <icons.HeartIcon id={`sample-${gradient}`} gradient={gradient} size={size} />
-          <PrimaryTextVerySmall>{gradient}</PrimaryTextVerySmall>
+          <Text variant="caption">{gradient}</Text>
         </View>
       ))}
     </View>

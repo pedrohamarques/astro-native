@@ -11,6 +11,8 @@ The library is before version 1.0, so component names, props and import paths ca
 
 [Storybook](https://pedrohamarques.github.io/astro-native/) shows the components on the web.
 
+Coming from 0.2.0? Read the [migration guide](MIGRATION.md).
+
 ## Installation
 
 In an Expo app:
@@ -59,7 +61,18 @@ system setting.
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `Radio`, `RadioGroup`, `Selection`, `Slider`, `Tabs`, `Toggle`              |
 | Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`               |
-| Text     | `TitleLarge`, `TitleMedium`, `TitleSmall`, `PrimaryText…` and `SecondaryText…` in 4 sizes |
+| Text     | `Text`, with a `variant` for every text style of the tokens                              |
+
+`Text` uses `bodyMedium` unless given another `variant`, in the primary text color of the theme.
+`display` and the `heading…` variants are headings for screen readers, from level 1 to 5. Keep those
+levels in order, or set `aria-level`, or `role="none"` for text that is not a heading:
+
+```tsx
+<Text variant="headingLarge">Settings</Text>
+<Text variant="bodySmall" color={theme.text.secondary}>
+  Changes are saved as you go.
+</Text>
+```
 
 `Button` has the variants `solid` (default), `outline`, `ghost` and `link`. `IconButton` has the
 first three, and needs an `accessibilityLabel`.
