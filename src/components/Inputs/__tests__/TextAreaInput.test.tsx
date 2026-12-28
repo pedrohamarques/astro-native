@@ -1,6 +1,6 @@
 import React from 'react';
 import { fireEvent, render, act } from '@testing-library/react-native';
-import { TextInput as RNTextInput } from 'react-native';
+import { StyleSheet, TextInput as RNTextInput } from 'react-native';
 
 import TextAreaInput from '../TextAreaInput';
 
@@ -30,33 +30,35 @@ describe('TextAreaInput', () => {
 
     await fireEvent(getByTestId('TextAreaInput.Input'), 'blur');
 
-    expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput').props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 })
+    );
 
-    expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
         borderRadius: 8,
       })
     );
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.strong })
     );
 
-    expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
     );
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(
-      expect.objectContaining({ paddingLeft: 16, fontSize: 16, paddingRight: 16 })
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ paddingStart: 16, fontSize: 16, paddingEnd: 16 })
     );
 
-    expect(getByTestId('InputLabel').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('InputLabel').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: '#ffffff',
-        left: 16,
+        start: 16,
         overflow: 'hidden',
         paddingBottom: 4,
         paddingTop: 8,
@@ -72,35 +74,37 @@ describe('TextAreaInput', () => {
 
     await fireEvent(getByTestId('TextAreaInput.Input'), 'blur');
 
-    expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput').props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 })
+    );
 
-    expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
         borderRadius: 8,
       })
     );
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.strong })
     );
 
-    expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
     );
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(
-      expect.objectContaining({ paddingLeft: 16, fontSize: 16, paddingRight: 16 })
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ paddingStart: 16, fontSize: 16, paddingEnd: 16 })
     );
     expect(getByTestId('TextAreaInput.Input').props.value).toEqual('some value');
 
     await act(() => timeTravel(200));
-    expect(getByTestId('InputLabel').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('InputLabel').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: '#ffffff',
-        left: 16,
+        start: 16,
         overflow: 'hidden',
         paddingBottom: 4,
         paddingTop: 8,
@@ -116,35 +120,37 @@ describe('TextAreaInput', () => {
 
     await fireEvent(getByTestId('TextAreaInput.Input'), 'blur');
 
-    expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput').props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 })
+    );
 
-    expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
         borderRadius: 8,
       })
     );
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.strong })
     );
 
-    expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
     );
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(
-      expect.objectContaining({ paddingLeft: 16, fontSize: 16, paddingRight: 16 })
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ paddingStart: 16, fontSize: 16, paddingEnd: 16 })
     );
     expect(getByTestId('TextAreaInput.Input').props.value).toEqual('');
 
     await act(() => timeTravel(200));
-    expect(getByTestId('InputLabel').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('InputLabel').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: '#ffffff',
-        left: 16,
+        start: 16,
         overflow: 'hidden',
         paddingBottom: 4,
         paddingTop: 8,
@@ -157,10 +163,10 @@ describe('TextAreaInput', () => {
     await rerender(<TextAreaInput {...props} value="some value" />);
     expect(getByTestId('TextAreaInput.Input').props.value).toEqual('some value');
     await act(() => timeTravel(200));
-    expect(getByTestId('InputLabel').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('InputLabel').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: '#ffffff',
-        left: 16,
+        start: 16,
         overflow: 'hidden',
         paddingBottom: 4,
         paddingTop: 8,
@@ -176,33 +182,35 @@ describe('TextAreaInput', () => {
 
     await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
-    expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
-    expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput').props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 })
+    );
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
         borderRadius: 8,
       })
     );
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.focus })
     );
 
-    expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
     );
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(
-      expect.objectContaining({ paddingLeft: 16, fontSize: 16, paddingRight: 16 })
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ paddingStart: 16, fontSize: 16, paddingEnd: 16 })
     );
 
     await act(() => timeTravel(200));
-    expect(getByTestId('InputLabel').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('InputLabel').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: '#ffffff',
-        left: 16,
+        start: 16,
         overflow: 'hidden',
         paddingBottom: 4,
         paddingTop: 8,
@@ -218,35 +226,37 @@ describe('TextAreaInput', () => {
 
     await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
-    expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
-    expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput').props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 })
+    );
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
         borderRadius: 8,
       })
     );
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.focus })
     );
 
-    expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
     );
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(
-      expect.objectContaining({ paddingLeft: 16, fontSize: 16, paddingRight: 16 })
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ paddingStart: 16, fontSize: 16, paddingEnd: 16 })
     );
 
     expect(getByTestId('TextAreaInput.Input').props.value).toEqual('some value');
 
     await act(() => timeTravel(200));
-    expect(getByTestId('InputLabel').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('InputLabel').props.style)).toEqual(
       expect.objectContaining({
         backgroundColor: '#ffffff',
-        left: 16,
+        start: 16,
         overflow: 'hidden',
         paddingBottom: 4,
         paddingTop: 8,
@@ -262,26 +272,28 @@ describe('TextAreaInput', () => {
 
     await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
-    expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
-    expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput').props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 })
+    );
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
         borderRadius: 8,
       })
     );
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.feedback.success.text })
     );
 
-    expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
     );
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(
-      expect.objectContaining({ paddingLeft: 16, fontSize: 16, paddingRight: 56 })
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ paddingStart: 16, fontSize: 16, paddingEnd: 56 })
     );
   });
 
@@ -290,52 +302,56 @@ describe('TextAreaInput', () => {
 
     await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
-    expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
-    expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput').props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 })
+    );
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
         borderRadius: 8,
       })
     );
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.feedback.danger.text })
     );
 
-    expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
     );
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(
-      expect.objectContaining({ paddingLeft: 16, fontSize: 16, paddingRight: 56 })
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ paddingStart: 16, fontSize: 16, paddingEnd: 56 })
     );
   });
 
   it('renders correctly on blur state when large is true', async () => {
     const { getByTestId } = await render(<TextAreaInput {...props} large />);
 
-    expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
-    expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput').props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 })
+    );
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
         borderRadius: 8,
       })
     );
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.strong })
     );
 
-    expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
     );
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(
-      expect.objectContaining({ paddingLeft: 24, fontSize: 24, paddingRight: 24 })
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ paddingStart: 24, fontSize: 24, paddingEnd: 24 })
     );
   });
 
@@ -344,26 +360,28 @@ describe('TextAreaInput', () => {
 
     await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
-    expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
-    expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput').props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 })
+    );
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
         borderRadius: 8,
       })
     );
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.focus })
     );
 
-    expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
     );
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(
-      expect.objectContaining({ paddingLeft: 24, fontSize: 24, paddingRight: 24 })
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ paddingStart: 24, fontSize: 24, paddingEnd: 24 })
     );
   });
 
@@ -372,26 +390,28 @@ describe('TextAreaInput', () => {
 
     await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
-    expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
-    expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput').props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 })
+    );
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
         borderRadius: 8,
       })
     );
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.feedback.success.text })
     );
 
-    expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
     );
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(
-      expect.objectContaining({ paddingLeft: 24, fontSize: 24, paddingRight: 56 })
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ paddingStart: 24, fontSize: 24, paddingEnd: 56 })
     );
   });
 
@@ -400,26 +420,28 @@ describe('TextAreaInput', () => {
 
     await fireEvent(getByTestId('TextAreaInput.Input'), 'focus');
 
-    expect(getByTestId('TextAreaInput').props.style).toEqual(expect.objectContaining({ paddingBottom: 12 }));
-    expect(getByTestId('TextAreaInput.Container').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput').props.style)).toEqual(
+      expect.objectContaining({ paddingBottom: 12 })
+    );
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({
         borderWidth: 1,
         borderRadius: 8,
       })
     );
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.feedback.danger.text })
     );
 
-    expect(getByTestId('TextAreaInput.Input').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
       expect.objectContaining({
         fontFamily: 'Poppins-Regular',
         paddingBottom: 8,
         paddingTop: 28,
       })
     );
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(
-      expect.objectContaining({ paddingLeft: 24, fontSize: 24, paddingRight: 56 })
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ paddingStart: 24, fontSize: 24, paddingEnd: 56 })
     );
   });
 
@@ -434,7 +456,7 @@ describe('TextAreaInput', () => {
   it('does not render error state when touched is false', async () => {
     const { getByTestId } = await render(<TextAreaInput {...props} touched={false} error="Error" />);
 
-    expect(getByTestId('TextAreaInput.Container').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.strong })
     );
   });
@@ -442,13 +464,17 @@ describe('TextAreaInput', () => {
   it('does have a fixed height if text area is not elastic', async () => {
     const { getByTestId } = await render(<TextAreaInput {...props} elastic={false} />);
 
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(expect.objectContaining({ height: 160 }));
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ height: 160 })
+    );
   });
 
   it('does have a initial size if text area is not elastic', async () => {
     const { getByTestId } = await render(<TextAreaInput {...props} elastic={true} />);
 
-    expect(getByTestId('TextAreaInput.Input').props.style[1]).toEqual(expect.objectContaining({ height: undefined }));
+    expect(StyleSheet.flatten(getByTestId('TextAreaInput.Input').props.style)).toEqual(
+      expect.objectContaining({ height: undefined })
+    );
   });
 
   it('focus input when container is pressed', async () => {

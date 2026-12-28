@@ -1,8 +1,13 @@
-import type { TextInputProps } from 'react-native';
+import type { ComponentRef, Ref } from 'react';
+import type { StyleProp, TextInput, TextInputProps, ViewStyle } from 'react-native';
 
-export interface BaseInputProps extends TextInputProps {
+export interface BaseInputProps extends Omit<TextInputProps, 'style'> {
+  /** The native text input, to focus it for example. */
+  ref?: Ref<ComponentRef<typeof TextInput>>;
+  /** Style of the component's container */
+  style?: StyleProp<ViewStyle>;
   /** Input change callback, returns value as a parameter */
-  onChangeText: (value: string) => void;
+  onChangeText?: (value: string) => void;
   /** Label text to be displayed on input */
   label: string;
   /** Error message or empty string when no error */
@@ -13,10 +18,6 @@ export interface BaseInputProps extends TextInputProps {
   disabled?: boolean;
   /** Does not show error message when false */
   touched?: boolean;
-  /** Input blur callback */
-  onBlur?: () => void;
-  /** Input focus callback */
-  onFocus?: () => void;
   /** Render input's large size when true */
   large?: boolean;
   /** Used to locate this component in end-to-end tests */

@@ -1,17 +1,6 @@
-export { default as PrimaryButton } from './PrimaryButton';
+export { default as Button } from './Button';
 export { default as IconButton } from './IconButton';
-export { default as IconLabelButton } from './IconLabelButton';
-
-export { default as GhostIconButton } from './GhostIconButton';
-export { default as GhostIconLabelButton } from './GhostIconLabelButton';
-
-export { default as OutlineButton } from './OutlineButton';
-export { default as OutlineIconLabelButton } from './OutlineIconLabelButton';
-export { default as OutlineIconButton } from './OutlineIconButton';
-
 export { default as Link } from './Link';
-export { default as IconLinkButton } from './IconLinkButton';
 
-export type { ButtonProps, IconLabelButtonProps, IconButtonProps, ButtonIntent, ButtonSize } from './types';
-export type { IconLinkButtonProps } from './IconLinkButton';
+export type { ButtonProps, IconButtonProps, ButtonIntent, ButtonSize, ButtonVariant } from './types';
 export type { LinkProps } from './Link';

@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { AlertIcon, CircleCheckIcon } from '../Icons';
+import AlertIcon from '../../icons/AlertIcon';
+import CircleCheckIcon from '../../icons/CircleCheckIcon';
 import { useTheme } from '../../theme';
 
 interface InputStatusIconProps {
@@ -32,7 +33,7 @@ function InputStatusIcon({ hasError, isValidated, large }: InputStatusIconProps)
 const styles = StyleSheet.create({
   iconView: {
     position: 'absolute',
-    right: 16,
+    end: 16,
     zIndex: 2,
   },
 });

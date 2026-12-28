@@ -8,11 +8,12 @@ import { getTextStyle } from '../sizes';
 interface BaseButtonTextProps extends TextProps {
   size?: ButtonSize;
   color: ColorValue;
+  strong?: boolean;
   children: string;
 }
 
-function BaseButtonText({ size = 'medium', color, children }: BaseButtonTextProps) {
-  return <Text style={[styles.text, { ...getTextStyle(size, { strong: true }), color }]}>{children}</Text>;
+function BaseButtonText({ size = 'medium', color, strong = true, children }: BaseButtonTextProps) {
+  return <Text style={[styles.text, { ...getTextStyle(size, { strong }), color }]}>{children}</Text>;
 }
 
 const styles = StyleSheet.create({

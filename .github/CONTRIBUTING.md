@@ -19,18 +19,21 @@ Use Node.js 24 (see `.nvmrc`). Run `npm install`, which also installs the Git ho
 
 Run the example app with `npm run example start`.
 
+Icons are generated: add or change an SVG file in `icons/`, run `npm run icons` and commit both. An
+SVG may only contain `<path>` elements. Their fill comes from the `color` and `gradient` props.
+
 ### Branch Naming
 
 Every branch **MUST** be prefixed with a valid type that describes its main purpose.
 
-| Type          | Description                                                                 |
-| ------------- | --------------------------------------------------------------------------- |
-| main          | Represents production code                                                  |
-| feature/\*    | Represents new features or improvements on some feature that already exists |
-| bugfix/\*     | Represents a bugfix                                                         |
-| release/x.x.x | New release                                                                 |
-| hotfix/\*     | Fix to be applied on production code                                        |
-| chore/\*      | Maintenance, tooling and documentation                                      |
+| Type        | Description                                                                 |
+| ----------- | --------------------------------------------------------------------------- |
+| main        | Represents production code                                                  |
+| feat/\*     | Represents new features or improvements on some feature that already exists |
+| fix/\*      | Represents a bugfix                                                         |
+| chore/\*    | Maintenance, tooling and documentation                                      |
+
+Releases are made from `main`, so there are no release or hotfix branches.
 
 ### Commit Messages
 

@@ -1,33 +1,88 @@
-import React, { ReactNode, useCallback, useState } from 'react';
-import {
-  View,
-  StyleSheet,
-  ActivityIndicator,
-  Pressable,
-  PressableProps,
-  LayoutChangeEvent,
-  ViewStyle,
-} from 'react-native';
-import { borders, opacity as tokenOpacity } from '@pedrohalmeida/astro-tokens/native';
+import React, { ComponentRef, ReactNode, Ref, useState } from 'react';
+import { View, StyleSheet, ActivityIndicator, Pressable } from 'react-native';
+import type { ColorValue, LayoutChangeEvent, PressableProps, ViewStyle } from 'react-native';
+import { opacity as tokenOpacity } from '@pedrohalmeida/astro-tokens/native';
 
+import { useTheme } from '../../theme';
 import type { HitSlop } from '../types';
 import { getFixedHitSlop } from '../utils';
+import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
 
-import type { ButtonSize } from './types';
-import { getBorderRadius, getButtonPadding } from './utils';
-
-interface BaseButtonProps extends PressableProps {
-  accessibilityLabel?: string;
-  activityIndicatorColor: string;
-  backgroundColor: string;
-  borderColor: string;
+export interface BaseButtonProps extends Omit<PressableProps, 'children'> {
+  ref?: Ref<ComponentRef<typeof View>>;
+  /** Renders the content in the colors of the current interaction state */
+  children: (state: PressState) => ReactNode;
+  containerStyle: ViewStyle;
+  activityIndicatorColor: ColorValue;
   fill?: boolean;
-  hasIcon?: boolean;
   loading?: boolean;
-  noHorizontalPadding?: boolean;
   opacity?: number;
-  size?: ButtonSize;
-  textColor: string;
+}
+
+/**
+ * Behavior shared by `Button` and `IconButton`.
+ */
+function BaseButton({
+  activityIndicatorColor,
+  children,
+  containerStyle,
+  disabled,
+  fill = false,
+  hitSlop,
+  loading = false,
+  onLayout,
+  opacity = tokenOpacity.pressed,
+  style,
+  ...props
+}: BaseButtonProps) {
+  const theme = useTheme();
+  const [measuredHitSlop, setMeasuredHitSlop] = useState<HitSlop>(0);
+  const unavailable = Boolean(disabled) || loading;
+
+  function handleLayout(event: LayoutChangeEvent) {
+    onLayout?.(event);
+    if (hitSlop === undefined) {
+      setMeasuredHitSlop(getFixedHitSlop(event.nativeEvent.layout));
+    }
+  }
+
+  return (
+    <Pressable
+      role="button"
+      {...props}
+      aria-disabled={unavailable}
+      aria-busy={loading}
+      disabled={unavailable}
+      hitSlop={hitSlop === undefined ? (measuredHitSlop ?? undefined) : hitSlop}
+      onLayout={handleLayout}
+      style={(state: PressState) => [
+        styles.button,
+        containerStyle,
+        fill ? styles.fill : styles.fit,
+        getWebTargetStyle(),
+        getWebFocusStyle(theme.border.focus),
+        state.hovered && { opacity: HOVER_OPACITY },
+        state.pressed && { opacity },
+        typeof style === 'function' ? style(state) : style,
+      ]}
+    >
+      {(state) => (
+        <View style={[styles.content, fill && styles.contentFill]}>
+          <View style={{ opacity: loading ? 0 : 1 }}>{children(state)}</View>
+          {loading && (
+            <View style={styles.spinnerContainer}>
+              <ActivityIndicator
+                testID="BaseButton.ActivityIndicator"
+                size="small"
+                style={styles.spinner}
+                color={activityIndicatorColor}
+              />
+            </View>
+          )}
+        </View>
+      )}
+    </Pressable>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -37,90 +92,13 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderRadius: 8,
-    marginBottom: 10,
-    alignSelf: 'stretch',
     justifyContent: 'center',
+    marginBottom: 10,
   },
-  spinner: {
-    alignSelf: 'center',
-  },
+  fill: { alignSelf: 'stretch', width: '100%' },
+  fit: { alignSelf: 'center' },
+  spinnerContainer: { position: 'absolute', width: '100%' },
+  spinner: { alignSelf: 'center' },
 });
-
-function BaseButton({
-  activityIndicatorColor,
-  children,
-  disabled = false,
-  fill = false,
-  hasIcon = false,
-  loading = false,
-  noHorizontalPadding = false,
-  opacity = tokenOpacity.pressed,
-  size = 'medium',
-  ...props
-}: BaseButtonProps) {
-  const [hitSlop, setHitSlop] = useState<HitSlop>({ top: 0, bottom: 0, left: 0, right: 0 });
-
-  const computedStyles: { -readonly [Key in keyof ViewStyle]: ViewStyle[Key] } = {
-    ...getButtonPadding(size, { noHorizontalPadding, hasIcon }),
-    backgroundColor: props.backgroundColor,
-    borderRadius: getBorderRadius(size, { noHorizontalPadding, hasIcon }),
-    borderColor: props.borderColor,
-    borderWidth: borders[2],
-  };
-
-  if (fill) {
-    computedStyles.width = '100%';
-  } else {
-    computedStyles.alignSelf = 'center';
-  }
-
-  const pressableProps = {
-    onPress: props.onPress,
-    disabled: disabled || loading,
-    testID: props.testID,
-    hitSlop: (typeof props.hitSlop !== 'undefined' ? props.hitSlop : hitSlop) as PressableProps['hitSlop'],
-  };
-
-  const onLayoutButton = useCallback(
-    (event: LayoutChangeEvent) => {
-      if (props.onLayout) {
-        props.onLayout(event);
-      }
-      if (typeof props.hitSlop === 'undefined') {
-        const { width, height } = event.nativeEvent.layout;
-        const newHitSlop = getFixedHitSlop({ width, height });
-        setHitSlop(newHitSlop);
-      }
-    },
-    [props.onLayout, props.hitSlop]
-  );
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      {...props}
-      {...pressableProps}
-      style={({ pressed }) => [{ opacity: pressed ? opacity : 1 }, styles.button, computedStyles]}
-      onLayout={onLayoutButton}
-    >
-      <View style={[styles.content, fill && styles.contentFill]}>
-        <View style={{ opacity: loading ? 0 : 1 }}>{children as ReactNode}</View>
-        {loading && (
-          <View style={{ position: 'absolute', width: '100%' }}>
-            <ActivityIndicator
-              testID="BaseButton.ActivityIndicator"
-              animating={true}
-              size="small"
-              style={styles.spinner}
-              color={activityIndicatorColor}
-            />
-          </View>
-        )}
-      </View>
-    </Pressable>
-  );
-}
 
 export default BaseButton;

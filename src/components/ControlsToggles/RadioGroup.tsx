@@ -1,19 +1,28 @@
-import React, { useState } from 'react';
+import React, { ComponentRef, Ref } from 'react';
 import { View } from 'react-native';
+import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
+import useControllableState from '../../hooks/useControllableState';
+import useRovingFocus from '../../hooks/useRovingFocus';
 import Radio from './Radio';
 import { RadioGroupOption } from './types';
 import { getUniqueOptions } from './utils';
 
 interface RadioGroupProps {
+  ref?: Ref<ComponentRef<typeof View>>;
+  style?: StyleProp<ViewStyle>;
   /** Array with options the user has to select from. */
   options: RadioGroupOption[];
-  /** RadioGroup option select callback. */
-  onOptionChange: (newOption: RadioGroupOption) => void;
+  /** Selected value of a controlled group. `null` selects nothing. */
+  value?: RadioGroupOption['value'] | null;
+  /** Value an uncontrolled group starts with */
+  defaultValue?: RadioGroupOption['value'] | null;
+  /** Called when the user selects another option */
+  onValueChange?: (value: RadioGroupOption['value'], event: GestureResponderEvent) => void;
+  /** Name of the group read by screen readers */
+  accessibilityLabel?: string;
   /** Show options in a single line when set to `true`. Defaults to `false`. */
   inline?: boolean;
-  /** When provided, group starts with default option selected. */
-  defaultOption?: string | number | boolean;
   /** Used to locate this component in end-to-end tests. Defaults to `"RadioGroup"`. */
   testID?: string;
 }
@@ -24,27 +33,42 @@ interface RadioGroupProps {
  * You can pass an array of options to RadioGroup and let the component handle the logic.
  */
 function RadioGroup({
+  ref,
+  style,
   options,
-  onOptionChange,
+  value,
+  defaultValue = null,
+  onValueChange,
+  accessibilityLabel,
   inline = false,
-  defaultOption,
   testID = 'RadioGroup',
 }: RadioGroupProps) {
-  const filteredUniqueOptions = getUniqueOptions(options);
-  const [selected, setSelected] = useState(defaultOption);
+  const uniqueOptions = getUniqueOptions(options);
+  const [selected, setSelected] = useControllableState(value, defaultValue);
 
-  function handleSelect(option: RadioGroupOption) {
-    return function () {
-      if (option.value !== selected) {
-        onOptionChange(option);
-        setSelected(option.value);
-      }
-    };
+  function select(index: number, event: GestureResponderEvent) {
+    const next = uniqueOptions[index].value;
+    if (next === selected) return;
+
+    setSelected(next);
+    onValueChange?.(next, event);
   }
 
+  const getItemProps = useRovingFocus(
+    uniqueOptions,
+    uniqueOptions.findIndex((option) => option.value === selected),
+    select
+  );
+
   return (
-    <View testID={testID} style={{ flexDirection: inline ? 'row' : 'column' }}>
-      {filteredUniqueOptions.map((option) => {
+    <View
+      ref={ref}
+      testID={testID}
+      role="radiogroup"
+      aria-label={accessibilityLabel}
+      style={[{ flexDirection: inline ? 'row' : 'column' }, style]}
+    >
+      {uniqueOptions.map((option, index) => {
         const key = `${option.label.replace(' ', '')}`;
         return (
           <View
@@ -53,11 +77,12 @@ function RadioGroup({
             style={{ marginVertical: inline ? 0 : 12, marginHorizontal: inline ? 12 : 0 }}
           >
             <Radio
-              {...option}
+              {...getItemProps(index)}
               testID={`RadioGroup.${key}`}
-              selected={option.value === selected}
               label={option.label}
-              onSelect={handleSelect(option)}
+              disabled={option.disabled}
+              value={option.value === selected}
+              onValueChange={(_, event) => select(index, event)}
             />
           </View>
         );

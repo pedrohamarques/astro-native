@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { render } from '@testing-library/react-native';
 
 import { TitleSmall, TitleMedium, TitleLarge } from '../Title';
@@ -10,7 +11,7 @@ describe('Title', () => {
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
-      expect(text.props.style).toEqual(
+      expect(StyleSheet.flatten(text.props.style)).toEqual(
         expect.objectContaining({
           fontFamily: 'Poppins-Bold',
           fontSize: 32,
@@ -25,7 +26,7 @@ describe('Title', () => {
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
-      expect(text.props.style).toEqual(
+      expect(StyleSheet.flatten(text.props.style)).toEqual(
         expect.objectContaining({
           fontFamily: 'Poppins-Bold',
           fontSize: 40,
@@ -40,7 +41,7 @@ describe('Title', () => {
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
-      expect(text.props.style).toEqual(
+      expect(StyleSheet.flatten(text.props.style)).toEqual(
         expect.objectContaining({
           fontFamily: 'Poppins-Bold',
           fontSize: 48,

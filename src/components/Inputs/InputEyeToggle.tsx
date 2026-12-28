@@ -1,9 +1,11 @@
 import React from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
-import { EyeClosedIcon, EyeOpenIcon } from '../Icons';
+import EyeClosedIcon from '../../icons/EyeClosedIcon';
+import EyeOpenIcon from '../../icons/EyeOpenIcon';
 import { getInputBorderColor } from './utils';
 import { useTheme } from '../../theme';
+import { getWebTargetStyle } from '../web';
 
 interface InputEyeToggleProps {
   hasError?: boolean;
@@ -11,9 +13,17 @@ interface InputEyeToggleProps {
   visible: boolean;
   onPress: () => void;
   large: boolean;
+  accessibilityLabel: string;
 }
 
-function InputEyeToggle({ hasError = false, hasFocus = false, visible, onPress, large }: InputEyeToggleProps) {
+function InputEyeToggle({
+  hasError = false,
+  hasFocus = false,
+  visible,
+  onPress,
+  large,
+  accessibilityLabel,
+}: InputEyeToggleProps) {
   const theme = useTheme();
   const iconProps = {
     color: getInputBorderColor(theme, { disabled: false, hasError, hasFocus, validated: false }),
@@ -23,7 +33,14 @@ function InputEyeToggle({ hasError = false, hasFocus = false, visible, onPress, 
 
   if (visible) {
     return (
-      <Pressable testID="InputEyeToggle.EyeOpen" onPress={onPress} style={[styles.iconView, { top: large ? 16 : 12 }]}>
+      <Pressable
+        testID="InputEyeToggle.EyeOpen"
+        role="button"
+        aria-label={accessibilityLabel}
+        onPress={onPress}
+        hitSlop={10}
+        style={[styles.iconView, getWebTargetStyle(), { top: large ? 16 : 12 }]}
+      >
         <EyeOpenIcon {...iconProps} />
       </Pressable>
     );
@@ -32,9 +49,11 @@ function InputEyeToggle({ hasError = false, hasFocus = false, visible, onPress, 
   return (
     <Pressable
       testID="InputEyeToggle.EyeClosed"
+      role="button"
+      aria-label={accessibilityLabel}
       onPress={onPress}
       hitSlop={10}
-      style={[styles.iconView, { top: large ? 16 : 12 }]}
+      style={[styles.iconView, getWebTargetStyle(), { top: large ? 16 : 12 }]}
     >
       <EyeClosedIcon {...iconProps} />
     </Pressable>
@@ -44,7 +63,8 @@ function InputEyeToggle({ hasError = false, hasFocus = false, visible, onPress, 
 const styles = StyleSheet.create({
   iconView: {
     position: 'absolute',
-    right: 16,
+    end: 16,
+    alignItems: 'center',
     backgroundColor: 'transparent',
   },
 });

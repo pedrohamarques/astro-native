@@ -1,22 +1,23 @@
-import React, { useEffect, useState } from 'react';
+import React, { ComponentRef, ComponentType, Ref } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import type { ColorValue } from 'react-native';
+import type { ColorValue, GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
-import { IconID } from '../Icons/types';
-import useDidMount from '../../hooks/useDidMount';
+import type { IconProps } from '../Icons/types';
+import useControllableState from '../../hooks/useControllableState';
+import useRovingFocus from '../../hooks/useRovingFocus';
 import { getSecondaryTextFromSize } from '../Text/utils';
-import { getIcon } from '../Buttons/utils';
 import { getFontSize } from '../sizes';
 import type { Size } from '../sizes';
 import { useTheme } from '../../theme';
+import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
 
 interface SelectionItem {
   /** Text to be shown inside selection */
   label: string;
   /** Value that will be returned when selection is selected */
   value: string;
-  /** When provided, shows Icon aside selection text. */
-  icon?: IconID;
+  /** When provided, shows the icon aside the selection text. */
+  icon?: ComponentType<IconProps>;
   /** Disables any user interaction with component. Defaults to `false`. */
   disabled?: boolean;
   /** Items' backgroundColor color when active */
@@ -26,8 +27,18 @@ interface SelectionItem {
 }
 
 interface SelectionProps {
+  ref?: Ref<ComponentRef<typeof View>>;
+  style?: StyleProp<ViewStyle>;
   /** List of selection items */
   items: SelectionItem[];
+  /** Selected value of a controlled selection */
+  value?: string;
+  /** Value an uncontrolled selection starts with. Defaults to the first item. */
+  defaultValue?: string;
+  /** Called when the user selects another item */
+  onValueChange?: (value: string, event: GestureResponderEvent) => void;
+  /** Name of the group read by screen readers */
+  accessibilityLabel?: string;
   /** Items' text color when not active */
   textColor?: ColorValue;
   /** Items' text color when disabled */
@@ -46,33 +57,32 @@ interface SelectionProps {
   size?: Size;
   /** Selection border color */
   borderColor?: ColorValue;
-  /** Callback called when a selection is selected */
-  onChange: (value: string) => void;
-  /** When provided, defines which selection will be selected at first */
-  defaultSelected?: string;
 }
 
 /**
  * Selection are used when the user wants to select and item in a short list.
  */
 function Selection({
+  ref,
+  style,
+  items,
+  value,
+  defaultValue,
+  onValueChange,
+  accessibilityLabel,
   disabled = false,
   activeItemColor: activeItemColorProp,
   activeTextColor: activeTextColorProp,
   backgroundColor: backgroundColorProp,
-  defaultSelected,
   disabledColor: disabledColorProp,
   textColor: textColorProp,
-  onChange,
-  items,
   borderColor: borderColorProp,
   size = 'medium',
   testID = 'Selection',
 }: SelectionProps) {
-  const didMount = useDidMount();
   const theme = useTheme();
   const TextComponent = getSecondaryTextFromSize(size);
-  const [selectedItem, setSelectedItem] = useState(defaultSelected || items[0].value);
+  const [selected, setSelected] = useControllableState(value, defaultValue ?? items[0]?.value);
 
   const activeItemColor = activeItemColorProp ?? theme.action.background;
   const activeTextColor = activeTextColorProp ?? theme.action.text;
@@ -80,56 +90,62 @@ function Selection({
   const textColor = textColorProp ?? theme.action.foreground;
   const disabledColor = disabledColorProp ?? theme.text.disabled;
   const borderColor = borderColorProp ?? theme.action.background;
+  const enabledItems = items.map((item) => ({ disabled: disabled || item.disabled }));
 
-  function handlePress(value: string) {
-    return function () {
-      if (value !== selectedItem) {
-        setSelectedItem(value);
-      }
-    };
+  function select(index: number, event: GestureResponderEvent) {
+    const next = items[index].value;
+    if (next === selected) return;
+
+    setSelected(next);
+    onValueChange?.(next, event);
   }
 
-  useEffect(() => {
-    if (didMount) {
-      onChange(selectedItem);
-    }
-  }, [selectedItem]);
+  const getItemProps = useRovingFocus(
+    enabledItems,
+    items.findIndex((item) => item.value === selected),
+    select
+  );
 
   return (
-    <View testID={testID} style={styles.container}>
-      {items.map((item) => {
-        const Icon = getIcon(item.icon ?? '');
-        const active = selectedItem === item.value;
-        const itemBackgroundColor =
-          item.disabled || disabled
-            ? theme.background.disabled
-            : active
-              ? (item.activeColor ?? activeItemColor)
-              : backgroundColor;
-        const color =
-          item.disabled || disabled ? disabledColor : active ? (item.activeTextColor ?? activeTextColor) : textColor;
+    <View ref={ref} testID={testID} role="radiogroup" aria-label={accessibilityLabel} style={[styles.container, style]}>
+      {items.map((item, index) => {
+        const Icon = item.icon;
+        const active = selected === item.value;
+        const itemDisabled = disabled || Boolean(item.disabled);
+        const itemBackgroundColor = itemDisabled
+          ? theme.background.disabled
+          : active
+            ? (item.activeColor ?? activeItemColor)
+            : backgroundColor;
+        const color = itemDisabled ? disabledColor : active ? (item.activeTextColor ?? activeTextColor) : textColor;
         const iconSize = getFontSize(size) * 1.5;
-        const borderWidth = active ? 0 : 1;
-        const itemBorderColor = item.disabled || disabled ? theme.border.disabled : borderColor;
 
         return (
           <Pressable
+            {...getItemProps(index)}
             testID={`${testID}.Item.Pressable-${item.value}`}
             key={item.value}
-            style={[
+            role="radio"
+            aria-label={item.label}
+            aria-checked={active}
+            aria-disabled={itemDisabled}
+            style={({ hovered }: PressState) => [
               styles.item,
               {
                 backgroundColor: itemBackgroundColor,
-                borderColor: itemBorderColor,
-                borderWidth,
+                borderColor: itemDisabled ? theme.border.disabled : borderColor,
+                borderWidth: active ? 0 : 1,
                 paddingHorizontal: iconSize,
               },
+              getWebTargetStyle(),
+              getWebFocusStyle(theme.border.focus),
+              hovered && { opacity: HOVER_OPACITY },
             ]}
-            onPress={handlePress(item.value)}
-            disabled={item.disabled || disabled}
+            onPress={(event) => select(index, event)}
+            disabled={itemDisabled}
           >
-            <Icon testID={`Selection.Item.Icon-${item.value}`} color={color} width={iconSize} height={iconSize} />
-            <TextComponent style={{ marginLeft: item.icon ? 8 : 0 }} color={color}>
+            {Icon && <Icon testID={`Selection.Item.Icon-${item.value}`} color={color} size={iconSize} />}
+            <TextComponent style={{ marginStart: Icon ? 8 : 0 }} color={color}>
               {item.label}
             </TextComponent>
           </Pressable>
@@ -151,12 +167,6 @@ const styles = StyleSheet.create({
     marginVertical: 10,
     minWidth: '80%',
     paddingVertical: 8,
-  },
-  itemWithBorderBottom: {
-    borderBottomWidth: 2,
-    borderRadius: 0,
-    paddingBottom: 12,
-    paddingVertical: 0,
   },
 });
 

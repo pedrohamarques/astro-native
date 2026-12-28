@@ -1,4 +1,5 @@
 import * as Astro from '@pedrohalmeida/astro-native';
+import * as Icons from '@pedrohalmeida/astro-native/icons';
 import type { ColorScheme, IconProps, TabItem } from '@pedrohalmeida/astro-native';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
@@ -28,18 +29,14 @@ const texts = [
   'SecondaryTextVerySmall',
 ] as const;
 
-const icons = Object.entries(Astro).filter(([name]) => name.endsWith('Icon')) as unknown as [
-  string,
-  ComponentType<IconProps>,
-][];
+const icons = Object.entries(Icons) as [string, ComponentType<IconProps>][];
+const { HeartIcon, HouseIcon, LinkIcon, TrashIcon } = Icons;
 
 const tabs: TabItem[] = [
-  { label: 'First', value: 'first', icon: 'House' },
+  { label: 'First', value: 'first', icon: HouseIcon },
   { label: 'Second', value: 'second' },
   { label: 'Disabled', value: 'disabled', disabled: true },
 ];
-
-const noop = () => {};
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const theme = Astro.useTheme();
@@ -64,21 +61,34 @@ function Buttons() {
       <Text testID="presses" style={{ color: theme.text.primary }}>
         Pressed {presses} times
       </Text>
-      <Astro.PrimaryButton text="Primary" onPress={press} />
-      <Astro.PrimaryButton text="Loading" loading onPress={press} />
-      <Astro.PrimaryButton text="Disabled" disabled onPress={press} />
-      <Astro.OutlineButton text="Outline" intent="danger" onPress={press} />
-      <Astro.IconLabelButton text="Icon and label" icon="Heart" onPress={press} />
-      <Astro.GhostIconLabelButton text="Ghost icon and label" icon="Heart" onPress={press} />
-      <Astro.OutlineIconLabelButton text="Outline icon and label" icon="Heart" onPress={press} />
+      <Astro.Button onPress={press}>Primary</Astro.Button>
+      <Astro.Button loading onPress={press}>
+        Loading
+      </Astro.Button>
+      <Astro.Button disabled onPress={press}>
+        Disabled
+      </Astro.Button>
+      <Astro.Button variant="outline" intent="danger" onPress={press}>
+        Outline
+      </Astro.Button>
+      <Astro.Button startIcon={HeartIcon} onPress={press}>
+        Icon and label
+      </Astro.Button>
+      <Astro.Button variant="ghost" endIcon={HeartIcon} onPress={press}>
+        Ghost with end icon
+      </Astro.Button>
       <View style={styles.row}>
-        <Astro.IconButton icon="Trash" accessibilityLabel="Delete" onPress={press} />
-        <Astro.GhostIconButton icon="Trash" accessibilityLabel="Delete" onPress={press} />
-        <Astro.OutlineIconButton icon="Trash" accessibilityLabel="Delete" onPress={press} />
+        <Astro.IconButton icon={TrashIcon} accessibilityLabel="Delete" onPress={press} />
+        <Astro.IconButton variant="ghost" icon={TrashIcon} accessibilityLabel="Delete" onPress={press} />
+        <Astro.IconButton variant="outline" icon={TrashIcon} accessibilityLabel="Delete" onPress={press} />
       </View>
-      <Astro.IconLinkButton text="Icon link" icon="Link" onPress={press} />
+      <Astro.Button variant="link" startIcon={LinkIcon} onPress={press}>
+        Link button
+      </Astro.Button>
       <View style={[styles.row, styles.inverse, { backgroundColor: theme.background.inverse }]}>
-        <Astro.OutlineButton text="Inverse" intent="inverse" onPress={press} />
+        <Astro.Button variant="outline" intent="inverse" onPress={press}>
+          Inverse
+        </Astro.Button>
       </View>
       <Astro.Link onPress={press}>
         <Astro.PrimaryTextMedium>Link</Astro.PrimaryTextMedium>
@@ -93,28 +103,28 @@ function Controls() {
 
   return (
     <Section title="Controls and toggles">
-      <Astro.Toggle onValueChange={noop} />
-      <Astro.Checkbox label="Checkbox" onPress={noop} />
+      <Astro.Toggle accessibilityLabel="Notifications" />
+      <Astro.Checkbox label="Checkbox" />
       <Astro.RadioGroup
+        accessibilityLabel="Options"
         options={[
           { label: 'Option one', value: 'one' },
           { label: 'Option two', value: 'two' },
         ]}
-        defaultOption="one"
-        onOptionChange={noop}
+        defaultValue="one"
       />
       <Astro.Slider
         label="Duration"
         unit={{ singular: 'day', plural: 'days' }}
         minimumValue={0}
         maximumValue={30}
-        onValueChange={setSliderValue}
+        onSlidingComplete={setSliderValue}
       />
       <Text testID="slider" style={{ color: theme.text.primary }}>
         Slider value: {sliderValue}
       </Text>
-      <Astro.Tabs items={tabs} onChange={noop} />
-      <Astro.Selection items={tabs} onChange={noop} />
+      <Astro.Tabs accessibilityLabel="Tabs" items={tabs} />
+      <Astro.Selection accessibilityLabel="Selection" items={tabs} />
     </Section>
   );
 }
@@ -127,11 +137,11 @@ function Inputs() {
     <Section title="Inputs">
       <Astro.TextInput label="Name" value={text} onChangeText={setText} />
       <Astro.TextInput label="Password" password value={text} onChangeText={setText} />
-      <Astro.TextInput label="With error" error="This field is required" touched value="" onChangeText={noop} />
+      <Astro.TextInput label="With error" error="This field is required" touched />
       <Astro.TextAreaInput label="Notes" value={text} onChangeText={setText} />
       <Astro.MaskedInput label="Masked" placeholder="000.000.000-00" value={masked} onChangeText={setMasked} />
-      <Astro.CurrencyInput label="Currency" placeholder="0,00" initialValue={1234} onValueChange={noop} />
-      <Astro.ControlInput label="Amount" step={10} initialValue={100} onValueChange={noop} />
+      <Astro.CurrencyInput label="Currency" placeholder="0,00" defaultValue={1234} />
+      <Astro.ControlInput label="Amount" step={10} defaultValue={100} />
     </Section>
   );
 }
@@ -165,7 +175,7 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
               {icons.map(([name, Icon]) => (
                 <Icon key={name} id={name} />
               ))}
-              <Astro.HeartIcon id="gradient" gradient="milkyWay" size={48} />
+              <HeartIcon id="gradient" gradient="milkyWay" size={48} />
             </View>
           )}
         </Section>

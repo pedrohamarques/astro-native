@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 import { fn } from 'storybook/test';
 
+import HouseIcon from '../../../icons/HouseIcon';
 import Tabs from '../Tabs';
 
 const meta = {
@@ -8,11 +9,12 @@ const meta = {
   component: Tabs,
   args: {
     items: [
-      { label: 'First', value: 'first', icon: 'House' },
+      { label: 'First', value: 'first', icon: HouseIcon },
       { label: 'Second', value: 'second' },
       { label: 'Disabled', value: 'disabled', disabled: true },
     ],
-    onChange: fn(),
+    accessibilityLabel: 'Tabs',
+    onValueChange: fn(),
   },
   argTypes: { size: { control: 'select', options: ['very-small', 'small', 'medium', 'large'] } },
 } satisfies Meta<typeof Tabs>;

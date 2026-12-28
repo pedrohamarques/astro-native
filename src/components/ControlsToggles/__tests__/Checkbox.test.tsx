@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import Checkbox from '../Checkbox';
@@ -6,7 +7,7 @@ import { themes } from '@pedrohalmeida/astro-tokens/native';
 
 const { light } = themes;
 
-const onPress = jest.fn();
+const onValueChange = jest.fn();
 
 afterEach(() => {
   jest.clearAllMocks();
@@ -14,57 +15,57 @@ afterEach(() => {
 
 describe('Checkbox', () => {
   it('renders correctly with default props', async () => {
-    const { getByTestId, getByText } = await render(<Checkbox label="check this" onPress={onPress} />);
+    const { getByTestId, getByText } = await render(<Checkbox label="check this" onValueChange={onValueChange} />);
 
-    expect(getByTestId('Checkbox').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox').props.style)).toEqual(
       expect.objectContaining({ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' })
     );
-    expect(getByTestId('Checkbox.Box').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox.Box').props.style)).toEqual(
       expect.objectContaining({
         width: 16,
         height: 16,
         borderRadius: 2,
         borderWidth: 2,
-        marginRight: 8,
+        marginEnd: 8,
       })
     );
-    expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox.Box').props.style)).toEqual(
       expect.objectContaining({
         borderColor: light.border.strong,
         backgroundColor: light.background.default,
       })
     );
-    expect(getByText('check this').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('check this').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.primary,
       })
     );
   });
 
-  it('renders correctly when startChecked is true and changes to unchecked when pressed', async () => {
+  it('renders correctly when defaultValue is true and changes to unchecked when pressed', async () => {
     const { getByTestId, getByText, queryByTestId } = await render(
-      <Checkbox startChecked testID="Checkbox" label="check this" onPress={onPress} />
+      <Checkbox defaultValue testID="Checkbox" label="check this" onValueChange={onValueChange} />
     );
 
-    expect(getByTestId('Checkbox').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox').props.style)).toEqual(
       expect.objectContaining({ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' })
     );
-    expect(getByTestId('Checkbox.Box').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox.Box').props.style)).toEqual(
       expect.objectContaining({
         width: 16,
         height: 16,
         borderRadius: 2,
         borderWidth: 2,
-        marginRight: 8,
+        marginEnd: 8,
       })
     );
-    expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox.Box').props.style)).toEqual(
       expect.objectContaining({
         borderColor: light.action.background,
         backgroundColor: light.action.background,
       })
     );
-    expect(getByText('check this').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('check this').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.primary,
       })
@@ -73,10 +74,10 @@ describe('Checkbox', () => {
     expect(queryByTestId('Checkbox.Check')).not.toBeNull();
 
     await fireEvent.press(getByTestId('Checkbox'));
-    expect(onPress).toHaveBeenCalledWith(false, false);
+    expect(onValueChange).toHaveBeenLastCalledWith(false, expect.anything());
 
     expect(queryByTestId('Checkbox.Check')).toBeNull();
-    expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox.Box').props.style)).toEqual(
       expect.objectContaining({
         borderColor: light.border.strong,
         backgroundColor: light.background.default,
@@ -84,33 +85,33 @@ describe('Checkbox', () => {
     );
 
     await fireEvent.press(getByTestId('Checkbox'));
-    expect(onPress).toHaveBeenCalledWith(true, false);
+    expect(onValueChange).toHaveBeenLastCalledWith(true, expect.anything());
   });
 
   it('renders correctly when indeterminate is true and changes to indeterminate checked when pressed', async () => {
     const { getByTestId, getByText, queryByTestId } = await render(
-      <Checkbox indeterminate testID="Checkbox" label="check this" onPress={onPress} />
+      <Checkbox indeterminate testID="Checkbox" label="check this" onValueChange={onValueChange} />
     );
 
-    expect(getByTestId('Checkbox').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox').props.style)).toEqual(
       expect.objectContaining({ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' })
     );
-    expect(getByTestId('Checkbox.Box').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox.Box').props.style)).toEqual(
       expect.objectContaining({
         width: 16,
         height: 16,
         borderRadius: 2,
         borderWidth: 2,
-        marginRight: 8,
+        marginEnd: 8,
       })
     );
-    expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox.Box').props.style)).toEqual(
       expect.objectContaining({
         borderColor: light.border.strong,
         backgroundColor: light.background.default,
       })
     );
-    expect(getByText('check this').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('check this').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.primary,
       })
@@ -119,11 +120,11 @@ describe('Checkbox', () => {
     expect(queryByTestId('Checkbox.Indeterminate')).toBeNull();
 
     await fireEvent.press(getByTestId('Checkbox'));
-    expect(onPress).toHaveBeenCalledWith(true, true);
+    expect(onValueChange).toHaveBeenLastCalledWith(true, expect.anything());
 
     expect(queryByTestId('Checkbox.Check')).toBeNull();
     expect(queryByTestId('Checkbox.Indeterminate')).not.toBeNull();
-    expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox.Box').props.style)).toEqual(
       expect.objectContaining({
         borderColor: light.action.background,
         backgroundColor: light.action.background,
@@ -131,33 +132,33 @@ describe('Checkbox', () => {
     );
 
     await fireEvent.press(getByTestId('Checkbox'));
-    expect(onPress).toHaveBeenCalledWith(false, true);
+    expect(onValueChange).toHaveBeenLastCalledWith(false, expect.anything());
   });
 
   it('renders correctly when disabled is true and do nothing when pressed', async () => {
     const { getByTestId, getByText, queryByTestId } = await render(
-      <Checkbox disabled testID="Checkbox" label="check this" onPress={onPress} />
+      <Checkbox disabled testID="Checkbox" label="check this" onValueChange={onValueChange} />
     );
 
-    expect(getByTestId('Checkbox').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox').props.style)).toEqual(
       expect.objectContaining({ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' })
     );
-    expect(getByTestId('Checkbox.Box').props.style[0]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox.Box').props.style)).toEqual(
       expect.objectContaining({
         width: 16,
         height: 16,
         borderRadius: 2,
         borderWidth: 2,
-        marginRight: 8,
+        marginEnd: 8,
       })
     );
-    expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox.Box').props.style)).toEqual(
       expect.objectContaining({
         borderColor: light.border.disabled,
-        backgroundColor: light.background.default,
+        backgroundColor: light.background.disabled,
       })
     );
-    expect(getByText('check this').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('check this').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.disabled,
       })
@@ -166,14 +167,14 @@ describe('Checkbox', () => {
     expect(queryByTestId('Checkbox.Indeterminate')).toBeNull();
 
     await fireEvent.press(getByTestId('Checkbox'));
-    expect(onPress).toHaveBeenCalledTimes(0);
+    expect(onValueChange).toHaveBeenCalledTimes(0);
 
     expect(queryByTestId('Checkbox.Check')).toBeNull();
     expect(queryByTestId('Checkbox.Indeterminate')).toBeNull();
-    expect(getByTestId('Checkbox.Box').props.style[1]).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Checkbox.Box').props.style)).toEqual(
       expect.objectContaining({
         borderColor: light.border.disabled,
-        backgroundColor: light.background.default,
+        backgroundColor: light.background.disabled,
       })
     );
   });

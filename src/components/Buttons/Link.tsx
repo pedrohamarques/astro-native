@@ -1,33 +1,39 @@
-import React, { ReactElement } from 'react';
-import { TextProps } from 'react-native';
-import type { ColorValue } from 'react-native';
+import React, { ComponentRef, ReactElement, Ref } from 'react';
+import { Text } from 'react-native';
+import type { GestureResponderEvent, TextProps } from 'react-native';
 
 import { useTheme } from '../../theme';
+import { getWebKeyProps } from '../web';
 import type { ButtonIntent } from './types';
-import { getIntentColors, isValidTextComponent } from './utils';
+import { getIntentColors } from './utils';
 
-interface LinkProps extends TextProps {
-  children: ReactElement;
+interface LinkProps extends Omit<TextProps, 'children' | 'onPress'> {
+  ref?: Ref<ComponentRef<typeof Text>>;
+  /** The text of the link: a `Text` or one of the library's text components. */
+  children: ReactElement<TextProps>;
   /** Purpose of the link, which sets its color. Defaults to `"primary"`. */
   intent?: ButtonIntent;
   /** Link press callback */
-  onPress: () => void;
+  onPress: (event: GestureResponderEvent) => void;
 }
 
 /**
  * For inline links in paragraphs and informative texts. Regular links navigate to other pages or external content.
  */
-function Link({ children, onPress, intent = 'primary', ...props }: LinkProps) {
+function Link({ children, onPress, intent = 'primary', style, ...props }: LinkProps) {
   const theme = useTheme();
 
-  return isValidTextComponent(children)
-    ? React.cloneElement(children as ReactElement<TextProps & { color?: ColorValue }>, {
-        ...props,
-        color: getIntentColors(theme, intent).foreground,
-        onPress,
-        style: { textDecorationLine: 'underline' },
-      })
-    : null;
+  return React.cloneElement(children, {
+    ...props,
+    ...getWebKeyProps({ Enter: onPress }),
+    role: 'link',
+    onPress,
+    style: [
+      children.props.style,
+      { color: getIntentColors(theme, intent).foreground, textDecorationLine: 'underline' },
+      style,
+    ],
+  } as TextProps);
 }
 
 export default Link;

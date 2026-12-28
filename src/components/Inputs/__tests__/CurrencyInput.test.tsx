@@ -47,23 +47,21 @@ describe('CurrencyInput', () => {
     expect(onValueChange).toHaveBeenCalledWith(null, '');
   });
 
-  it('updates internal value when controlled', async () => {
+  it('shows the value it is given and reports what the user types', async () => {
     const { getByTestId, rerender } = await render(<CurrencyInput value={0} {...props} enableCents />);
 
     expect(getByTestId('CurrencyInput').props.value).toEqual('0,00');
 
     await fireEvent.changeText(getByTestId('CurrencyInput'), '123240');
-    expect(getByTestId('CurrencyInput').props.value).toEqual('1.232,40');
     expect(onValueChange).toHaveBeenCalledWith(1232.4, '1.232,40');
+    expect(getByTestId('CurrencyInput').props.value).toEqual('0,00');
 
+    onValueChange.mockClear();
     await rerender(<CurrencyInput value={1234.21} {...props} enableCents />);
-
     expect(getByTestId('CurrencyInput').props.value).toEqual('1.234,21');
-    expect(onValueChange).toHaveBeenCalledWith(1234.21, '1.234,21');
 
-    await rerender(<CurrencyInput value={undefined} {...props} enableCents />);
-
+    await rerender(<CurrencyInput value={null} {...props} enableCents />);
     expect(getByTestId('CurrencyInput').props.value).toEqual('');
-    expect(onValueChange).toHaveBeenCalledWith(null, '');
+    expect(onValueChange).not.toHaveBeenCalled();
   });
 });

@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { fireEvent, render, act } from '@testing-library/react-native';
 
 import Toggle from '../Toggle';
@@ -16,9 +17,9 @@ const onValueChange = jest.fn();
 
 describe('Toggle', () => {
   it('renders correctly with default props', async () => {
-    const { getByTestId } = await render(<Toggle onValueChange={onValueChange} />);
-    const toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
-    const bulletStyle = getByTestId('Toggle.Bullet').props.style;
+    const { getByTestId } = await render(<Toggle accessibilityLabel="Toggle" onValueChange={onValueChange} />);
+    const toggleStyle = StyleSheet.flatten(getByTestId('Toggle.Track').props.style);
+    const bulletStyle = StyleSheet.flatten(getByTestId('Toggle.Bullet').props.style);
 
     expect(toggleStyle).toEqual(
       expect.objectContaining({
@@ -43,9 +44,11 @@ describe('Toggle', () => {
   });
 
   it('renders correctly with value as true', async () => {
-    const { getByTestId } = await render(<Toggle startEnabled onValueChange={onValueChange} />);
-    const toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
-    const bulletStyle = getByTestId('Toggle.Bullet').props.style;
+    const { getByTestId } = await render(
+      <Toggle accessibilityLabel="Toggle" defaultValue onValueChange={onValueChange} />
+    );
+    const toggleStyle = StyleSheet.flatten(getByTestId('Toggle.Track').props.style);
+    const bulletStyle = StyleSheet.flatten(getByTestId('Toggle.Bullet').props.style);
 
     expect(toggleStyle).toEqual(
       expect.objectContaining({
@@ -70,22 +73,24 @@ describe('Toggle', () => {
   });
 
   it('renders correctly with disabled as true', async () => {
-    const { getByTestId } = await render(<Toggle disabled startEnabled onValueChange={onValueChange} />);
-    const toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
-    const bulletStyle = getByTestId('Toggle.Bullet').props.style;
+    const { getByTestId } = await render(
+      <Toggle accessibilityLabel="Toggle" disabled defaultValue onValueChange={onValueChange} />
+    );
+    const toggleStyle = StyleSheet.flatten(getByTestId('Toggle.Track').props.style);
+    const bulletStyle = StyleSheet.flatten(getByTestId('Toggle.Bullet').props.style);
 
     expect(toggleStyle).toEqual(
       expect.objectContaining({
         width: 50,
         height: 30,
         borderRadius: 28,
-        backgroundColor: light.background.disabled,
+        backgroundColor: light.text.disabled,
       })
     );
 
     expect(bulletStyle).toEqual(
       expect.objectContaining({
-        transform: [{ translateX: 1 }],
+        transform: [{ translateX: 21 }],
         backgroundColor: palette.white,
         position: 'absolute',
         borderRadius: 28,
@@ -100,9 +105,9 @@ describe('Toggle', () => {
   });
 
   it('changes from off to on when pressed', async () => {
-    const { getByTestId } = await render(<Toggle onValueChange={onValueChange} />);
-    let toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
-    let bulletStyle = getByTestId('Toggle.Bullet').props.style;
+    const { getByTestId } = await render(<Toggle accessibilityLabel="Toggle" onValueChange={onValueChange} />);
+    let toggleStyle = StyleSheet.flatten(getByTestId('Toggle.Track').props.style);
+    let bulletStyle = StyleSheet.flatten(getByTestId('Toggle.Bullet').props.style);
 
     expect(toggleStyle).toEqual(
       expect.objectContaining({
@@ -126,11 +131,11 @@ describe('Toggle', () => {
     );
 
     await fireEvent.press(getByTestId('Toggle'));
-    expect(onValueChange).toHaveBeenCalledWith(true);
+    expect(onValueChange).toHaveBeenLastCalledWith(true, expect.anything());
     await act(() => timeTravel(300));
 
-    toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
-    bulletStyle = getByTestId('Toggle.Bullet').props.style;
+    toggleStyle = StyleSheet.flatten(getByTestId('Toggle.Track').props.style);
+    bulletStyle = StyleSheet.flatten(getByTestId('Toggle.Bullet').props.style);
 
     expect(toggleStyle).toEqual(
       expect.objectContaining({
@@ -155,9 +160,11 @@ describe('Toggle', () => {
   });
 
   it('changes from on to off when pressed', async () => {
-    const { getByTestId } = await render(<Toggle onValueChange={onValueChange} startEnabled />);
-    let toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
-    let bulletStyle = getByTestId('Toggle.Bullet').props.style;
+    const { getByTestId } = await render(
+      <Toggle accessibilityLabel="Toggle" onValueChange={onValueChange} defaultValue />
+    );
+    let toggleStyle = StyleSheet.flatten(getByTestId('Toggle.Track').props.style);
+    let bulletStyle = StyleSheet.flatten(getByTestId('Toggle.Bullet').props.style);
 
     expect(toggleStyle).toEqual(
       expect.objectContaining({
@@ -181,11 +188,11 @@ describe('Toggle', () => {
     );
 
     await fireEvent.press(getByTestId('Toggle'));
-    expect(onValueChange).toHaveBeenCalledWith(false);
+    expect(onValueChange).toHaveBeenLastCalledWith(false, expect.anything());
     await act(() => timeTravel(300));
 
-    toggleStyle = Object.assign({}, ...getByTestId('Toggle').props.style);
-    bulletStyle = getByTestId('Toggle.Bullet').props.style;
+    toggleStyle = StyleSheet.flatten(getByTestId('Toggle.Track').props.style);
+    bulletStyle = StyleSheet.flatten(getByTestId('Toggle.Bullet').props.style);
 
     expect(toggleStyle).toEqual(
       expect.objectContaining({

@@ -24,6 +24,14 @@
       "types": "./dist/typescript/src/index.d.ts",
       "default": "./dist/module/index.js"
     },
+    "./icons": {
+      "types": "./dist/typescript/src/icons/index.d.ts",
+      "default": "./dist/module/icons/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/typescript/src/icons/*.d.ts",
+      "default": "./dist/module/icons/*.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -47,6 +55,7 @@
     "typecheck": "tsc && npm run example typecheck",
     "test": "cross-env TZ=UTC jest",
     "test:ci": "cross-env TZ=UTC jest --ci --coverage",
+    "icons": "node scripts/generate-icons.mjs",
     "build": "bob build",
     "prepack": "npm run build",
     "check:package": "npm run build && publint && attw --pack . --profile esm-only --exclude-entrypoints package.json",

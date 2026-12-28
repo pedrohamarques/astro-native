@@ -93,31 +93,23 @@ export function formatRawValueToCurrency({
   rawValue,
   enableCents,
 }: FormatRawValueToCurrencyParams) {
-  let integerDigits = '';
-  const signal = rawValue < 0 ? '-' : '';
-  const absoluteValue = Math.abs(rawValue);
-  const integerValue = String(absoluteValue - (absoluteValue - Math.floor(absoluteValue)));
-  const _decimalSeparator = enableCents ? decimalSeparator : '';
-  const decimalDigits = enableCents
-    ? String(Number(absoluteValue - Math.floor(absoluteValue)).toFixed(2))
-        .replace('0.', '')
-        .padEnd(2, '0')
-    : '';
+  // Work in whole cents, so that 0.999 carries into the integer part instead of becoming "0,1.00".
+  const units = enableCents ? Math.round(Math.abs(rawValue) * 100) : Math.floor(Math.abs(rawValue));
+  const integerDigits = String(enableCents ? Math.floor(units / 100) : units);
+  const integer = integerDigits.replace(/\B(?=(\d{3})+(?!\d))/g, () => milesimalSeparator);
+  const decimals = enableCents ? `${decimalSeparator}${String(units % 100).padStart(2, '0')}` : '';
+  const sign = rawValue < 0 && units > 0 ? '-' : '';
 
-  if (integerValue.length <= 3) {
-    return `${signal}${integerValue}${_decimalSeparator}${decimalDigits}`;
-  }
+  return `${sign}${integer}${decimals}`;
+}
 
-  for (let i = integerValue.length - 3; i > 0; i = i - 3) {
-    if (i <= 3) {
-      integerDigits = `${integerValue.substring(0, i)}${milesimalSeparator}${integerValue.substr(
-        i,
-        3
-      )}${integerDigits}`;
-    } else {
-      integerDigits = `${milesimalSeparator}${integerValue.substr(i, 3)}${integerDigits}`;
-    }
-  }
+/**
+ * Reads the number typed into a currency field. Returns `null` when it holds no digits.
+ */
+export function parseCurrencyText(text: string, enableCents: boolean) {
+  const digits = text.replace(/\D/g, '').slice(0, enableCents ? 13 : 11);
 
-  return `${signal}${integerDigits}${_decimalSeparator}${decimalDigits}`;
+  if (!digits) return null;
+
+  return enableCents ? Number(digits) / 100 : Number(digits);
 }

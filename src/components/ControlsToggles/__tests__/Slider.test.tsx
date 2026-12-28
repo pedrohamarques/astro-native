@@ -1,5 +1,5 @@
 import React from 'react';
-import { Platform } from 'react-native';
+import { StyleSheet, Platform } from 'react-native';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import Slider from '../Slider';
@@ -22,13 +22,13 @@ describe('Slider', () => {
     expect(getByTestId('Slider').props.minimumTrackTintColor).toEqual(light.control.trackActive);
     expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(light.control.track);
 
-    expect(getByText('1 ').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('1 ').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.primary,
         fontFamily: 'Poppins-SemiBold',
       })
     );
-    expect(getByText('Deadline').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('Deadline').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.primary,
         fontFamily: 'Poppins-Regular',
@@ -44,13 +44,13 @@ describe('Slider', () => {
     expect(getByTestId('Slider').props.minimumTrackTintColor).toEqual(light.control.trackActive);
     expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(light.control.track);
 
-    expect(getByText('1 days').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('1 days').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.primary,
         fontFamily: 'Poppins-SemiBold',
       })
     );
-    expect(getByText('Deadline').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('Deadline').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.primary,
         fontFamily: 'Poppins-Regular',
@@ -73,24 +73,24 @@ describe('Slider', () => {
     expect(getByTestId('Slider').props.minimumTrackTintColor).toEqual(light.control.trackActive);
     expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(light.control.trackActive);
 
-    expect(getByText('1 day').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('1 day').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.primary,
         fontFamily: 'Poppins-SemiBold',
       })
     );
-    expect(getByText('Deadline').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('Deadline').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.primary,
         fontFamily: 'Poppins-Regular',
       })
     );
 
-    expect(getByTestId('Slider.Container').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Slider.Container').props.style)).toEqual(
       expect.objectContaining({ flex: 1, flexDirection: 'column', justifyContent: 'center', width: '100%' })
     );
 
-    expect(getByTestId('Slider.LabelContainer').props.style).toEqual(
+    expect(StyleSheet.flatten(getByTestId('Slider.LabelContainer').props.style)).toEqual(
       expect.objectContaining({
         flexDirection: 'row-reverse',
         justifyContent: 'space-between',
@@ -117,13 +117,13 @@ describe('Slider', () => {
     expect(getByTestId('Slider').props.maximumTrackTintColor).toEqual(light.border.disabled);
     expect(getByTestId('Slider').props.disabled).toBe(true);
 
-    expect(getByText('1 day').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('1 day').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.disabled,
         fontFamily: 'Poppins-SemiBold',
       })
     );
-    expect(getByText('Deadline').props.style).toEqual(
+    expect(StyleSheet.flatten(getByText('Deadline').props.style)).toEqual(
       expect.objectContaining({
         color: light.text.disabled,
         fontFamily: 'Poppins-Regular',
@@ -152,7 +152,7 @@ describe('Slider', () => {
     expect(getByText('5 days')).toBeTruthy();
   });
 
-  it('changes value label on sliding complete and calls mockOnValueChange', async () => {
+  it('keeps the released value and reports only live changes to onValueChange', async () => {
     const { queryByText, getByTestId, getByText } = await render(
       <Slider
         testID="Slider"
@@ -167,7 +167,10 @@ describe('Slider', () => {
 
     expect(getByText('1 day')).toBeTruthy();
 
+    await fireEvent(getByTestId('Slider'), 'onChange', { nativeEvent: { value: 6 } });
     await fireEvent(getByTestId('Slider'), 'onSlidingComplete', 6);
+
+    expect(mockOnValueChange).toHaveBeenCalledTimes(1);
 
     expect(mockOnValueChange).toHaveBeenCalledWith(6);
 

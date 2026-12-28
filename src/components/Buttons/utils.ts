@@ -1,21 +1,6 @@
-import type { ComponentType } from 'react';
-import type { IconProps } from '../Icons/types';
-import { ReactElement } from 'react';
-
 import type { Theme } from '../../theme';
-import { ButtonIntent, ButtonSize } from './types';
-import * as icons from '../Icons';
+import type { ButtonIntent, ButtonSize, ButtonVariant } from './types';
 import { getFontSize } from '../sizes';
-import {
-  PrimaryTextLarge,
-  PrimaryTextMedium,
-  PrimaryTextSmall,
-  PrimaryTextVerySmall,
-  SecondaryTextLarge,
-  SecondaryTextMedium,
-  SecondaryTextSmall,
-  SecondaryTextVerySmall,
-} from '../Text';
 
 interface getPropertiesOptionsParam {
   noHorizontalPadding: boolean;
@@ -95,55 +80,31 @@ export function getIntentColors(theme: Theme, intent: ButtonIntent) {
   return intent === 'primary' ? theme.action : theme.action[intent];
 }
 
-/**
- * Colors of a button with a solid background
- */
-export function getSolidColors(theme: Theme, intent: ButtonIntent, disabled: boolean) {
-  if (disabled) {
-    return { backgroundColor: theme.background.disabled, textColor: theme.text.disabled };
-  }
-  const { background, text } = getIntentColors(theme, intent);
-  return { backgroundColor: background, textColor: text };
+interface ButtonColorOptions {
+  variant: ButtonVariant;
+  intent: ButtonIntent;
+  disabled: boolean;
+  pressed: boolean;
 }
 
 /**
- * Colors of an outline or ghost button
+ * Colors of a button, according to its variant and state
  */
-export function getForegroundColors(theme: Theme, intent: ButtonIntent, disabled: boolean) {
-  if (disabled) {
-    return { borderColor: theme.border.disabled, textColor: theme.text.disabled };
-  }
-  const { foreground } = getIntentColors(theme, intent);
-  return { borderColor: foreground, textColor: foreground };
-}
+export function getButtonColors(theme: Theme, { variant, intent, disabled, pressed }: ButtonColorOptions) {
+  const colors = getIntentColors(theme, intent);
 
-/**
- * Recovers Icon component based on iconName
- * @param _iconName Valid **IconID**
- */
-export function getIcon(_iconName: string): ComponentType<IconProps> {
-  const iconName = `${_iconName}Icon`;
+  if (variant === 'solid') {
+    const backgroundColor = disabled ? theme.background.disabled : colors.background;
 
-  if (Object.keys(icons).includes(iconName)) {
-    return (icons as unknown as { [key: string]: ComponentType<IconProps> })[iconName];
+    return { backgroundColor, borderColor: backgroundColor, textColor: disabled ? theme.text.disabled : colors.text };
   }
 
-  return () => null;
-}
+  const textColor = disabled
+    ? theme.text.disabled
+    : variant === 'link' && pressed
+      ? colors.backgroundPressed
+      : colors.foreground;
+  const borderColor = variant !== 'outline' ? 'transparent' : disabled ? theme.border.disabled : colors.foreground;
 
-/**
- * Checks if provided component is a Primary or Secondary text component
- * @param component The component to be checked
- */
-export function isValidTextComponent(component: ReactElement) {
-  return (
-    component.type === PrimaryTextVerySmall ||
-    component.type === PrimaryTextSmall ||
-    component.type === PrimaryTextMedium ||
-    component.type === PrimaryTextLarge ||
-    component.type === SecondaryTextVerySmall ||
-    component.type === SecondaryTextSmall ||
-    component.type === SecondaryTextMedium ||
-    component.type === SecondaryTextLarge
-  );
+  return { backgroundColor: 'transparent', borderColor, textColor };
 }
