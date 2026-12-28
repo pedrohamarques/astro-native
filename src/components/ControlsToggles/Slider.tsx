@@ -1,4 +1,4 @@
-import React, { ComponentProps, ComponentRef, Ref, useState } from 'react';
+import React, { ComponentProps, useState } from 'react';
 import { ImageURISource, Platform, StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import RNSlider from '@react-native-community/slider';
@@ -13,7 +13,8 @@ import { getWebFocusStyle, getWebKeyProps } from '../web';
 type Unit = string | { singular: string; plural: string };
 
 interface SliderProps extends Omit<RNSliderProps, 'value' | 'style' | 'ref' | 'onValueChange'> {
-  ref?: Ref<ComponentRef<typeof RNSlider>>;
+  // The slider's own type, which differs between React type versions.
+  ref?: ComponentProps<typeof RNSlider>['ref'];
   /** Style of the component's container */
   style?: StyleProp<ViewStyle>;
   /** Mininum range value */
