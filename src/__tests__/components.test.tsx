@@ -6,7 +6,7 @@ import Svg from 'react-native-svg';
 import { ControlInput, CurrencyInput, MaskedInput, TextAreaInput, TextInput } from '../components/Inputs';
 import { Checkbox, Radio, RadioGroup, Selection, Slider, Tabs, Toggle } from '../components/ControlsToggles';
 import { Button } from '../components/Buttons';
-import { PrimaryTextMedium, TitleSmall } from '../components/Text';
+import { Text as AstroText } from '../components/Text';
 import StarIcon from '../icons/StarIcon';
 import StarFilledIcon from '../icons/StarFilledIcon';
 import QuestionMarkIcon from '../icons/QuestionMarkIcon';
@@ -56,9 +56,9 @@ describe('refs and styles', () => {
         <Selection ref={refs.selection} style={added} items={[]} />
         <Tabs ref={refs.tabs} style={added} items={[]} />
         <Slider style={added} minimumValue={0} maximumValue={1} />
-        <PrimaryTextMedium ref={refs.text} testID="text" style={added}>
+        <AstroText ref={refs.text} testID="text" style={added}>
           Text
-        </PrimaryTextMedium>
+        </AstroText>
         <StarIcon ref={refs.icon} testID="icon" style={added} />
       </>
     );
@@ -207,7 +207,7 @@ describe('icons', () => {
 
 describe('text', () => {
   it('titles are headings', async () => {
-    const { getByRole } = await render(<TitleSmall>Settings</TitleSmall>);
+    const { getByRole } = await render(<AstroText variant="headingLarge">Settings</AstroText>);
 
     expect(getByRole('heading', { name: 'Settings' })).toBeTruthy();
   });
@@ -313,5 +313,40 @@ describe('web', () => {
 
     expect(style(getByRole('checkbox')).minHeight).toBe(48);
     expect(style(getByRole('button')).minHeight).toBe(48);
+  });
+});
+
+describe('spacing', () => {
+  it('no component adds space around itself', async () => {
+    const items = [{ label: 'One', value: 'one' }];
+    const { getByTestId } = await render(
+      <>
+        <Button testID="button">Go</Button>
+        <TextInput label="a" />
+        <TextAreaInput label="b" />
+        <MaskedInput label="c" placeholder="" />
+        <ControlInput label="d" step={1} />
+        <RadioGroup options={items} />
+        <Selection items={items} />
+        <Tabs items={items} />
+      </>
+    );
+    const roots = [
+      'button',
+      'TextInput',
+      'TextAreaInput',
+      'MaskedInput',
+      'ControlInput',
+      'RadioGroup',
+      'Selection',
+      'Tabs',
+    ];
+
+    for (const testID of roots) {
+      // A button's padding is inside its box.
+      const outer = testID === 'button' ? /^margin/ : /^(margin|padding)/;
+      const spacing = Object.keys(style(getByTestId(testID)) ?? {}).filter((key) => outer.test(key));
+      expect([testID, spacing]).toEqual([testID, []]);
+    }
   });
 });

@@ -1,7 +1,7 @@
 import React, { ComponentRef, useId, useImperativeHandle, useRef, useState } from 'react';
 import { Platform, TextInput, View, Pressable, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
-import { textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { borders, radius, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import useControllableState from '../../hooks/useControllableState';
 import { getFontSize } from '../sizes';
@@ -63,7 +63,7 @@ function ControlInput({
   touched = false,
   validated = false,
   disabled = false,
-  large = false,
+  size = 'medium',
   label,
   onValueChange,
   testID = 'ControlInput.Input',
@@ -82,7 +82,8 @@ function ControlInput({
   const [draft, setDraft] = useState<number | null>(null);
 
   const hasError = touched && Boolean(error) && !disabled;
-  const baseSize = getFontSize(large ? 'large' : 'medium');
+  const large = size === 'large';
+  const baseSize = getFontSize(size);
   const iconSize = baseSize * 2;
   const mainColor = getInputBorderColor(theme, { disabled, hasError, validated, hasFocus });
 
@@ -138,7 +139,7 @@ function ControlInput({
   ];
 
   return (
-    <View testID="ControlInput" style={[styles.wrapper, style]}>
+    <View testID="ControlInput" style={style}>
       <View>
         <Pressable
           testID="ControlInput.Container"
@@ -210,12 +211,11 @@ function ControlInput({
 }
 
 const styles = StyleSheet.create({
-  wrapper: { paddingBottom: 22 },
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderRadius: 8,
+    borderWidth: borders[1],
+    borderRadius: radius[8],
   },
   input: {
     flex: 1,
@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     marginEnd: 96,
     minWidth: 0,
     fontFamily: textStyles.bodyMedium.fontFamily,
-    paddingBottom: 8,
+    paddingBottom: sizes[8],
     paddingTop: 28,
   },
   controls: {
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     top: 0,
     bottom: 0,
-    end: 16,
+    end: sizes[16],
   },
   control: { alignItems: 'center', justifyContent: 'center' },
 });

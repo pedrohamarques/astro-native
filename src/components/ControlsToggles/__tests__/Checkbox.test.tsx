@@ -24,7 +24,7 @@ describe('Checkbox', () => {
       expect.objectContaining({
         width: 16,
         height: 16,
-        borderRadius: 2,
+        borderRadius: 4,
         borderWidth: 2,
         marginEnd: 8,
       })
@@ -54,7 +54,7 @@ describe('Checkbox', () => {
       expect.objectContaining({
         width: 16,
         height: 16,
-        borderRadius: 2,
+        borderRadius: 4,
         borderWidth: 2,
         marginEnd: 8,
       })
@@ -100,7 +100,7 @@ describe('Checkbox', () => {
       expect.objectContaining({
         width: 16,
         height: 16,
-        borderRadius: 2,
+        borderRadius: 4,
         borderWidth: 2,
         marginEnd: 8,
       })
@@ -147,7 +147,7 @@ describe('Checkbox', () => {
       expect.objectContaining({
         width: 16,
         height: 16,
-        borderRadius: 2,
+        borderRadius: 4,
         borderWidth: 2,
         marginEnd: 8,
       })

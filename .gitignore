@@ -106,3 +106,9 @@ example/expo-env.d.ts
 
 # Storybook
 storybook-static/
+
+# Playwright. Only the Linux screenshots, which CI compares against, are committed.
+playwright-report/
+test-results/
+visual/__screenshots__/win32/
+visual/__screenshots__/darwin/

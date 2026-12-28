@@ -5,7 +5,15 @@ const globals = require('globals');
 const tseslint = require('typescript-eslint');
 
 module.exports = defineConfig(
-  globalIgnores(['dist/', 'coverage/', 'storybook-static/', 'example/.expo/', 'example/dist/']),
+  globalIgnores([
+    'dist/',
+    'playwright-report/',
+    'test-results/',
+    'coverage/',
+    'storybook-static/',
+    'example/.expo/',
+    'example/dist/',
+  ]),
   js.configs.recommended,
   tseslint.configs.recommended,
   prettier,
@@ -15,6 +23,8 @@ module.exports = defineConfig(
     languageOptions: { sourceType: 'commonjs', globals: globals.node },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
+  // Functions passed to the page run in the browser.
+  { files: ['visual/**/*.mjs'], languageOptions: { globals: globals.browser } },
   // Metro loads assets through require().
   { files: ['example/App.tsx'], rules: { '@typescript-eslint/no-require-imports': 'off' } }
 );

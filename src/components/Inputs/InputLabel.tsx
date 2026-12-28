@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useMemo } from 'react';
 import { Animated, Platform, StyleSheet, Text } from 'react-native';
 
 import useDidMount from '../../hooks/useDidMount';
-import { durations, textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { durations, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 import { getInputLabelColor, getInputLabelFontSize, getLabelPosition, getInputBackgroundColor } from './utils';
 import { useTheme } from '../../theme';
 
@@ -34,6 +34,7 @@ function InputLabel({
   const expandLabel = !disableAnimation && !hasFocus && isEmpty;
   const labelAnim = useRef(new Animated.Value(getLabelPosition({ expandLabel, large }))).current;
 
+  // Not the library's `Text`: the label grows and shrinks, so it cannot take the line height of a variant.
   const computedTextStyles = {
     fontSize: getInputLabelFontSize({ expandLabel, large, baseSize }),
     color: getInputLabelColor(theme, { disabled, hasError, validated, hasFocus }),
@@ -78,8 +79,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     overflow: 'hidden',
     start: 0,
-    paddingTop: 8,
-    paddingBottom: 4,
+    paddingTop: sizes[8],
+    paddingBottom: sizes[4],
   },
   label: {
     fontFamily: textStyles.captionStrong.fontFamily,

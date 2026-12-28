@@ -1,11 +1,11 @@
 import React from 'react';
-import { StyleSheet, Text, TextProps } from 'react-native';
 import type { ColorValue } from 'react-native';
 
 import { ButtonSize } from './types';
-import { getTextStyle } from '../sizes';
+import Text from '../Text/Text';
+import { getTextVariant } from '../sizes';
 
-interface BaseButtonTextProps extends TextProps {
+interface BaseButtonTextProps {
   size?: ButtonSize;
   color: ColorValue;
   strong?: boolean;
@@ -13,14 +13,12 @@ interface BaseButtonTextProps extends TextProps {
 }
 
 function BaseButtonText({ size = 'medium', color, strong = true, children }: BaseButtonTextProps) {
-  return <Text style={[styles.text, { ...getTextStyle(size, { strong }), color }]}>{children}</Text>;
+  return (
+    // The large size uses a heading style, but a button label is not a heading.
+    <Text role="none" variant={getTextVariant(size, { strong })} color={color} align="center">
+      {children}
+    </Text>
+  );
 }
-
-const styles = StyleSheet.create({
-  text: {
-    textAlign: 'center',
-    alignItems: 'center',
-  },
-});
 
 export default BaseButtonText;

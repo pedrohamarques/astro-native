@@ -10,7 +10,7 @@ export * from './theme';
 
 // Text
 export * from './components/Text';
-export type { PrimaryTextProps, SecondaryTextProps } from './components/Text';
+export type { TextProps, TextVariant } from './components/Text';
 
 // Buttons
 export * from './components/Buttons';
@@ -32,4 +32,10 @@ export type {
 
 // Inputs
 export * from './components/Inputs';
-export type { TextInputProps, MaskedInputProps, CurrencyInputProps, ControlInputProps } from './components/Inputs';
+export type {
+  InputSize,
+  TextInputProps,
+  MaskedInputProps,
+  CurrencyInputProps,
+  ControlInputProps,
+} from './components/Inputs';

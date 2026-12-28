@@ -1,4 +1,4 @@
-import { getButtonPadding, getIconSize, getBorderRadius, getIntentColors, getButtonColors } from '../utils';
+import { getButtonPadding, getIconSize, getIntentColors, getButtonColors } from '../utils';
 import { themes } from '@pedrohalmeida/astro-tokens/native';
 
 const { light } = themes;
@@ -10,8 +10,8 @@ describe('Button/utils', () => {
       hasIcon: false,
     };
     expect(getButtonPadding('very-small', options)).toEqual({ paddingVertical: 4, paddingHorizontal: 20 });
-    expect(getButtonPadding('small', options)).toEqual({ paddingVertical: 8, paddingHorizontal: 26 });
-    expect(getButtonPadding('medium', options)).toEqual({ paddingVertical: 8, paddingHorizontal: 46 });
+    expect(getButtonPadding('small', options)).toEqual({ paddingVertical: 8, paddingHorizontal: 24 });
+    expect(getButtonPadding('medium', options)).toEqual({ paddingVertical: 8, paddingHorizontal: 48 });
     expect(getButtonPadding('large', options)).toEqual({ paddingVertical: 8, paddingHorizontal: 64 });
 
     options = {
@@ -27,9 +27,9 @@ describe('Button/utils', () => {
       noHorizontalPadding: false,
       hasIcon: true,
     };
-    expect(getButtonPadding('very-small', options)).toEqual({ paddingVertical: 4, paddingHorizontal: 10 });
-    expect(getButtonPadding('small', options)).toEqual({ paddingVertical: 8, paddingHorizontal: 13 });
-    expect(getButtonPadding('medium', options)).toEqual({ paddingVertical: 8, paddingHorizontal: 23 });
+    expect(getButtonPadding('very-small', options)).toEqual({ paddingVertical: 4, paddingHorizontal: 12 });
+    expect(getButtonPadding('small', options)).toEqual({ paddingVertical: 8, paddingHorizontal: 12 });
+    expect(getButtonPadding('medium', options)).toEqual({ paddingVertical: 8, paddingHorizontal: 24 });
     expect(getButtonPadding('large', options)).toEqual({ paddingVertical: 8, paddingHorizontal: 32 });
   });
 
@@ -38,35 +38,6 @@ describe('Button/utils', () => {
     expect(getIconSize('small')).toEqual({ width: 28, height: 28 });
     expect(getIconSize('medium')).toEqual({ width: 32, height: 32 });
     expect(getIconSize('large')).toEqual({ width: 48, height: 48 });
-  });
-
-  it('getBorderRadius', async () => {
-    let options = {
-      noHorizontalPadding: false,
-      hasIcon: false,
-    };
-    expect(getBorderRadius('very-small', options)).toBe(16);
-    expect(getBorderRadius('small', options)).toBe(22);
-    expect(getBorderRadius('medium', options)).toBe(24);
-    expect(getBorderRadius('large', options)).toBe(32);
-
-    options = {
-      noHorizontalPadding: true,
-      hasIcon: false,
-    };
-    expect(getBorderRadius('very-small', options)).toBe(28);
-    expect(getBorderRadius('small', options)).toBe(36);
-    expect(getBorderRadius('medium', options)).toBe(40);
-    expect(getBorderRadius('large', options)).toBe(56);
-
-    options = {
-      noHorizontalPadding: false,
-      hasIcon: true,
-    };
-    expect(getBorderRadius('very-small', options)).toBe(16);
-    expect(getBorderRadius('small', options)).toBe(22);
-    expect(getBorderRadius('medium', options)).toBe(24);
-    expect(getBorderRadius('large', options)).toBe(32);
   });
 
   it('getIntentColors', async () => {

@@ -25,7 +25,7 @@ describe('Toggle', () => {
       expect.objectContaining({
         width: 50,
         height: 30,
-        borderRadius: 28,
+        borderRadius: 512,
         backgroundColor: light.control.track,
       })
     );
@@ -35,7 +35,7 @@ describe('Toggle', () => {
         transform: [{ translateX: 1 }],
         backgroundColor: palette.white,
         position: 'absolute',
-        borderRadius: 28,
+        borderRadius: 512,
         height: 28,
         width: 28,
         top: 1,
@@ -54,7 +54,7 @@ describe('Toggle', () => {
       expect.objectContaining({
         width: 50,
         height: 30,
-        borderRadius: 28,
+        borderRadius: 512,
         backgroundColor: light.control.trackActive,
       })
     );
@@ -64,7 +64,7 @@ describe('Toggle', () => {
         transform: [{ translateX: 21 }],
         backgroundColor: palette.white,
         position: 'absolute',
-        borderRadius: 28,
+        borderRadius: 512,
         height: 28,
         width: 28,
         top: 1,
@@ -83,7 +83,7 @@ describe('Toggle', () => {
       expect.objectContaining({
         width: 50,
         height: 30,
-        borderRadius: 28,
+        borderRadius: 512,
         backgroundColor: light.text.disabled,
       })
     );
@@ -93,7 +93,7 @@ describe('Toggle', () => {
         transform: [{ translateX: 21 }],
         backgroundColor: palette.white,
         position: 'absolute',
-        borderRadius: 28,
+        borderRadius: 512,
         height: 28,
         width: 28,
         top: 1,
@@ -113,7 +113,7 @@ describe('Toggle', () => {
       expect.objectContaining({
         width: 50,
         height: 30,
-        borderRadius: 28,
+        borderRadius: 512,
         backgroundColor: light.control.track,
       })
     );
@@ -123,7 +123,7 @@ describe('Toggle', () => {
         transform: [{ translateX: 1 }],
         backgroundColor: palette.white,
         position: 'absolute',
-        borderRadius: 28,
+        borderRadius: 512,
         height: 28,
         width: 28,
         top: 1,
@@ -141,7 +141,7 @@ describe('Toggle', () => {
       expect.objectContaining({
         width: 50,
         height: 30,
-        borderRadius: 28,
+        borderRadius: 512,
         backgroundColor: light.control.trackActive,
       })
     );
@@ -151,7 +151,7 @@ describe('Toggle', () => {
         transform: [{ translateX: 21 }],
         backgroundColor: palette.white,
         position: 'absolute',
-        borderRadius: 28,
+        borderRadius: 512,
         height: 28,
         width: 28,
         top: 1,
@@ -170,7 +170,7 @@ describe('Toggle', () => {
       expect.objectContaining({
         width: 50,
         height: 30,
-        borderRadius: 28,
+        borderRadius: 512,
         backgroundColor: light.control.trackActive,
       })
     );
@@ -180,7 +180,7 @@ describe('Toggle', () => {
         transform: [{ translateX: 21 }],
         backgroundColor: palette.white,
         position: 'absolute',
-        borderRadius: 28,
+        borderRadius: 512,
         height: 28,
         width: 28,
         top: 1,
@@ -198,7 +198,7 @@ describe('Toggle', () => {
       expect.objectContaining({
         width: 50,
         height: 30,
-        borderRadius: 28,
+        borderRadius: 512,
         backgroundColor: light.control.track,
       })
     );
@@ -208,7 +208,7 @@ describe('Toggle', () => {
         transform: [{ translateX: 1 }],
         backgroundColor: palette.white,
         position: 'absolute',
-        borderRadius: 28,
+        borderRadius: 512,
         height: 28,
         width: 28,
         top: 1,

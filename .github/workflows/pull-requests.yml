@@ -57,3 +57,26 @@ jobs:
       - run: rm package-lock.json && npm install --no-audit --no-fund
       - run: npx tsc
       - run: npm run test:ci
+
+  visual:
+    name: Visual regression
+    runs-on: ubuntu-latest
+    # The tag must match the `@playwright/test` version in package.json.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    env:
+      HUSKY: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:visual
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: visual-differences
+          path: |
+            playwright-report
+            test-results

@@ -4,13 +4,13 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { themes } from '@pedrohalmeida/astro-tokens/native';
 
 import Link from '../Link';
-import { PrimaryTextMedium } from '../../Text';
+import { Text as AstroText } from '../../Text';
 
 const { light } = themes;
 
 describe('Link', () => {
   it.each([
-    ['a library text', PrimaryTextMedium],
+    ['a library text', AstroText],
     ['a plain Text', Text],
   ])('underlines and colors %s', async (_, Component) => {
     const onPress = jest.fn();

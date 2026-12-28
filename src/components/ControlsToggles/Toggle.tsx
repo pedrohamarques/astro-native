@@ -1,7 +1,7 @@
 import React, { ComponentRef, Ref, useEffect, useRef, useState } from 'react';
 import { Animated, I18nManager, Platform, Pressable, StyleSheet, View } from 'react-native';
 import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
-import { durations } from '@pedrohalmeida/astro-tokens/native';
+import { durations, radius } from '@pedrohalmeida/astro-tokens/native';
 
 import useControllableState from '../../hooks/useControllableState';
 import { useTheme } from '../../theme';
@@ -105,11 +105,11 @@ function Toggle({
 
 const styles = StyleSheet.create({
   target: { alignSelf: 'flex-start', justifyContent: 'center' },
-  track: { width: 50, height: 30, borderRadius: 28 },
+  track: { width: 50, height: 30, borderRadius: radius.full },
   bullet: {
     width: 28,
     height: 28,
-    borderRadius: 28,
+    borderRadius: radius.full,
     position: 'absolute',
     top: 1,
     start: 0,

@@ -6,6 +6,7 @@ import EyeOpenIcon from '../../icons/EyeOpenIcon';
 import { getInputBorderColor } from './utils';
 import { useTheme } from '../../theme';
 import { getWebTargetStyle } from '../web';
+import { sizes } from '@pedrohalmeida/astro-tokens/native';
 
 interface InputEyeToggleProps {
   hasError?: boolean;
@@ -39,7 +40,7 @@ function InputEyeToggle({
         aria-label={accessibilityLabel}
         onPress={onPress}
         hitSlop={10}
-        style={[styles.iconView, getWebTargetStyle(), { top: large ? 16 : 12 }]}
+        style={[styles.iconView, getWebTargetStyle(), { top: large ? sizes[16] : sizes[12] }]}
       >
         <EyeOpenIcon {...iconProps} />
       </Pressable>
@@ -53,7 +54,7 @@ function InputEyeToggle({
       aria-label={accessibilityLabel}
       onPress={onPress}
       hitSlop={10}
-      style={[styles.iconView, getWebTargetStyle(), { top: large ? 16 : 12 }]}
+      style={[styles.iconView, getWebTargetStyle(), { top: large ? sizes[16] : sizes[12] }]}
     >
       <EyeClosedIcon {...iconProps} />
     </Pressable>
@@ -63,7 +64,7 @@ function InputEyeToggle({
 const styles = StyleSheet.create({
   iconView: {
     position: 'absolute',
-    end: 16,
+    end: sizes[16],
     alignItems: 'center',
     backgroundColor: 'transparent',
   },

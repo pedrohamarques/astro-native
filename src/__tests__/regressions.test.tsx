@@ -5,7 +5,7 @@ import { act, fireEvent, render } from '@testing-library/react-native';
 import { ControlInput, CurrencyInput, TextAreaInput, TextInput } from '../components/Inputs';
 import { Checkbox, Radio, Selection, Slider, Tabs, Toggle } from '../components/ControlsToggles';
 import { Button, IconButton, Link } from '../components/Buttons';
-import { PrimaryTextMedium } from '../components/Text';
+import { Text as AstroText } from '../components/Text';
 import TrashIcon from '../icons/TrashIcon';
 import { formatRawValueToCurrency } from '../components/Inputs/utils';
 
@@ -170,9 +170,7 @@ describe('controls', () => {
 
 describe('text, buttons and icons', () => {
   it('Text merges an array style', async () => {
-    const { getByText } = await render(
-      <PrimaryTextMedium style={[{ marginTop: 4 }, { marginBottom: 2 }]}>Hi</PrimaryTextMedium>
-    );
+    const { getByText } = await render(<AstroText style={[{ marginTop: 4 }, { marginBottom: 2 }]}>Hi</AstroText>);
 
     expect(StyleSheet.flatten(getByText('Hi').props.style)).toMatchObject({ marginTop: 4, marginBottom: 2 });
   });

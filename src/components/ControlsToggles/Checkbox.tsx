@@ -3,9 +3,10 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { ColorValue, GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
 import useControllableState from '../../hooks/useControllableState';
-import { SecondaryTextMedium } from '../Text';
+import Text from '../Text/Text';
 import { useTheme } from '../../theme';
 import { getWebFocusStyle, getWebKeyProps, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
+import { borders, radius, sizes } from '@pedrohalmeida/astro-tokens/native';
 
 interface CheckboxProps {
   ref?: Ref<ComponentRef<typeof View>>;
@@ -85,14 +86,14 @@ function Checkbox({
       <View testID="Checkbox.Box" style={[styles.box, { borderColor, backgroundColor }]}>
         {checked && <Mark color={markColor} />}
       </View>
-      <SecondaryTextMedium color={disabled ? theme.text.disabled : theme.text.primary}>{label}</SecondaryTextMedium>
+      <Text color={disabled ? theme.text.disabled : theme.text.primary}>{label}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   wrapper: { flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' },
-  box: { width: 16, height: 16, borderRadius: 2, borderWidth: 2, marginEnd: 8 },
+  box: { width: 16, height: 16, borderRadius: radius[4], borderWidth: borders[2], marginEnd: sizes[8] },
   check: {
     borderBottomWidth: 2,
     borderLeftWidth: 2,

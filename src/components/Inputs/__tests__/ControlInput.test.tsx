@@ -30,12 +30,6 @@ describe('ControlInput', () => {
 
     await fireEvent(getByTestId('ControlInput.Input'), 'blur');
 
-    expect(StyleSheet.flatten(getByTestId('ControlInput').props.style)).toEqual(
-      expect.objectContaining({
-        paddingBottom: 22,
-      })
-    );
-
     expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({
         flexDirection: 'row',
@@ -76,12 +70,6 @@ describe('ControlInput', () => {
 
     await fireEvent(getByTestId('ControlInput.Input'), 'focus');
 
-    expect(StyleSheet.flatten(getByTestId('ControlInput').props.style)).toEqual(
-      expect.objectContaining({
-        paddingBottom: 22,
-      })
-    );
-
     expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({
         flexDirection: 'row',
@@ -118,13 +106,7 @@ describe('ControlInput', () => {
   });
 
   it('renders correctly when large is true', async () => {
-    const { getByTestId } = await render(<ControlInput {...props} large />);
-
-    expect(StyleSheet.flatten(getByTestId('ControlInput').props.style)).toEqual(
-      expect.objectContaining({
-        paddingBottom: 22,
-      })
-    );
+    const { getByTestId } = await render(<ControlInput {...props} size="large" />);
 
     expect(StyleSheet.flatten(getByTestId('ControlInput.Container').props.style)).toEqual(
       expect.objectContaining({

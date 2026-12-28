@@ -3,7 +3,7 @@ import { Platform, TextInput as RNTextInput, Pressable, StyleSheet, View } from 
 import type { TextInputProps as RNTextInputProps } from 'react-native';
 
 import { getFontSize } from '../sizes';
-import { textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { borders, radius, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 import InputLabel from './InputLabel';
 import type { BaseInputProps } from './types';
 import InputStatusIcon from './InputStatusIcon';
@@ -32,7 +32,7 @@ function MaskedInput({
   validated = false,
   disabled = false,
   touched = false,
-  large = false,
+  size = 'medium',
   blockCursor = false,
   onBlur,
   onFocus,
@@ -51,7 +51,8 @@ function MaskedInput({
   const hasError = touched && Boolean(error) && !disabled;
   const isValidated = !hasError && !disabled && validated;
 
-  const baseSize = getFontSize(large ? 'large' : 'medium');
+  const large = size === 'large';
+  const baseSize = getFontSize(size);
 
   const computedContainerStyles = {
     backgroundColor: getInputBackgroundColor(theme, { disabled }),
@@ -61,7 +62,7 @@ function MaskedInput({
     paddingStart: baseSize,
     fontSize: baseSize,
     color: theme.text.primary,
-    paddingEnd: hasError || isValidated ? 56 : baseSize,
+    paddingEnd: hasError || isValidated ? sizes[56] : baseSize,
   };
 
   const handleInputFocus: NonNullable<RNTextInputProps['onFocus']> = (event) => {
@@ -75,7 +76,7 @@ function MaskedInput({
   };
 
   return (
-    <View testID="MaskedInput" style={[styles.wrapper, style]}>
+    <View testID="MaskedInput" style={style}>
       <Pressable
         testID="MaskedInput.Container"
         // The input is the accessible element. This only widens the area that focuses it.
@@ -119,14 +120,13 @@ function MaskedInput({
 }
 
 const styles = StyleSheet.create({
-  wrapper: { paddingBottom: 12 },
   container: {
-    borderWidth: 1,
-    borderRadius: 8,
+    borderWidth: borders[1],
+    borderRadius: radius[8],
   },
   input: {
     fontFamily: textStyles.bodyMedium.fontFamily,
-    paddingBottom: 8,
+    paddingBottom: sizes[8],
     paddingTop: 28,
   },
 });

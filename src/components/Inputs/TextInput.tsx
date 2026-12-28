@@ -1,7 +1,7 @@
 import React, { ComponentRef, useId, useImperativeHandle, useRef, useState } from 'react';
 import { Platform, TextInput as RNTextInput, StyleSheet, View } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
-import { textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { borders, radius, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import { getInputBackgroundColor, getInputBorderColor } from './utils';
 import type { BaseInputProps } from './types';
@@ -36,7 +36,7 @@ function TextInput({
   validated = false,
   disabled = false,
   touched = false,
-  large = false,
+  size = 'medium',
   value,
   defaultValue,
   onBlur,
@@ -59,7 +59,8 @@ function TextInput({
   const hasError = touched && Boolean(error) && !disabled;
   const isValidated = !hasError && !disabled && validated;
 
-  const baseSize = getFontSize(large ? 'large' : 'medium');
+  const large = size === 'large';
+  const baseSize = getFontSize(size);
 
   const computedContainerStyles = {
     backgroundColor: getInputBackgroundColor(theme, { disabled }),
@@ -69,7 +70,7 @@ function TextInput({
     paddingStart: baseSize,
     fontSize: baseSize,
     color: theme.text.primary,
-    paddingEnd: password || hasError || isValidated ? 56 : baseSize,
+    paddingEnd: password || hasError || isValidated ? sizes[56] : baseSize,
   };
 
   const handleInputFocus: NonNullable<RNTextInputProps['onFocus']> = (event) => {
@@ -88,7 +89,7 @@ function TextInput({
   }
 
   return (
-    <View testID="TextInput" style={[styles.wrapper, style]}>
+    <View testID="TextInput" style={style}>
       <View>
         <View testID="TextInput.Container" style={[styles.container, computedContainerStyles]}>
           <InputLabel
@@ -138,16 +139,15 @@ function TextInput({
 }
 
 const styles = StyleSheet.create({
-  wrapper: { paddingBottom: 12 },
   container: {
-    borderWidth: 1,
-    borderRadius: 8,
+    borderWidth: borders[1],
+    borderRadius: radius[8],
     paddingTop: 0,
     paddingBottom: 0,
   },
   input: {
     fontFamily: textStyles.bodyMedium.fontFamily,
-    paddingBottom: 8,
+    paddingBottom: sizes[8],
     paddingTop: 28,
     flexGrow: 1,
     margin: 0,

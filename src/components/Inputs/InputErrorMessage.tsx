@@ -1,7 +1,9 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 
-import { textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { sizes } from '@pedrohalmeida/astro-tokens/native';
+
+import Text from '../Text/Text';
 import { useTheme } from '../../theme';
 
 interface InputErrorMessageProps {
@@ -14,26 +16,26 @@ function InputErrorMessage({ id, error, hasError }: InputErrorMessageProps) {
   const theme = useTheme();
 
   return (
+    // Stays mounted without an error, so that screen readers announce the one that appears in it. It takes no
+    // space until then.
     <View
       testID="InputErrorMessage"
       aria-hidden={!hasError}
       aria-live="polite"
-      style={[styles.errorContainer, { opacity: hasError ? 1 : 0 }]}
+      style={hasError && styles.errorContainer}
     >
-      <Text nativeID={id} style={[styles.error, { color: theme.feedback.danger.text }]}>
-        {error}
-      </Text>
+      {hasError && (
+        <Text nativeID={id} variant="caption" color={theme.feedback.danger.text}>
+          {error}
+        </Text>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  errorContainer: {
-    margin: 5,
-  },
-  error: {
-    ...textStyles.caption,
-  },
+  // Separates the message from the input. There is none below it.
+  errorContainer: { paddingTop: sizes[4], paddingHorizontal: sizes[4] },
 });
 
 export default InputErrorMessage;
