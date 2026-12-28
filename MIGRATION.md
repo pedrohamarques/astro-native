@@ -71,6 +71,22 @@ To keep the spacing of 0.2.0 on one component, pass it as `style`:
 `ControlInput` also no longer keeps room for its error message, so what follows it moves down when an
 error appears, as it does after the other inputs.
 
+## Icons
+
+`AppleIcon`, `GoogleIcon` and `PlayStoreIcon` are removed, because they are trademarks of other companies. Use the
+official assets of their owners instead.
+
+176 icons are added. These 33 have a new drawing, with a heavier line, so check
+the places that use them:
+
+`Airplane`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `ArrowUp`, `Award`, `Bank`, `Cake`, `Calendar`,
+`CalendarCheck`, `Camera`, `Car`, `Clock`, `Copy`, `Cup`, `Document`, `Download`, `Education`, `FaceId`, `Flag`,
+`Gift`, `Heart`, `Key`, `Laptop`, `Link`, `Locker`, `Logout`, `Menu`, `MoneyBag`, `Share`, `Star`, `StarFilled`
+and `Tax` (each followed by `Icon` in the import).
+
+`Airplane`, `Cake`, `Calendar` and `Education` are now drawn with strokes, so `color` sets their `stroke` and their
+`fill` is `none`.
+
 ## Component props
 
 - **Inputs.** `large` is replaced by `size`, as on buttons, `Tabs` and `Selection`. Change `large` to

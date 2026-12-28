@@ -10,6 +10,7 @@ import { Text as AstroText } from '../components/Text';
 import StarIcon from '../icons/StarIcon';
 import StarFilledIcon from '../icons/StarFilledIcon';
 import QuestionMarkIcon from '../icons/QuestionMarkIcon';
+import ChartLineUpIcon from '../icons/ChartLineUpIcon';
 
 const style = (node: { props: Record<string, unknown> }) =>
   StyleSheet.flatten(node.props.style as object) as Record<string, unknown>;
@@ -159,6 +160,25 @@ describe('controlled components', () => {
 });
 
 describe('icons', () => {
+  const paths = (json: unknown) => JSON.stringify(json);
+
+  it('colors the line of a stroked icon, not its inside', async () => {
+    const { toJSON } = await render(<ChartLineUpIcon color="#ff0000" />);
+    const { toJSON: filled } = await render(<StarIcon color="#ff0000" />);
+
+    expect(paths(toJSON())).toContain('"fill":null');
+    expect(paths(toJSON())).toMatch(/"stroke":\{/);
+    expect(paths(filled())).not.toMatch(/"stroke":\{/);
+  });
+
+  it('spans the gradient over a whole stroked icon, so that straight lines show it', async () => {
+    const { toJSON } = await render(<ChartLineUpIcon gradient="milkyWay" />);
+    const { toJSON: filled } = await render(<StarIcon gradient="milkyWay" />);
+
+    expect(paths(toJSON())).toContain('"gradientUnits":1');
+    expect(paths(filled())).toContain('"gradientUnits":0');
+  });
+
   it('are passed as components to the components that show them', async () => {
     const items = [
       { label: 'A', value: 'a', icon: StarIcon },

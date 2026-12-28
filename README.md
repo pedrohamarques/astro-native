@@ -92,7 +92,7 @@ The library names some controls itself, in English. Override these names to tran
 
 ## Icons
 
-Icons have their own entry point, so that the root import does not bring all 100 of them. Metro does
+Icons have their own entry point, so that the root import does not bring all 273 of them. Metro does
 not remove unused exports by default, so import each icon from its own module to bundle only the ones
 you use:
 
