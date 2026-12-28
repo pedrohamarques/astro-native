@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { lato } from '@tokens/fonts';
+import { lato } from '../../tokens/fonts';
 
 interface InputErrorMessageProps {
   error?: string;

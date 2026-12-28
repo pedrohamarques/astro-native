@@ -1,4 +1,4 @@
-import useDidMount from '@hooks/useDidMount';
+import useDidMount from '../../hooks/useDidMount';
 import React, { useEffect, useMemo, useState } from 'react';
 import MaskedInput, { MaskedInputProps } from './MaskedInput';
 import { formatRawValueToCurrency } from './utils';
@@ -69,7 +69,7 @@ function CurrencyInput({
     <MaskedInput
       {...props}
       disabled={disabled}
-      autoCompleteType="off"
+      autoComplete="off"
       blockCursor
       keyboardType="numeric"
       value={formattedValue}

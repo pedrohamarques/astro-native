@@ -5,8 +5,8 @@ import { TitleSmall, TitleMedium, TitleLarge } from '../Title';
 
 describe('Title', () => {
   describe('TitleSmall', () => {
-    it('renders correctly', () => {
-      const { getByText } = render(<TitleSmall>The quick brown fox jumps over the lazy dog</TitleSmall>);
+    it('renders correctly', async () => {
+      const { getByText } = await render(<TitleSmall>The quick brown fox jumps over the lazy dog</TitleSmall>);
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
@@ -20,8 +20,8 @@ describe('Title', () => {
   });
 
   describe('TitleMedium', () => {
-    it('renders correctly', () => {
-      const { getByText } = render(<TitleMedium>The quick brown fox jumps over the lazy dog</TitleMedium>);
+    it('renders correctly', async () => {
+      const { getByText } = await render(<TitleMedium>The quick brown fox jumps over the lazy dog</TitleMedium>);
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 
@@ -35,8 +35,8 @@ describe('Title', () => {
   });
 
   describe('TitleLarge', () => {
-    it('renders correctly', () => {
-      const { getByText } = render(<TitleLarge>The quick brown fox jumps over the lazy dog</TitleLarge>);
+    it('renders correctly', async () => {
+      const { getByText } = await render(<TitleLarge>The quick brown fox jumps over the lazy dog</TitleLarge>);
 
       const text = getByText('The quick brown fox jumps over the lazy dog');
 

@@ -15,53 +15,53 @@ afterEach(() => {
 });
 
 describe('CurrencyInput', () => {
-  it('renders correctly with default props', () => {
-    const { queryByTestId, getByTestId } = render(<CurrencyInput {...props} />);
+  it('renders correctly with default props', async () => {
+    const { queryByTestId, getByTestId } = await render(<CurrencyInput {...props} />);
 
     expect(queryByTestId('CurrencyInput')).toBeDefined();
     expect(getByTestId('CurrencyInput').props.value).toEqual('');
   });
 
-  it('formats value correctly when changed with enableCents false', () => {
-    const { getByTestId } = render(<CurrencyInput {...props} />);
+  it('formats value correctly when changed with enableCents false', async () => {
+    const { getByTestId } = await render(<CurrencyInput {...props} />);
 
-    fireEvent.changeText(getByTestId('CurrencyInput'), '1234');
+    await fireEvent.changeText(getByTestId('CurrencyInput'), '1234');
     expect(getByTestId('CurrencyInput').props.value).toEqual('1.234');
     expect(onValueChange).toHaveBeenCalledWith(1234, '1.234');
   });
 
-  it('formats value correctly when changed with enableCents true', () => {
-    const { getByTestId } = render(<CurrencyInput {...props} enableCents />);
+  it('formats value correctly when changed with enableCents true', async () => {
+    const { getByTestId } = await render(<CurrencyInput {...props} enableCents />);
 
-    fireEvent.changeText(getByTestId('CurrencyInput'), '1234');
+    await fireEvent.changeText(getByTestId('CurrencyInput'), '1234');
     expect(getByTestId('CurrencyInput').props.value).toEqual('12,34');
     expect(onValueChange).toHaveBeenCalledWith(12.34, '12,34');
   });
 
-  it('renders correctly when empty', () => {
-    const { getByTestId } = render(<CurrencyInput {...props} enableCents />);
+  it('renders correctly when empty', async () => {
+    const { getByTestId } = await render(<CurrencyInput {...props} enableCents />);
 
-    fireEvent.changeText(getByTestId('CurrencyInput'), '12324');
-    fireEvent.changeText(getByTestId('CurrencyInput'), '');
+    await fireEvent.changeText(getByTestId('CurrencyInput'), '12324');
+    await fireEvent.changeText(getByTestId('CurrencyInput'), '');
     expect(getByTestId('CurrencyInput').props.value).toEqual('');
     expect(onValueChange).toHaveBeenCalledWith(null, '');
   });
 
-  it('updates internal value when controlled', () => {
-    const { getByTestId, update } = render(<CurrencyInput value={0} {...props} enableCents />);
+  it('updates internal value when controlled', async () => {
+    const { getByTestId, rerender } = await render(<CurrencyInput value={0} {...props} enableCents />);
 
     expect(getByTestId('CurrencyInput').props.value).toEqual('0,00');
 
-    fireEvent.changeText(getByTestId('CurrencyInput'), '123240');
+    await fireEvent.changeText(getByTestId('CurrencyInput'), '123240');
     expect(getByTestId('CurrencyInput').props.value).toEqual('1.232,40');
     expect(onValueChange).toHaveBeenCalledWith(1232.4, '1.232,40');
 
-    update(<CurrencyInput value={1234.21} {...props} enableCents />);
+    await rerender(<CurrencyInput value={1234.21} {...props} enableCents />);
 
     expect(getByTestId('CurrencyInput').props.value).toEqual('1.234,21');
     expect(onValueChange).toHaveBeenCalledWith(1234.21, '1.234,21');
 
-    update(<CurrencyInput value={undefined} {...props} enableCents />);
+    await rerender(<CurrencyInput value={undefined} {...props} enableCents />);
 
     expect(getByTestId('CurrencyInput').props.value).toEqual('');
     expect(onValueChange).toHaveBeenCalledWith(null, '');

@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { ComponentRef, useEffect, useRef, useState } from 'react';
 import { TextInput as RNTextInput, StyleSheet, View } from 'react-native';
 
 import { getInputBackgroundColor, getInputBorderColor } from './utils';
 import type { BaseInputProps } from './types';
-import { lato } from '@tokens/fonts';
-import { getFontSize } from '@tokens/utils';
+import { lato } from '../../tokens/fonts';
+import { getFontSize } from '../../tokens/utils';
 import InputLabel from './InputLabel';
 import InputErrorMessage from './InputErrorMessage';
 import InputStatusIcon from './InputStatusIcon';
@@ -33,7 +33,7 @@ function TextInput({
   testID = 'TextInput.Input',
   ...props
 }: TextInputProps) {
-  const inputRef = useRef<RNTextInput>(null);
+  const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
   const hasValue = Boolean(props.defaultValue) || Boolean(props.value);
 
   const [isEmpty, setIsEmpty] = useState(!hasValue);
@@ -56,24 +56,24 @@ function TextInput({
   };
 
   useEffect(() => {
-    if (!Boolean(props.value) !== isEmpty) {
-      setIsEmpty(!Boolean(props.value));
+    if (!props.value !== isEmpty) {
+      setIsEmpty(!props.value);
     }
   }, [props.value]);
 
   function handleInputFocus() {
     setHasFocus(true);
-    onFocus && onFocus();
+    onFocus?.();
   }
 
   function handleInputBlur() {
     setHasFocus(false);
-    onBlur && onBlur();
+    onBlur?.();
   }
 
   function handleOnChangeText(value: string) {
-    if (!Boolean(value) !== isEmpty) {
-      setIsEmpty(!Boolean(value));
+    if (!value !== isEmpty) {
+      setIsEmpty(!value);
     }
     onChangeText(value);
   }

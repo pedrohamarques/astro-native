@@ -11,8 +11,8 @@ afterEach(() => {
 });
 
 describe('Checkbox', () => {
-  it('renders correctly with default props', () => {
-    const { getByTestId, getByText } = render(<Checkbox label="check this" onPress={onPress} />);
+  it('renders correctly with default props', async () => {
+    const { getByTestId, getByText } = await render(<Checkbox label="check this" onPress={onPress} />);
 
     expect(getByTestId('Checkbox').props.style).toEqual(
       expect.objectContaining({ flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' })
@@ -39,8 +39,8 @@ describe('Checkbox', () => {
     );
   });
 
-  it('renders correctly when startChecked is true and changes to unchecked when pressed', () => {
-    const { getByTestId, getByText, queryByTestId } = render(
+  it('renders correctly when startChecked is true and changes to unchecked when pressed', async () => {
+    const { getByTestId, getByText, queryByTestId } = await render(
       <Checkbox startChecked testID="Checkbox" label="check this" onPress={onPress} />
     );
 
@@ -70,7 +70,7 @@ describe('Checkbox', () => {
     expect(queryByTestId('Checkbox.Indeterminate')).toBeNull();
     expect(queryByTestId('Checkbox.Check')).not.toBeNull();
 
-    fireEvent.press(getByTestId('Checkbox'));
+    await fireEvent.press(getByTestId('Checkbox'));
     expect(onPress).toHaveBeenCalledWith(false, false);
 
     expect(queryByTestId('Checkbox.Check')).toBeNull();
@@ -81,12 +81,12 @@ describe('Checkbox', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Checkbox'));
+    await fireEvent.press(getByTestId('Checkbox'));
     expect(onPress).toHaveBeenCalledWith(true, false);
   });
 
-  it('renders correctly when indeterminate is true and changes to indeterminate checked when pressed', () => {
-    const { getByTestId, getByText, queryByTestId } = render(
+  it('renders correctly when indeterminate is true and changes to indeterminate checked when pressed', async () => {
+    const { getByTestId, getByText, queryByTestId } = await render(
       <Checkbox indeterminate testID="Checkbox" label="check this" onPress={onPress} />
     );
 
@@ -116,7 +116,7 @@ describe('Checkbox', () => {
     expect(queryByTestId('Checkbox.Check')).toBeNull();
     expect(queryByTestId('Checkbox.Indeterminate')).toBeNull();
 
-    fireEvent.press(getByTestId('Checkbox'));
+    await fireEvent.press(getByTestId('Checkbox'));
     expect(onPress).toHaveBeenCalledWith(true, true);
 
     expect(queryByTestId('Checkbox.Check')).toBeNull();
@@ -128,12 +128,12 @@ describe('Checkbox', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Checkbox'));
+    await fireEvent.press(getByTestId('Checkbox'));
     expect(onPress).toHaveBeenCalledWith(false, true);
   });
 
-  it('renders correctly when disabled is true and do nothing when pressed', () => {
-    const { getByTestId, getByText, queryByTestId } = render(
+  it('renders correctly when disabled is true and do nothing when pressed', async () => {
+    const { getByTestId, getByText, queryByTestId } = await render(
       <Checkbox disabled testID="Checkbox" label="check this" onPress={onPress} />
     );
 
@@ -163,7 +163,7 @@ describe('Checkbox', () => {
     expect(queryByTestId('Checkbox.Check')).toBeNull();
     expect(queryByTestId('Checkbox.Indeterminate')).toBeNull();
 
-    fireEvent.press(getByTestId('Checkbox'));
+    await fireEvent.press(getByTestId('Checkbox'));
     expect(onPress).toHaveBeenCalledTimes(0);
 
     expect(queryByTestId('Checkbox.Check')).toBeNull();

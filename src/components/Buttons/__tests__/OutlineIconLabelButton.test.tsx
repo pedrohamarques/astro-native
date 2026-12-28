@@ -12,8 +12,8 @@ const props = {
 };
 
 describe('Outline Icon Label Button', () => {
-  it('renders correctly with default props', () => {
-    const { getByText, getByTestId } = render(<OutlineIconLabelButton text="MyButton" {...props} icon="Alert" />);
+  it('renders correctly with default props', async () => {
+    const { getByText, getByTestId } = await render(<OutlineIconLabelButton text="MyButton" {...props} icon="Alert" />);
     const button = getByTestId('OutlineIconLabelButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
     const text = getByText('MyButton');
@@ -52,8 +52,8 @@ describe('Outline Icon Label Button', () => {
     );
   });
 
-  it('renders correctly with color Mars', () => {
-    const { getByText, getByTestId } = render(
+  it('renders correctly with color Mars', async () => {
+    const { getByText, getByTestId } = await render(
       <OutlineIconLabelButton color="mars" text="MyButton" {...props} icon="Alert" />
     );
     const button = getByTestId('OutlineIconLabelButton');
@@ -86,8 +86,8 @@ describe('Outline Icon Label Button', () => {
     );
   });
 
-  it('renders correctly with color Venus', () => {
-    const { getByText, getByTestId } = render(
+  it('renders correctly with color Venus', async () => {
+    const { getByText, getByTestId } = await render(
       <OutlineIconLabelButton color="venus" text="MyButton" {...props} icon="Alert" />
     );
     const button = getByTestId('OutlineIconLabelButton');
@@ -120,8 +120,8 @@ describe('Outline Icon Label Button', () => {
     );
   });
 
-  it('renders correctly with color Uranus', () => {
-    const { getByText, getByTestId } = render(
+  it('renders correctly with color Uranus', async () => {
+    const { getByText, getByTestId } = await render(
       <OutlineIconLabelButton color="uranus" text="MyButton" {...props} icon="Alert" />
     );
     const button = getByTestId('OutlineIconLabelButton');
@@ -154,8 +154,8 @@ describe('Outline Icon Label Button', () => {
     );
   });
 
-  it('renders correctly with color Earth', () => {
-    const { getByText, getByTestId } = render(
+  it('renders correctly with color Earth', async () => {
+    const { getByText, getByTestId } = await render(
       <OutlineIconLabelButton color="earth" text="MyButton" {...props} icon="Alert" />
     );
     const button = getByTestId('OutlineIconLabelButton');
@@ -188,8 +188,8 @@ describe('Outline Icon Label Button', () => {
     );
   });
 
-  it('renders correctly when loading is true', () => {
-    const { getByTestId, rerender } = render(
+  it('renders correctly when loading is true', async () => {
+    const { getByTestId, rerender } = await render(
       <OutlineIconLabelButton text="MyButton" loading {...props} icon="Alert" />
     );
     const button = getByTestId('OutlineIconLabelButton');
@@ -209,20 +209,20 @@ describe('Outline Icon Label Button', () => {
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.uranus500);
 
     // loading and Earth color
-    rerender(<OutlineIconLabelButton text="MyButton" color="earth" loading {...props} icon="Alert" />);
+    await rerender(<OutlineIconLabelButton text="MyButton" color="earth" loading {...props} icon="Alert" />);
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.earth600);
 
     // loading and Venus color
-    rerender(<OutlineIconLabelButton text="MyButton" color="venus" loading {...props} icon="Alert" />);
+    await rerender(<OutlineIconLabelButton text="MyButton" color="venus" loading {...props} icon="Alert" />);
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.venus400);
 
     // loading and Mars color
-    rerender(<OutlineIconLabelButton text="MyButton" color="mars" loading {...props} icon="Alert" />);
+    await rerender(<OutlineIconLabelButton text="MyButton" color="mars" loading {...props} icon="Alert" />);
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.mars500);
   });
 
-  it('renders correctly when disabled is true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when disabled is true', async () => {
+    const { getByTestId, getByText } = await render(
       <OutlineIconLabelButton text="MyButton" disabled {...props} icon="Alert" />
     );
     const button = getByTestId('OutlineIconLabelButton');
@@ -255,8 +255,8 @@ describe('Outline Icon Label Button', () => {
     );
   });
 
-  it('renders correctly when iconPosition is right', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when iconPosition is right', async () => {
+    const { getByTestId, getByText } = await render(
       <OutlineIconLabelButton text="MyButton" disabled {...props} icon="Alert" iconPosition="right" />
     );
     const button = getByTestId('OutlineIconLabelButton');
@@ -297,11 +297,13 @@ describe('Outline Icon Label Button', () => {
     );
   });
 
-  it('fires onPress prop when pressed', () => {
-    const { getByTestId } = render(<OutlineIconLabelButton color="earth" text="MyButton" {...props} icon="Alert" />);
+  it('fires onPress prop when pressed', async () => {
+    const { getByTestId } = await render(
+      <OutlineIconLabelButton color="earth" text="MyButton" {...props} icon="Alert" />
+    );
     const button = getByTestId('OutlineIconLabelButton');
 
-    fireEvent.press(button);
+    await fireEvent.press(button);
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });

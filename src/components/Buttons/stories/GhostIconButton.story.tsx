@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react-native';
 import { boolean, number, select } from '@storybook/addon-knobs';
 
 import { GhostIconButton } from '..';
-import { buttonColorOptions, iconOptions, sizeOptions } from '@root/storybook/options';
+import { buttonColorOptions, iconOptions, sizeOptions } from '../../../../storybook/options';
 
 storiesOf('Buttons', module).add('GhostIconButton', () => (
   <GhostIconButton

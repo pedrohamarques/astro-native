@@ -1,5 +1,13 @@
-import React, { useCallback, useState } from 'react';
-import { View, StyleSheet, ActivityIndicator, Pressable, PressableProps, LayoutChangeEvent } from 'react-native';
+import React, { ReactNode, useCallback, useState } from 'react';
+import {
+  View,
+  StyleSheet,
+  ActivityIndicator,
+  Pressable,
+  PressableProps,
+  LayoutChangeEvent,
+  ViewStyle,
+} from 'react-native';
 
 import type { HitSlop } from '../types';
 import { getFixedHitSlop } from '../utils';
@@ -22,6 +30,9 @@ interface BaseButtonProps extends PressableProps {
 }
 
 const styles = StyleSheet.create({
+  // Not `flex: 0`, which collapses the element on the web.
+  content: { alignItems: 'center', justifyContent: 'center', flexGrow: 0, flexShrink: 0 },
+  contentFill: { flex: 1 },
   button: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -50,7 +61,7 @@ function BaseButton({
 }: BaseButtonProps) {
   const [hitSlop, setHitSlop] = useState<HitSlop>({ top: 0, bottom: 0, left: 0, right: 0 });
 
-  const computedStyles: any = {
+  const computedStyles: { -readonly [Key in keyof ViewStyle]: ViewStyle[Key] } = {
     ...getButtonPadding(size, { noHorizontalPadding, hasIcon }),
     backgroundColor: props.backgroundColor,
     borderRadius: getBorderRadius(size, { noHorizontalPadding, hasIcon }),
@@ -68,7 +79,7 @@ function BaseButton({
     onPress: props.onPress,
     disabled: disabled || loading,
     testID: props.testID,
-    hitSlop: typeof props.hitSlop !== 'undefined' ? props.hitSlop : hitSlop,
+    hitSlop: (typeof props.hitSlop !== 'undefined' ? props.hitSlop : hitSlop) as PressableProps['hitSlop'],
   };
 
   const onLayoutButton = useCallback(
@@ -93,8 +104,8 @@ function BaseButton({
       style={({ pressed }) => [{ opacity: pressed ? opacity : 1 }, styles.button, computedStyles]}
       onLayout={onLayoutButton}
     >
-      <View style={{ alignItems: 'center', justifyContent: 'center', flex: fill ? 1 : 0 }}>
-        <View style={{ opacity: loading ? 0 : 1 }}>{children}</View>
+      <View style={[styles.content, fill && styles.contentFill]}>
+        <View style={{ opacity: loading ? 0 : 1 }}>{children as ReactNode}</View>
         {loading && (
           <View style={{ position: 'absolute', width: '100%' }}>
             <ActivityIndicator

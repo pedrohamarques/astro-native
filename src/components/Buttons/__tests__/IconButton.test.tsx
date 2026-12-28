@@ -12,8 +12,8 @@ const props = {
 };
 
 describe('Icon Button', () => {
-  it('renders correctly with default props', () => {
-    const { getByTestId } = render(<IconButton {...props} icon="Alert" />);
+  it('renders correctly with default props', async () => {
+    const { getByTestId } = await render(<IconButton {...props} icon="Alert" />);
     const button = getByTestId('IconButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
 
@@ -29,8 +29,8 @@ describe('Icon Button', () => {
     );
   });
 
-  it('renders correctly with color Mars', () => {
-    const { getByTestId } = render(<IconButton color="mars" {...props} icon="Alert" />);
+  it('renders correctly with color Mars', async () => {
+    const { getByTestId } = await render(<IconButton color="mars" {...props} icon="Alert" />);
     const button = getByTestId('IconButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
 
@@ -46,8 +46,8 @@ describe('Icon Button', () => {
     );
   });
 
-  it('renders correctly with color Venus', () => {
-    const { getByTestId } = render(<IconButton color="venus" {...props} icon="Alert" />);
+  it('renders correctly with color Venus', async () => {
+    const { getByTestId } = await render(<IconButton color="venus" {...props} icon="Alert" />);
     const button = getByTestId('IconButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
 
@@ -63,8 +63,8 @@ describe('Icon Button', () => {
     );
   });
 
-  it('renders correctly with color Uranus', () => {
-    const { getByTestId } = render(<IconButton color="uranus" {...props} icon="Alert" />);
+  it('renders correctly with color Uranus', async () => {
+    const { getByTestId } = await render(<IconButton color="uranus" {...props} icon="Alert" />);
     const button = getByTestId('IconButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
 
@@ -80,8 +80,8 @@ describe('Icon Button', () => {
     );
   });
 
-  it('renders correctly with color Earth', () => {
-    const { getByTestId } = render(<IconButton color="earth" {...props} icon="Alert" />);
+  it('renders correctly with color Earth', async () => {
+    const { getByTestId } = await render(<IconButton color="earth" {...props} icon="Alert" />);
     const button = getByTestId('IconButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
 
@@ -97,8 +97,8 @@ describe('Icon Button', () => {
     );
   });
 
-  it('renders correctly when loading is true', () => {
-    const { getByTestId, rerender } = render(<IconButton loading {...props} icon="Alert" />);
+  it('renders correctly when loading is true', async () => {
+    const { getByTestId, rerender } = await render(<IconButton loading {...props} icon="Alert" />);
     const button = getByTestId('IconButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
 
@@ -116,20 +116,20 @@ describe('Icon Button', () => {
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.space100);
 
     // loading and Earth color
-    rerender(<IconButton color="earth" loading {...props} icon="Alert" />);
+    await rerender(<IconButton color="earth" loading {...props} icon="Alert" />);
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.moon900);
 
     // loading and Venus color
-    rerender(<IconButton color="venus" loading {...props} icon="Alert" />);
+    await rerender(<IconButton color="venus" loading {...props} icon="Alert" />);
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.space100);
 
     // loading and Mars color
-    rerender(<IconButton color="mars" loading {...props} icon="Alert" />);
+    await rerender(<IconButton color="mars" loading {...props} icon="Alert" />);
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.space100);
   });
 
-  it('renders correctly when disabled is true', () => {
-    const { getByTestId } = render(<IconButton disabled {...props} icon="Alert" />);
+  it('renders correctly when disabled is true', async () => {
+    const { getByTestId } = await render(<IconButton disabled {...props} icon="Alert" />);
     const button = getByTestId('IconButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
 
@@ -145,11 +145,11 @@ describe('Icon Button', () => {
     );
   });
 
-  it('fires onPress prop when pressed', () => {
-    const { getByTestId } = render(<IconButton color="earth" {...props} icon="Alert" />);
+  it('fires onPress prop when pressed', async () => {
+    const { getByTestId } = await render(<IconButton color="earth" {...props} icon="Alert" />);
     const button = getByTestId('IconButton');
 
-    fireEvent.press(button);
+    await fireEvent.press(button);
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });

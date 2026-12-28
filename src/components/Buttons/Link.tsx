@@ -18,7 +18,7 @@ interface LinkProps extends TextProps {
  */
 function Link({ children, onPress, color = 'uranus', ...props }: LinkProps) {
   return isValidTextComponent(children)
-    ? React.cloneElement(children, {
+    ? React.cloneElement(children as ReactElement<TextProps & { color?: ColorValue }>, {
         ...props,
         color: getButtonMainColor(color as ButtonColor),
         onPress,

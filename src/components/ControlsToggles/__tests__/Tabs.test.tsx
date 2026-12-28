@@ -30,14 +30,15 @@ const props = {
 };
 
 describe('Tabs', () => {
-  it('renders correctly with default props', () => {
-    const { getByTestId, getByText } = render(<Tabs {...props} />);
+  it('renders correctly with default props', async () => {
+    const { getByTestId, getByText } = await render(<Tabs {...props} />);
 
     // Check ScrolView styles
     expect(getByTestId('Tabs').props.style[0]).toEqual(
       expect.objectContaining({
         width: '100%',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
         padding: 4,
       })
     );
@@ -60,7 +61,8 @@ describe('Tabs', () => {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
       })
     );
 
@@ -138,8 +140,8 @@ describe('Tabs', () => {
     );
   });
 
-  it('renders correctly when backgroundColor and activeItemColor are not passed', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when backgroundColor and activeItemColor are not passed', async () => {
+    const { getByTestId, getByText } = await render(
       <Tabs
         items={props.items}
         onChange={props.onChange}
@@ -153,7 +155,8 @@ describe('Tabs', () => {
     expect(getByTestId('Tabs').props.style[0]).toEqual(
       expect.objectContaining({
         width: '100%',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
         padding: 4,
       })
     );
@@ -173,7 +176,8 @@ describe('Tabs', () => {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
       })
     );
 
@@ -191,14 +195,14 @@ describe('Tabs', () => {
     );
   });
 
-  it('renders icon aside when option has it', () => {
-    const { queryByTestId } = render(<Tabs {...props} />);
+  it('renders icon aside when option has it', async () => {
+    const { queryByTestId } = await render(<Tabs {...props} />);
 
     expect(queryByTestId('Tabs.Item.Icon-item-1')).not.toBeNull();
   });
 
-  it('changes color of active items', () => {
-    const { getByTestId, getByText } = render(<Tabs {...props} />);
+  it('changes color of active items', async () => {
+    const { getByTestId, getByText } = await render(<Tabs {...props} />);
 
     expect(getByTestId('Tabs.Item.Pressable-item-1').props.style[2]).toEqual(
       expect.objectContaining({
@@ -211,7 +215,7 @@ describe('Tabs', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Tabs.Item.Pressable-item-2'));
+    await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-2'));
     expect(getByTestId('Tabs.Item.Pressable-item-2').props.style[2]).toEqual(
       expect.objectContaining({
         backgroundColor: colors.mars500,
@@ -223,7 +227,7 @@ describe('Tabs', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Tabs.Item.Pressable-item-3'));
+    await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-3'));
     expect(getByTestId('Tabs.Item.Pressable-item-3').props.style[2]).toEqual(
       expect.objectContaining({
         backgroundColor: 'transparent',
@@ -235,7 +239,7 @@ describe('Tabs', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Tabs.Item.Pressable-item-4'));
+    await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-4'));
     expect(getByTestId('Tabs.Item.Pressable-item-4').props.style[2]).toEqual(
       expect.objectContaining({
         backgroundColor: colors.venus500,
@@ -247,7 +251,7 @@ describe('Tabs', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Tabs.Item.Pressable-item-5'));
+    await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-5'));
     expect(getByTestId('Tabs.Item.Pressable-item-5').props.style[2]).toEqual(
       expect.objectContaining({
         backgroundColor: colors.uranus500,
@@ -259,7 +263,7 @@ describe('Tabs', () => {
       })
     );
 
-    fireEvent.press(getByTestId('Tabs.Item.Pressable-item-6'));
+    await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-6'));
     expect(getByTestId('Tabs.Item.Pressable-item-6').props.style[2]).toEqual(
       expect.objectContaining({
         backgroundColor: colors.uranus500,
@@ -272,8 +276,8 @@ describe('Tabs', () => {
     );
   });
 
-  it('renders correctly in every size', () => {
-    const { getByTestId, getByText, update } = render(<Tabs size="very-small" {...props} />);
+  it('renders correctly in every size', async () => {
+    const { getByTestId, getByText, rerender } = await render(<Tabs size="very-small" {...props} />);
 
     expect(getByTestId('Tabs.Item.Pressable-item-1').props.style[2]).toEqual(
       expect.objectContaining({
@@ -292,7 +296,7 @@ describe('Tabs', () => {
       })
     );
 
-    update(<Tabs {...props} size="small" />);
+    await rerender(<Tabs {...props} size="small" />);
     expect(getByTestId('Tabs.Item.Pressable-item-1').props.style[2]).toEqual(
       expect.objectContaining({
         paddingHorizontal: 14 * 1.5,
@@ -310,7 +314,7 @@ describe('Tabs', () => {
       })
     );
 
-    update(<Tabs {...props} size="medium" />);
+    await rerender(<Tabs {...props} size="medium" />);
     expect(getByTestId('Tabs.Item.Pressable-item-1').props.style[2]).toEqual(
       expect.objectContaining({
         paddingHorizontal: 16 * 1.5,
@@ -328,7 +332,7 @@ describe('Tabs', () => {
       })
     );
 
-    update(<Tabs {...props} size="large" />);
+    await rerender(<Tabs {...props} size="large" />);
     expect(getByTestId('Tabs.Item.Pressable-item-1').props.style[2]).toEqual(
       expect.objectContaining({
         paddingHorizontal: 24 * 1.5,
@@ -347,14 +351,15 @@ describe('Tabs', () => {
     );
   });
 
-  it('renders correctly when disabled is true', () => {
-    const { getByTestId, getByText } = render(<Tabs disabled {...props} />);
+  it('renders correctly when disabled is true', async () => {
+    const { getByTestId, getByText } = await render(<Tabs disabled {...props} />);
 
     // Check ScrolView styles
     expect(getByTestId('Tabs').props.style[0]).toEqual(
       expect.objectContaining({
         width: '100%',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
         padding: 4,
       })
     );
@@ -376,7 +381,8 @@ describe('Tabs', () => {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
       })
     );
 
@@ -454,14 +460,17 @@ describe('Tabs', () => {
     );
   });
 
-  it('renders correctly when borderBottom is true', () => {
-    const { getByTestId, getByText } = render(<Tabs {...props} disabledColor={colors.uranus600} borderBottom={true} />);
+  it('renders correctly when borderBottom is true', async () => {
+    const { getByTestId, getByText } = await render(
+      <Tabs {...props} disabledColor={colors.uranus600} borderBottom={true} />
+    );
 
     // Check ScrolView styles
     expect(getByTestId('Tabs').props.style[0]).toEqual(
       expect.objectContaining({
         width: '100%',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
         padding: 4,
       })
     );
@@ -480,7 +489,8 @@ describe('Tabs', () => {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        flex: 0,
+        flexGrow: 0,
+        flexShrink: 0,
       })
     );
 
@@ -529,31 +539,31 @@ describe('Tabs', () => {
     );
   });
 
-  it('does not call onChange if item is already selected', () => {
-    const { getByTestId } = render(<Tabs {...props} />);
+  it('does not call onChange if item is already selected', async () => {
+    const { getByTestId } = await render(<Tabs {...props} />);
 
-    fireEvent.press(getByTestId('Tabs.Item.Pressable-item-1'));
+    await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-1'));
     expect(onChange).toHaveBeenCalledTimes(0);
   });
 
-  it('does not call onChange if item is disabled', () => {
-    const { getByTestId } = render(<Tabs {...props} />);
+  it('does not call onChange if item is disabled', async () => {
+    const { getByTestId } = await render(<Tabs {...props} />);
 
-    fireEvent.press(getByTestId('Tabs.Item.Pressable-item-3'));
+    await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-3'));
     expect(onChange).toHaveBeenCalledTimes(0);
   });
 
-  it('does not call onChange when tab is disabled', () => {
-    const { getByTestId } = render(<Tabs disabled {...props} />);
+  it('does not call onChange when tab is disabled', async () => {
+    const { getByTestId } = await render(<Tabs disabled {...props} />);
 
-    fireEvent.press(getByTestId('Tabs.Item.Pressable-item-3'));
+    await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-3'));
     expect(onChange).toHaveBeenCalledTimes(0);
   });
 
-  it('calls onChange with pressed item value', () => {
-    const { getByTestId } = render(<Tabs {...props} />);
+  it('calls onChange with pressed item value', async () => {
+    const { getByTestId } = await render(<Tabs {...props} />);
 
-    fireEvent.press(getByTestId('Tabs.Item.Pressable-item-2'));
+    await fireEvent.press(getByTestId('Tabs.Item.Pressable-item-2'));
     expect(onChange).toHaveBeenCalledWith('item-2');
   });
 });

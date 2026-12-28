@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useMemo } from 'react';
 import { Animated, StyleSheet, Text } from 'react-native';
 
-import useDidMount from '@hooks/useDidMount';
-import { latoBold } from '@tokens/fonts';
+import useDidMount from '../../hooks/useDidMount';
+import { latoBold } from '../../tokens/fonts';
 import { getInputLabelColor, getInputLabelFontSize, getLabelPosition, getInputBackgroundColor } from './utils';
 
 interface InputLabelProps {

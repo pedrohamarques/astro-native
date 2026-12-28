@@ -1,8 +1,8 @@
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { render, act } from '@testing-library/react-native';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { setupTimeTravel, timeTravel } from '@root/timeTravel';
+import { setupTimeTravel, timeTravel } from '../../../../timeTravel';
 import InputLabel from '../InputLabel';
 
 const props = {
@@ -16,8 +16,8 @@ afterEach(() => {
 });
 
 describe('InputLabel', () => {
-  it('renders correctly when hasFocus is true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when hasFocus is true', async () => {
+    const { getByTestId, getByText } = await render(
       <InputLabel
         hasFocus
         disabled={false}
@@ -49,8 +49,8 @@ describe('InputLabel', () => {
     );
   });
 
-  it('renders correctly when disabled is true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when disabled is true', async () => {
+    const { getByTestId, getByText } = await render(
       <InputLabel
         disabled
         hasFocus={false}
@@ -82,8 +82,8 @@ describe('InputLabel', () => {
     );
   });
 
-  it('renders correctly when hasError is true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when hasError is true', async () => {
+    const { getByTestId, getByText } = await render(
       <InputLabel
         hasError
         disabled={false}
@@ -115,8 +115,8 @@ describe('InputLabel', () => {
     );
   });
 
-  it('renders correctly when validated is true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when validated is true', async () => {
+    const { getByTestId, getByText } = await render(
       <InputLabel
         validated
         hasError={false}
@@ -148,8 +148,8 @@ describe('InputLabel', () => {
     );
   });
 
-  it('renders correctly when isEmpty is true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when isEmpty is true', async () => {
+    const { getByTestId, getByText } = await render(
       <InputLabel
         isEmpty
         validated={false}
@@ -181,8 +181,8 @@ describe('InputLabel', () => {
     );
   });
 
-  it('renders correctly when hasFocus and large are true ', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when hasFocus and large are true ', async () => {
+    const { getByTestId, getByText } = await render(
       <InputLabel
         {...props}
         large
@@ -215,8 +215,8 @@ describe('InputLabel', () => {
     );
   });
 
-  it('renders correctly when disabled and large are true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when disabled and large are true', async () => {
+    const { getByTestId, getByText } = await render(
       <InputLabel
         {...props}
         large
@@ -249,8 +249,8 @@ describe('InputLabel', () => {
     );
   });
 
-  it('renders correctly when hasError and large are true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when hasError and large are true', async () => {
+    const { getByTestId, getByText } = await render(
       <InputLabel
         {...props}
         large
@@ -283,8 +283,8 @@ describe('InputLabel', () => {
     );
   });
 
-  it('renders correctly when validated and large are true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when validated and large are true', async () => {
+    const { getByTestId, getByText } = await render(
       <InputLabel
         {...props}
         large
@@ -317,8 +317,8 @@ describe('InputLabel', () => {
     );
   });
 
-  it('renders correctly when isEmpty and large are true', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when isEmpty and large are true', async () => {
+    const { getByTestId, getByText } = await render(
       <InputLabel
         {...props}
         large
@@ -351,8 +351,8 @@ describe('InputLabel', () => {
     );
   });
 
-  it('moves label up when hasFocus changes to true', () => {
-    const { getByTestId, getByText, update } = render(
+  it('moves label up when hasFocus changes to true', async () => {
+    const { getByTestId, getByText, rerender } = await render(
       <InputLabel
         {...props}
         isEmpty
@@ -382,11 +382,11 @@ describe('InputLabel', () => {
       })
     );
 
-    update(
+    await rerender(
       <InputLabel hasFocus isEmpty large={false} validated={false} hasError={false} disabled={false} {...props} />
     );
 
-    timeTravel(200);
+    await act(() => timeTravel(200));
 
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({
@@ -408,8 +408,8 @@ describe('InputLabel', () => {
     );
   });
 
-  it('moves label up when hasFocus changes to true and large is true', () => {
-    const { getByTestId, getByText, update } = render(
+  it('moves label up when hasFocus changes to true and large is true', async () => {
+    const { getByTestId, getByText, rerender } = await render(
       <InputLabel
         {...props}
         isEmpty
@@ -440,9 +440,11 @@ describe('InputLabel', () => {
       })
     );
 
-    update(<InputLabel hasFocus isEmpty large validated={false} hasError={false} disabled={false} {...props} />);
+    await rerender(
+      <InputLabel hasFocus isEmpty large validated={false} hasError={false} disabled={false} {...props} />
+    );
 
-    timeTravel(200);
+    await act(() => timeTravel(200));
 
     expect(getByTestId('InputLabel').props.style).toEqual(
       expect.objectContaining({

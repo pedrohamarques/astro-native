@@ -11,26 +11,37 @@ The library is being modernized and **is not published to npm yet**. Component n
 import paths can still change. [ACTION_PLAN.md](ACTION_PLAN.md) describes what comes next,
 including web support, light and dark themes and current React Native versions.
 
-The current code targets React 17.0.2 and React Native 0.68.7.
+## Requirements
+
+- React Native 0.85 or later (New Architecture) and React 19.2.3 or later
+- `react-native-svg` 15.15.4 or later and `@react-native-community/slider` 5.2.0 or later
+- For the web, `react-dom` and `react-native-web` 0.21 or later
+- Node.js 22.13 or later
 
 ## Fonts
 
 The components expect the Poppins and Lato fonts from [src/assets/fonts](src/assets/fonts) to be
-added to your app. Both are licensed under the SIL Open Font License 1.1.
+loaded by your app, for example with `expo-font`. Both are licensed under the SIL Open Font
+License 1.1. [The example app](example/App.tsx) shows how to load them.
 
 ## Development
 
-You need Node.js 24 (see [.nvmrc](.nvmrc)) and Yarn 1.
+You need Node.js 24 (see [.nvmrc](.nvmrc)).
 
 ```bash
-yarn install
-yarn test
-yarn lint
-yarn tsc --noEmit
+npm install
+npm test
+npm run lint
+npm run typecheck
 ```
 
-The development tools are outdated and have known vulnerabilities. Do not run `yarn start` on an
-untrusted network until they are upgraded.
+The [example](example) folder holds an Expo app that shows every component, built from the
+library's source:
+
+```bash
+npm run example start   # then open it on a device with Expo Go, or press w for the web
+npm run example web
+```
 
 See the [contributing guide](.github/CONTRIBUTING.md) before opening a pull request.
 

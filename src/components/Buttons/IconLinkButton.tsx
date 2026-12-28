@@ -4,9 +4,9 @@ import { colors } from '@magnetis/astro-galaxy-tokens';
 
 import { ButtonSize } from './types';
 import { getIcon } from './utils';
-import { getFontSize } from '@tokens/utils';
-import { IconID } from '@components/Icons/types';
-import { getSecondaryTextFromSize } from '@components/Text/utils';
+import { getFontSize } from '../../tokens/utils';
+import { IconID } from '../Icons/types';
+import { getSecondaryTextFromSize } from '../Text/utils';
 
 interface IconLinkButtonProps extends PressableProps {
   /** Text to be shown inside the button */

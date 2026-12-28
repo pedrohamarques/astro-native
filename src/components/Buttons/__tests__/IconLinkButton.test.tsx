@@ -12,8 +12,8 @@ const props = {
 };
 
 describe('Outline Icon Label Button', () => {
-  it('renders correctly with default props', () => {
-    const { getByText, getByTestId } = render(<IconLinkButton text="MyButton" {...props} icon="Alert" />);
+  it('renders correctly with default props', async () => {
+    const { getByText, getByTestId } = await render(<IconLinkButton text="MyButton" {...props} icon="Alert" />);
     const text = getByText('MyButton');
     const icon = getByTestId('IconLinkButton.Icon');
 
@@ -33,8 +33,8 @@ describe('Outline Icon Label Button', () => {
     );
   });
 
-  it('renders correctly when disabled is true', () => {
-    const { getByText } = render(<IconLinkButton disabled text="MyButton" {...props} icon="Alert" />);
+  it('renders correctly when disabled is true', async () => {
+    const { getByText } = await render(<IconLinkButton disabled text="MyButton" {...props} icon="Alert" />);
     const text = getByText('MyButton');
 
     expect(text.props.style).toEqual(
@@ -46,8 +46,8 @@ describe('Outline Icon Label Button', () => {
     );
   });
 
-  it('renders correctly when iconPosition is right', () => {
-    const { getByText, getByTestId } = render(
+  it('renders correctly when iconPosition is right', async () => {
+    const { getByText, getByTestId } = await render(
       <IconLinkButton iconPosition="right" text="MyButton" {...props} icon="Alert" />
     );
     const text = getByText('MyButton');
@@ -69,10 +69,10 @@ describe('Outline Icon Label Button', () => {
     );
   });
 
-  it('fires onPress prop when pressed', () => {
-    const { getByTestId } = render(<IconLinkButton text="MyButton" {...props} icon="Alert" />);
+  it('fires onPress prop when pressed', async () => {
+    const { getByTestId } = await render(<IconLinkButton text="MyButton" {...props} icon="Alert" />);
     const button = getByTestId('IconLinkButton');
 
-    fireEvent.press(button);
+    await fireEvent.press(button);
   });
 });

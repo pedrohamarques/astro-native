@@ -4,18 +4,53 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  CI:
+  check:
+    name: Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - name: Use Node.js 16.x
-        uses: actions/setup-node@v2
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '16.x'
-      - name: Install dependencies
-        run: yarn
-      - name: Lint
-        run: yarn lint && yarn tsc --noEmit
-      - name: Run tests
-        run: yarn test:coverage
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:ci
+      - run: npm run check:package
+
+  example:
+    name: Example app bundles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run example export
+        env:
+          CI: '1'
+
+  react-native:
+    name: React Native ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 0.88, used for development, is covered by the jobs above.
+        version: ['0.85', '0.89']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/use-react-native.mjs ${{ matrix.version }}
+      - run: rm package-lock.json && npm install --no-audit --no-fund
+      - run: npx tsc
+      - run: npm run test:ci

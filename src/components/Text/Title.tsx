@@ -1,7 +1,7 @@
 import React from 'react';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
-import { poppinsSemiBold } from '@tokens/fonts';
+import { poppinsSemiBold } from '../../tokens/fonts';
 import type { BaseTextProps } from './types';
 import BaseText from './BaseText';
 

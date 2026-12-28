@@ -1,7 +1,7 @@
 import React from 'react';
 import { LinearGradient, Stop } from 'react-native-svg';
 
-import gradients, { GradientID } from '@tokens/gradients';
+import gradients, { GradientID } from '../../tokens/gradients';
 
 interface GradientConfigProps {
   gradient: GradientID;

@@ -7,8 +7,8 @@ import Radio from '../Radio';
 const onSelect = jest.fn();
 
 describe('Radio', () => {
-  it('renders correctly when selected', () => {
-    const { getByTestId, getByText } = render(<Radio label="Radio" onSelect={onSelect} selected />);
+  it('renders correctly when selected', async () => {
+    const { getByTestId, getByText } = await render(<Radio label="Radio" onSelect={onSelect} selected />);
 
     expect(getByTestId('Radio').props.style).toEqual(
       expect.objectContaining({
@@ -32,8 +32,8 @@ describe('Radio', () => {
     expect(getByText('Radio').props.style).toEqual(expect.objectContaining({ color: colors.moon900 }));
   });
 
-  it('renders correctly when not selected', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when not selected', async () => {
+    const { getByTestId, getByText } = await render(
       <Radio testID="MyRadio" label="Radio" onSelect={onSelect} selected={false} />
     );
 
@@ -59,8 +59,8 @@ describe('Radio', () => {
     expect(getByText('Radio').props.style).toEqual(expect.objectContaining({ color: colors.moon900 }));
   });
 
-  it('renders correctly when disabled', () => {
-    const { getByTestId, getByText } = render(
+  it('renders correctly when disabled', async () => {
+    const { getByTestId, getByText } = await render(
       <Radio testID="MyRadio" label="Radio" onSelect={onSelect} selected={false} disabled />
     );
 

@@ -4,8 +4,8 @@ import RNSlider from '@react-native-community/slider';
 import { SliderProps as RNSliderProps } from '@react-native-community/slider';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 import { StyleSheet, View } from 'react-native';
-import { SecondaryTextMedium } from '@components/Text';
-import useDidMount from '@hooks/useDidMount';
+import { SecondaryTextMedium } from '../Text';
+import useDidMount from '../../hooks/useDidMount';
 
 type Unit = string | { singular: string; plural: string };
 

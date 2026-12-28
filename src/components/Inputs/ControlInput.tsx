@@ -1,14 +1,14 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
 import { TextInput, View, Pressable, StyleSheet } from 'react-native';
 
-import { getFontSize } from '@tokens/utils';
-import { lato } from '@tokens/fonts';
+import { getFontSize } from '../../tokens/utils';
+import { lato } from '../../tokens/fonts';
 import InputLabel from './InputLabel';
 import { BaseInputProps } from './types';
 import InputErrorMessage from './InputErrorMessage';
 import { formatRawValueToCurrency, getInputBackgroundColor, getInputBorderColor } from './utils';
-import { CircleLessIcon, CircleMoreIcon } from '@components/Icons';
-import useDidMount from '@hooks/useDidMount';
+import { CircleLessIcon, CircleMoreIcon } from '../Icons';
+import useDidMount from '../../hooks/useDidMount';
 
 interface ControlInputProps extends Omit<BaseInputProps, 'onChangeText'> {
   /** Amount which value will increase or decrease */
@@ -52,7 +52,7 @@ function ControlInput({
   testID = 'ControlInput.Input',
   caretHidden = true,
 }: ControlInputProps) {
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const didMount = useDidMount();
 
   const [hasFocus, setHasFocus] = useState(false);
@@ -84,16 +84,16 @@ function ControlInput({
 
   function handleInputFocus() {
     setHasFocus(true);
-    onFocus && onFocus();
+    onFocus?.();
   }
 
   function handleInputBlur() {
     setHasFocus(false);
-    onBlur && onBlur();
+    onBlur?.();
   }
 
   function increment() {
-    !hasFocus && setHasFocus(true);
+    if (!hasFocus) setHasFocus(true);
 
     setRawValue((rawValue) => {
       const incremented = enableCents ? rawValue + step : Math.floor(rawValue + step);
@@ -105,7 +105,7 @@ function ControlInput({
   }
 
   function decrement() {
-    !hasFocus && setHasFocus(true);
+    if (!hasFocus) setHasFocus(true);
 
     setRawValue((rawValue) => {
       const decremented = enableCents ? rawValue - step : Math.floor(rawValue - step);
@@ -154,7 +154,7 @@ function ControlInput({
           caretHidden={caretHidden}
           editable={!disabled}
           keyboardType="numeric"
-          autoCompleteType="off"
+          autoComplete="off"
           value={formattedValue}
           testID={testID}
           style={[styles.input, computedInputStyles]}

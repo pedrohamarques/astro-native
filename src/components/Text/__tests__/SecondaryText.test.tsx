@@ -5,8 +5,8 @@ import { SecondaryTextVerySmall, SecondaryTextSmall, SecondaryTextMedium, Second
 
 describe('Text', () => {
   describe('SecondaryTextVerySmall', () => {
-    it('renders correctly', () => {
-      const { getByText } = render(
+    it('renders correctly', async () => {
+      const { getByText } = await render(
         <SecondaryTextVerySmall>The quick brown fox jumps over the lazy dog</SecondaryTextVerySmall>
       );
 
@@ -20,8 +20,8 @@ describe('Text', () => {
       );
     });
 
-    it('renders with bold', () => {
-      const { getByText } = render(
+    it('renders with bold', async () => {
+      const { getByText } = await render(
         <SecondaryTextVerySmall bold>The quick brown fox jumps over the lazy dog</SecondaryTextVerySmall>
       );
 
@@ -37,8 +37,8 @@ describe('Text', () => {
   });
 
   describe('SecondaryTextSmall', () => {
-    it('renders correctly', () => {
-      const { getByText } = render(
+    it('renders correctly', async () => {
+      const { getByText } = await render(
         <SecondaryTextSmall>The quick brown fox jumps over the lazy dog</SecondaryTextSmall>
       );
 
@@ -52,8 +52,8 @@ describe('Text', () => {
       );
     });
 
-    it('renders with bold', () => {
-      const { getByText } = render(
+    it('renders with bold', async () => {
+      const { getByText } = await render(
         <SecondaryTextSmall bold>The quick brown fox jumps over the lazy dog</SecondaryTextSmall>
       );
 
@@ -69,8 +69,8 @@ describe('Text', () => {
   });
 
   describe('SecondaryTextMedium', () => {
-    it('renders correctly', () => {
-      const { getByText } = render(
+    it('renders correctly', async () => {
+      const { getByText } = await render(
         <SecondaryTextMedium>The quick brown fox jumps over the lazy dog</SecondaryTextMedium>
       );
 
@@ -84,8 +84,8 @@ describe('Text', () => {
       );
     });
 
-    it('renders with bold', () => {
-      const { getByText } = render(
+    it('renders with bold', async () => {
+      const { getByText } = await render(
         <SecondaryTextMedium bold>The quick brown fox jumps over the lazy dog</SecondaryTextMedium>
       );
 
@@ -101,8 +101,8 @@ describe('Text', () => {
   });
 
   describe('SecondaryTextLarge', () => {
-    it('renders correctly', () => {
-      const { getByText } = render(
+    it('renders correctly', async () => {
+      const { getByText } = await render(
         <SecondaryTextLarge>The quick brown fox jumps over the lazy dog</SecondaryTextLarge>
       );
 
@@ -116,8 +116,8 @@ describe('Text', () => {
       );
     });
 
-    it('renders with bold', () => {
-      const { getByText } = render(
+    it('renders with bold', async () => {
+      const { getByText } = await render(
         <SecondaryTextLarge bold>The quick brown fox jumps over the lazy dog</SecondaryTextLarge>
       );
 

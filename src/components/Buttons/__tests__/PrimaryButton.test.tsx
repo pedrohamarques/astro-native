@@ -12,8 +12,8 @@ const props = {
 };
 
 describe('Primary Button', () => {
-  it('renders correctly with default props', () => {
-    const { getByText, getByTestId } = render(<PrimaryButton text="MyButton" {...props} />);
+  it('renders correctly with default props', async () => {
+    const { getByText, getByTestId } = await render(<PrimaryButton text="MyButton" {...props} />);
     const button = getByTestId('PrimaryButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
     const text = getByText('MyButton');
@@ -44,8 +44,8 @@ describe('Primary Button', () => {
     );
   });
 
-  it('renders correctly with color Mars', () => {
-    const { getByText, getByTestId } = render(<PrimaryButton color="mars" text="MyButton" {...props} />);
+  it('renders correctly with color Mars', async () => {
+    const { getByText, getByTestId } = await render(<PrimaryButton color="mars" text="MyButton" {...props} />);
     const button = getByTestId('PrimaryButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
     const text = getByText('MyButton');
@@ -76,8 +76,8 @@ describe('Primary Button', () => {
     );
   });
 
-  it('renders correctly with color Venus', () => {
-    const { getByText, getByTestId } = render(<PrimaryButton color="venus" text="MyButton" {...props} />);
+  it('renders correctly with color Venus', async () => {
+    const { getByText, getByTestId } = await render(<PrimaryButton color="venus" text="MyButton" {...props} />);
     const button = getByTestId('PrimaryButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
     const text = getByText('MyButton');
@@ -108,8 +108,8 @@ describe('Primary Button', () => {
     );
   });
 
-  it('renders correctly with color Uranus', () => {
-    const { getByText, getByTestId } = render(<PrimaryButton color="uranus" text="MyButton" {...props} />);
+  it('renders correctly with color Uranus', async () => {
+    const { getByText, getByTestId } = await render(<PrimaryButton color="uranus" text="MyButton" {...props} />);
     const button = getByTestId('PrimaryButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
     const text = getByText('MyButton');
@@ -140,8 +140,8 @@ describe('Primary Button', () => {
     );
   });
 
-  it('renders correctly with color Earth', () => {
-    const { getByText, getByTestId } = render(<PrimaryButton color="earth" text="MyButton" {...props} />);
+  it('renders correctly with color Earth', async () => {
+    const { getByText, getByTestId } = await render(<PrimaryButton color="earth" text="MyButton" {...props} />);
     const button = getByTestId('PrimaryButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
     const text = getByText('MyButton');
@@ -172,8 +172,8 @@ describe('Primary Button', () => {
     );
   });
 
-  it('renders correctly when loading is true', () => {
-    const { getByTestId, rerender } = render(<PrimaryButton text="MyButton" loading {...props} />);
+  it('renders correctly when loading is true', async () => {
+    const { getByTestId, rerender } = await render(<PrimaryButton text="MyButton" loading {...props} />);
     const button = getByTestId('PrimaryButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
 
@@ -191,20 +191,20 @@ describe('Primary Button', () => {
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.space100);
 
     // loading and Earth color
-    rerender(<PrimaryButton text="MyButton" color="earth" loading {...props} />);
+    await rerender(<PrimaryButton text="MyButton" color="earth" loading {...props} />);
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.moon900);
 
     // loading and Venus color
-    rerender(<PrimaryButton text="MyButton" color="venus" loading {...props} />);
+    await rerender(<PrimaryButton text="MyButton" color="venus" loading {...props} />);
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.space100);
 
     // loading and Mars color
-    rerender(<PrimaryButton text="MyButton" color="mars" loading {...props} />);
+    await rerender(<PrimaryButton text="MyButton" color="mars" loading {...props} />);
     expect(getByTestId('BaseButton.ActivityIndicator').props.color).toEqual(colors.space100);
   });
 
-  it('renders correctly when disabled is true', () => {
-    const { getByTestId, getByText } = render(<PrimaryButton text="MyButton" disabled {...props} />);
+  it('renders correctly when disabled is true', async () => {
+    const { getByTestId, getByText } = await render(<PrimaryButton text="MyButton" disabled {...props} />);
     const button = getByTestId('PrimaryButton');
     const buttonStyle = Object.assign({}, ...button.props.style);
     const text = getByText('MyButton');
@@ -235,11 +235,11 @@ describe('Primary Button', () => {
     );
   });
 
-  it('fires onPress prop when pressed', () => {
-    const { getByTestId } = render(<PrimaryButton color="earth" text="MyButton" {...props} />);
+  it('fires onPress prop when pressed', async () => {
+    const { getByTestId } = await render(<PrimaryButton color="earth" text="MyButton" {...props} />);
     const button = getByTestId('PrimaryButton');
 
-    fireEvent.press(button);
+    await fireEvent.press(button);
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });

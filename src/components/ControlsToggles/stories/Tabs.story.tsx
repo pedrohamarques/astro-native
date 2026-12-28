@@ -4,10 +4,10 @@ import { storiesOf } from '@storybook/react-native';
 import { boolean, select } from '@storybook/addon-knobs';
 import { Colors, colors } from '@magnetis/astro-galaxy-tokens';
 
-import sizes from '@tokens/sizes';
+import sizes from '../../../tokens/sizes';
 import { Tabs } from '..';
 import type { TabItem } from '..';
-import { colorOptions, colorOptionsWithTransparent, sizeOptions } from '@root/storybook/options';
+import { colorOptions, colorOptionsWithTransparent, sizeOptions } from '../../../../storybook/options';
 
 const items: TabItem[] = [
   { label: 'Item #1', icon: 'Cake', value: 'item-1' },

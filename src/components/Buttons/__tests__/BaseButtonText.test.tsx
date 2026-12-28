@@ -5,8 +5,8 @@ import { colors } from '@magnetis/astro-galaxy-tokens';
 import BaseButtonText from '../BaseButtonText';
 
 describe('BaseButtonText', () => {
-  it('renders correctly with default props', () => {
-    const { getByText } = render(<BaseButtonText color={colors.uranus500}>text</BaseButtonText>);
+  it('renders correctly with default props', async () => {
+    const { getByText } = await render(<BaseButtonText color={colors.uranus500}>text</BaseButtonText>);
 
     expect(getByText('text').props.style[0]).toEqual(
       expect.objectContaining({

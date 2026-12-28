@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState, useMemo, useCallback } from 'react';
+import React, { ComponentRef, useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { TextInput as RNTextInput, Pressable, StyleSheet, View } from 'react-native';
 
-import { lato } from '@tokens/fonts';
-import { getFontSize } from '@tokens/utils';
+import { lato } from '../../tokens/fonts';
+import { getFontSize } from '../../tokens/utils';
 
 import { getInputBackgroundColor, getInputBorderColor } from './utils';
 import InputLabel from './InputLabel';
@@ -34,7 +34,7 @@ function TextAreaInput({
   testID = 'TextAreaInput.Input',
   ...props
 }: TextAreaInputProps) {
-  const inputRef = useRef<RNTextInput>(null);
+  const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
   const hasValue = Boolean(props.defaultValue) || Boolean(props.value);
 
   const [isEmpty, setIsEmpty] = useState(!hasValue);
@@ -64,8 +64,8 @@ function TextAreaInput({
   );
 
   useEffect(() => {
-    if (!Boolean(props.value) !== isEmpty) {
-      setIsEmpty(!Boolean(props.value));
+    if (!props.value !== isEmpty) {
+      setIsEmpty(!props.value);
     }
   }, [props.value]);
 
@@ -73,18 +73,18 @@ function TextAreaInput({
 
   const handleInputFocus = useCallback(() => {
     setHasFocus(true);
-    onFocus && onFocus();
+    onFocus?.();
   }, [onFocus, setHasFocus]);
 
   const handleInputBlur = useCallback(() => {
     setHasFocus(false);
-    onBlur && onBlur();
+    onBlur?.();
   }, [onBlur, setHasFocus]);
 
   const handleOnChangeText = useCallback(
     (value: string) => {
-      if (!Boolean(value) !== isEmpty) {
-        setIsEmpty(!Boolean(value));
+      if (!value !== isEmpty) {
+        setIsEmpty(!value);
       }
       onChangeText(value);
     },

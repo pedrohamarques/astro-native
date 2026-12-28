@@ -2,7 +2,7 @@ import React from 'react';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 import { render } from '@testing-library/react-native';
 
-import { AlertIcon } from '@components/Icons';
+import { AlertIcon } from '../../Icons';
 
 import {
   getButtonPadding,
@@ -15,7 +15,7 @@ import {
 } from '../utils';
 
 describe('Button/utils', () => {
-  it('getButtonPadding', () => {
+  it('getButtonPadding', async () => {
     let options = {
       noHorizontalPadding: false,
       hasIcon: false,
@@ -44,14 +44,14 @@ describe('Button/utils', () => {
     expect(getButtonPadding('large', options)).toEqual({ paddingVertical: 8, paddingHorizontal: 32 });
   });
 
-  it('getIconSize', () => {
+  it('getIconSize', async () => {
     expect(getIconSize('very-small')).toEqual({ width: 24, height: 24 });
     expect(getIconSize('small')).toEqual({ width: 28, height: 28 });
     expect(getIconSize('medium')).toEqual({ width: 32, height: 32 });
     expect(getIconSize('large')).toEqual({ width: 48, height: 48 });
   });
 
-  it('getBorderRadius', () => {
+  it('getBorderRadius', async () => {
     let options = {
       noHorizontalPadding: false,
       hasIcon: false,
@@ -80,14 +80,14 @@ describe('Button/utils', () => {
     expect(getBorderRadius('large', options)).toBe(32);
   });
 
-  it('getLineHeight', () => {
+  it('getLineHeight', async () => {
     expect(getLineHeight('very-small')).toBe(18);
     expect(getLineHeight('small')).toBe(21);
     expect(getLineHeight('medium')).toBe(24);
     expect(getLineHeight('large')).toBe(36);
   });
 
-  it('getButtonMainColor', () => {
+  it('getButtonMainColor', async () => {
     expect(getButtonMainColor('venus')).toEqual(colors.venus400);
     expect(getButtonMainColor('uranus')).toEqual(colors.uranus500);
     expect(getButtonMainColor('mars')).toEqual(colors.mars500);
@@ -103,7 +103,7 @@ describe('Button/utils', () => {
     expect(getButtonMainColor('space', { outline: true })).toEqual(colors.moon100);
   });
 
-  it('getButtonSecondaryColor', () => {
+  it('getButtonSecondaryColor', async () => {
     expect(getButtonSecondaryColor('venus')).toEqual(colors.space100);
     expect(getButtonSecondaryColor('uranus')).toEqual(colors.space100);
     expect(getButtonSecondaryColor('mars')).toEqual(colors.space100);
@@ -111,17 +111,17 @@ describe('Button/utils', () => {
   });
 
   describe('getIcon', () => {
-    it('when iconName is valid, returns Icon', () => {
+    it('when iconName is valid, returns Icon', async () => {
       const Icon = getIcon('Alert');
-      const { getByTestId: getIconByTestId } = render(<Icon testID="Icon" />);
-      const { getByTestId } = render(<AlertIcon testID="Alert" />);
+      const { getByTestId: getIconByTestId } = await render(<Icon testID="Icon" />);
+      const { getByTestId } = await render(<AlertIcon testID="Alert" />);
 
       expect(getIconByTestId('Icon').props.id).toEqual(getByTestId('Alert').props.id);
     });
 
-    it('when iconName is not valid, returns null', () => {
+    it('when iconName is not valid, returns null', async () => {
       const Icon = getIcon('NotValidIconName');
-      const { queryByTestId } = render(<Icon testID="NotValidIconName" />);
+      const { queryByTestId } = await render(<Icon testID="NotValidIconName" />);
 
       expect(queryByTestId('Icon')).toBeNull();
     });

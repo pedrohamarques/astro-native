@@ -4,8 +4,8 @@ import InputErrorMessage from '../InputErrorMessage';
 import { colors } from '@magnetis/astro-galaxy-tokens';
 
 describe('InputErrorMessage', () => {
-  it('renders correctly when hasError is true', () => {
-    const { getByText, getByTestId } = render(<InputErrorMessage error="Error" hasError />);
+  it('renders correctly when hasError is true', async () => {
+    const { getByText, getByTestId } = await render(<InputErrorMessage error="Error" hasError />);
 
     expect(getByTestId('InputErrorMessage').props.style[0]).toEqual(expect.objectContaining({ margin: 5 }));
     expect(getByTestId('InputErrorMessage').props.style[1]).toEqual(expect.objectContaining({ opacity: 1 }));
@@ -18,8 +18,8 @@ describe('InputErrorMessage', () => {
     );
   });
 
-  it('renders correctly when hasError is false', () => {
-    const { getByText, getByTestId } = render(<InputErrorMessage error="Error" hasError={false} />);
+  it('renders correctly when hasError is false', async () => {
+    const { getByText, getByTestId } = await render(<InputErrorMessage error="Error" hasError={false} />);
 
     expect(getByTestId('InputErrorMessage').props.style[0]).toEqual(expect.objectContaining({ margin: 5 }));
     expect(getByTestId('InputErrorMessage').props.style[1]).toEqual(expect.objectContaining({ opacity: 0 }));
