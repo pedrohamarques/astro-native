@@ -94,6 +94,26 @@ Pull requests target `main` of [pedrohamarques/astro-native](https://github.com/
 - add or update tests for changed behavior;
 - show new components in the example app and add their stories (`npm run storybook`).
 
+### Screenshots
+
+CI compares a screenshot of every story, in light and dark, with the one in
+[visual/__screenshots__/linux](../visual/__screenshots__/linux). When a check fails, download the
+`visual-differences` artifact of the run to see what changed.
+
+Text renders differently on each system, so only the screenshots taken on Linux are committed. When a
+change to how components look is intended, take them again in CI and commit the result:
+
+```bash
+git push -f origin HEAD:baselines/my-change # runs the "Visual baselines" workflow
+gh run watch
+rm -rf visual/__screenshots__/linux
+gh run download --name screenshots --dir visual/__screenshots__
+git push origin --delete baselines/my-change
+```
+
+To compare on your own machine, run `npx playwright install chromium` once. Then run
+`npm run test:visual -- --update-snapshots` before your change, and `npm run test:visual` after it.
+
 ### Releases
 
 Versions follow [Semantic Versioning](https://semver.org/). Add a changeset to every pull request
