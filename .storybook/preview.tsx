@@ -27,7 +27,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: { theme: 'light' },
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', options: { storySort: { order: ['Foundations'] } } },
 };
 
 const styles = StyleSheet.create({
