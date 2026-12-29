@@ -68,7 +68,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@pedrohalmeida/astro-tokens": "^0.3.0"
+    "@pedrohalmeida/astro-tokens": "^0.4.0"
   },
   "peerDependencies": {
     "@react-native-community/slider": ">=5.2.0",
