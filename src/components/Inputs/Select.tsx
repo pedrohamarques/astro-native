@@ -7,7 +7,7 @@ import useControllableState from '../../hooks/useControllableState';
 import ArrowChevronDownIcon from '../../icons/ArrowChevronDownIcon';
 import { useTheme } from '../../theme';
 import type { IconProps } from '../Icons/types';
-import BottomSheet from '../Overlays/BottomSheet';
+import { BottomSheetBase } from '../Overlays/BottomSheet';
 import Text from '../Text/Text';
 import { getWebFocusStyle, getWebKeyProps } from '../web';
 import Field from './Field';
@@ -178,7 +178,8 @@ function Select({
           </Text>
         </Pressable>
       </Field>
-      <BottomSheet
+      <BottomSheetBase
+        ownScroll
         testID="Select.Sheet"
         visible={open}
         title={label}
@@ -187,7 +188,7 @@ function Select({
         onClose={() => setOpen(false)}
       >
         <SelectOptions accessibilityLabel={label} options={options} selected={selected} onSelect={choose} />
-      </BottomSheet>
+      </BottomSheetBase>
     </>
   );
 }

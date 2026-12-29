@@ -55,7 +55,7 @@
     "lint": "eslint .",
     "typecheck": "tsc && npm run example typecheck",
     "test": "cross-env TZ=UTC jest",
-    "test:ci": "cross-env TZ=UTC jest --ci --coverage",
+    "test:ci": "cross-env TZ=UTC REACT_COMPILER=off jest --ci --coverage",
     "test:visual": "npm run build-storybook && playwright test",
     "icons": "node scripts/generate-icons.mjs",
     "build": "bob build",
@@ -103,6 +103,7 @@
     "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
     "@types/react-dom": "~19.3.0",
+    "babel-plugin-react-compiler": "^1.0.0",
     "commitizen": "^6.1.1",
     "conventional-changelog-conventionalcommits": "^10.4.3",
     "cross-env": "^10.1.0",
@@ -110,6 +111,7 @@
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
@@ -150,7 +152,8 @@
       [
         "module",
         {
-          "esm": true
+          "esm": true,
+          "configFile": true
         }
       ],
       [

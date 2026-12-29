@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Profiler } from 'react';
 import { StyleSheet } from 'react-native';
 import { fireEvent, render, act } from '@testing-library/react-native';
 
@@ -428,5 +428,22 @@ describe('TextInput', () => {
     expect(StyleSheet.flatten(getByTestId('TextInput.Container').props.style)).toEqual(
       expect.objectContaining({ backgroundColor: light.background.default, borderColor: light.border.strong })
     );
+  });
+
+  it('does not re-render while the user types in a field that already has text', async () => {
+    const onRender = jest.fn();
+    const { getByTestId } = await render(
+      <Profiler id="input" onRender={onRender}>
+        <TextInput label="Name" />
+      </Profiler>
+    );
+    await fireEvent.changeText(getByTestId('TextInput.Input'), 'a');
+    onRender.mockClear();
+
+    await fireEvent.changeText(getByTestId('TextInput.Input'), 'ab');
+    await fireEvent.changeText(getByTestId('TextInput.Input'), 'abc');
+
+    // React may render once more before it sees that the state did not change.
+    expect(onRender.mock.calls.length).toBeLessThanOrEqual(1);
   });
 });

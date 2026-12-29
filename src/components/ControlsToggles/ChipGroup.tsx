@@ -74,13 +74,13 @@ function ChipGroup({
     selectedIndex,
     select
   );
-  const reveal = useRevealSelected(selectedIndex);
-  useImperativeHandle(ref, () => reveal.ref.current!, []);
+  const { ref: scrollRef, scrollProps, onItemLayout } = useRevealSelected(selectedIndex);
+  useImperativeHandle(ref, () => scrollRef.current!, [scrollRef]);
 
   return (
     <ScrollView
-      {...reveal.scrollProps}
-      ref={reveal.ref}
+      {...scrollProps}
+      ref={scrollRef}
       testID={testID}
       role="radiogroup"
       aria-label={accessibilityLabel}
@@ -92,7 +92,7 @@ function ChipGroup({
       {items.map((item, index) => (
         <ChipBase
           {...getItemProps(index)}
-          onLayout={reveal.onItemLayout(index)}
+          onLayout={onItemLayout(index)}
           key={item.value}
           testID={`${testID}.Item-${item.value}`}
           role="radio"

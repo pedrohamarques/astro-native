@@ -1,6 +1,7 @@
 const js = require('@eslint/js');
 const { defineConfig, globalIgnores } = require('eslint/config');
 const prettier = require('eslint-plugin-prettier/recommended');
+const reactHooks = require('eslint-plugin-react-hooks');
 const globals = require('globals');
 const tseslint = require('typescript-eslint');
 
@@ -17,6 +18,8 @@ module.exports = defineConfig(
   js.configs.recommended,
   tseslint.configs.recommended,
   prettier,
+  // Also reports what keeps the React Compiler from optimizing a component.
+  reactHooks.configs.flat.recommended,
   { files: ['**/*.mjs'], languageOptions: { globals: globals.node } },
   {
     files: ['**/*.js', '**/*.cjs'],

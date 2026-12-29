@@ -48,6 +48,9 @@ const countries = [
   { label: 'Portugal', value: 'pt' },
 ];
 
+// Enough to scroll through, to try the virtualized list.
+const numbers = Array.from({ length: 500 }, (_, index) => ({ label: `Number ${index + 1}`, value: index + 1 }));
+
 const contacts = [
   { label: 'Email', value: 'email' },
   { label: 'Phone', value: 'phone' },
@@ -211,6 +214,7 @@ function Inputs() {
       <Astro.TextInput label="With help" helperText="As written on your document" startIcon={HeartIcon} />
       <Astro.SearchInput label="Search" />
       <Astro.Select label="Country" options={countries} />
+      <Astro.Select label="Long list" options={numbers} defaultValue={400} />
       <Astro.DateInput label="Date of birth" maxDate={new Date()} />
       <Astro.CheckboxGroup accessibilityLabel="Contact me by" options={contacts} inline />
       <Astro.TextAreaInput label="Notes" value={text} onChangeText={setText} showCount maxLength={140} />

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text } from 'react-native';
 import { act, fireEvent, render } from '@testing-library/react-native';
 import { themes } from '@pedrohalmeida/astro-tokens/native';
@@ -95,7 +95,10 @@ describe('ToastProvider', () => {
   it('closes a toast with its button, or from code', async () => {
     let api: ReturnType<typeof useToast>;
     function Capture() {
-      api = useToast();
+      const toast = useToast();
+      useEffect(() => {
+        api = toast;
+      });
       return null;
     }
     const { queryByText, getByRole } = await render(

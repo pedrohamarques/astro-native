@@ -1,7 +1,6 @@
-import React, { useEffect, useRef, useMemo } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Platform, StyleSheet, Text } from 'react-native';
 
-import useDidMount from '../../hooks/useDidMount';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import { durations, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 import { getInputLabelColor, getInputLabelFontSize, getLabelPosition, getInputBackgroundColor } from './utils';
@@ -33,11 +32,12 @@ function InputLabel({
   label,
   disableAnimation = false,
 }: InputLabelProps) {
-  const didMount = useDidMount();
   const theme = useTheme();
   const reducedMotion = useReducedMotion();
   const expandLabel = !disableAnimation && !hasFocus && isEmpty;
-  const labelAnim = useRef(new Animated.Value(getLabelPosition({ expandLabel, large }))).current;
+  const position = getLabelPosition({ expandLabel, large });
+  const [labelAnim] = useState(() => new Animated.Value(position));
+  const shownPosition = useRef(position);
 
   // Not the library's `Text`: the label grows and shrinks, so it cannot take the line height of a variant.
   const computedTextStyles = {
@@ -45,31 +45,28 @@ function InputLabel({
     color: getInputLabelColor(theme, { disabled, hasError, validated, hasFocus }),
   };
 
-  const computedLabelContainerStyles = useMemo(
-    () => ({
-      backgroundColor: getInputBackgroundColor(theme, { disabled }),
-      top: large ? -8 : -6,
-      start,
-    }),
-    [theme, large, disabled, start]
-  );
+  const computedLabelContainerStyles = {
+    backgroundColor: getInputBackgroundColor(theme, { disabled }),
+    top: large ? -8 : -6,
+    start,
+  };
 
   useEffect(() => {
-    if (didMount) {
-      const position = getLabelPosition({ expandLabel, large });
-      labelAnim.stopAnimation();
+    // The label starts in place, so there is nothing to move until the position changes.
+    if (shownPosition.current === position) return;
+    shownPosition.current = position;
+    labelAnim.stopAnimation();
 
-      if (reducedMotion || disableAnimation) {
-        labelAnim.setValue(position);
-      } else {
-        Animated.timing(labelAnim, {
-          useNativeDriver: Platform.OS !== 'web',
-          duration: durations[200],
-          toValue: position,
-        }).start();
-      }
+    if (reducedMotion || disableAnimation) {
+      labelAnim.setValue(position);
+    } else {
+      Animated.timing(labelAnim, {
+        useNativeDriver: Platform.OS !== 'web',
+        duration: durations[200],
+        toValue: position,
+      }).start();
     }
-  }, [expandLabel, large, reducedMotion, disableAnimation]);
+  }, [position, reducedMotion, disableAnimation, labelAnim]);
 
   return (
     <Animated.View

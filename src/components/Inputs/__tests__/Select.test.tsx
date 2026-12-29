@@ -1,5 +1,5 @@
 import React from 'react';
-import { Platform } from 'react-native';
+import { FlatList, Platform } from 'react-native';
 import { act, fireEvent, render } from '@testing-library/react-native';
 
 import Select from '../Select';
@@ -128,5 +128,64 @@ describe('Select', () => {
     await key('Select.Option.cl', ' ');
     expect(onValueChange).toHaveBeenCalledWith('cl', expect.anything());
     expect(getByTestId('Select.Input').props.accessibilityState.expanded).toBe(false);
+  });
+
+  describe('with many options', () => {
+    const many = Array.from({ length: 200 }, (_, index) => ({ label: `Option ${index}`, value: index }));
+
+    afterEach(() => jest.restoreAllMocks());
+
+    it('renders only some of them', async () => {
+      const { getByTestId, queryByTestId } = await render(<Select label="Number" options={many} />);
+      await fireEvent.press(getByTestId('Select.Input'));
+
+      expect(getByTestId('Select.Option.0')).toBeTruthy();
+      expect(queryByTestId('Select.Option.199')).toBeNull();
+    });
+
+    it('opens on the selected one, without rendering the options above', async () => {
+      const { getByTestId, queryByTestId } = await render(<Select label="Number" options={many} defaultValue={150} />);
+      await fireEvent.press(getByTestId('Select.Input'));
+
+      expect(getByTestId('Select.List').props.initialScrollIndex).toBe(148);
+      expect(getByTestId('Select.Option.150')).toBeTruthy();
+      expect(queryByTestId('Select.Option.0')).toBeNull();
+
+      await fireEvent.scroll(getByTestId('Select.List'), {
+        nativeEvent: {
+          contentOffset: { y: 7000 },
+          contentSize: { height: 9600, width: 400 },
+          layoutMeasurement: { height: 600, width: 400 },
+        },
+      });
+      expect(getByTestId('Select.List').props.initialScrollIndex).toBeUndefined();
+    });
+
+    it('places the options by their height', async () => {
+      const options = [
+        { label: 'One', value: 1 },
+        { label: 'Two', value: 2, description: 'Second' },
+        { label: 'Three', value: 3 },
+      ];
+      const { getByTestId } = await render(<Select label="Number" options={options} />);
+      await fireEvent.press(getByTestId('Select.Input'));
+      const { getItemLayout } = getByTestId('Select.List').props;
+      const [first, second, third] = [0, 1, 2].map((index) => getItemLayout(options, index));
+
+      expect(second.length).toBeGreaterThan(first.length);
+      expect(third.offset).toBe(first.length + second.length);
+    });
+
+    it('scrolls to an option that the arrow keys reach before it is rendered', async () => {
+      Platform.OS = 'web';
+      const scroll = jest.spyOn(FlatList.prototype, 'scrollToIndex').mockImplementation(() => {});
+      const { getByTestId } = await render(<Select label="Number" options={many} />);
+      await fireEvent.press(getByTestId('Select.Input'));
+
+      await act(async () => getByTestId('Select.Option.0').props.onKeyDown({ key: 'ArrowUp', preventDefault() {} }));
+
+      expect(scroll).toHaveBeenCalledWith({ index: 199, viewPosition: 0.5, animated: false });
+      expect(getByTestId('Select.Option.0').props['aria-setsize']).toBe(200);
+    });
   });
 });

@@ -1,4 +1,13 @@
-import React, { cloneElement, ComponentRef, ReactElement, Ref, useEffect, useId, useRef, useState } from 'react';
+import React, {
+  cloneElement,
+  ComponentRef,
+  ReactElement,
+  Ref,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useState,
+} from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import type { AccessibilityProps, GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
@@ -33,37 +42,39 @@ export interface TooltipProps {
  */
 function Tooltip({ ref, style, label, children, placement = 'top', testID = 'Tooltip' }: TooltipProps) {
   const [anchor, setAnchor] = useState<Rect>();
-  const trigger = useRef<ComponentRef<typeof View>>(null);
-  const closing = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // State rather than refs, which the handlers given to the trigger must not read.
+  const [trigger, setTrigger] = useState<ComponentRef<typeof View> | null>(null);
+  const [closing, setClosing] = useState(false);
   const descriptionId = useId();
   const web = Platform.OS === 'web';
 
-  useEffect(() => () => clearTimeout(closing.current), []);
+  useImperativeHandle(ref, () => trigger!, [trigger]);
 
   function open() {
-    clearTimeout(closing.current);
-    trigger.current?.measureInWindow((x, y, width, height) => setAnchor({ x, y, width, height }));
+    setClosing(false);
+    trigger?.measureInWindow((x, y, width, height) => setAnchor({ x, y, width, height }));
   }
 
   function close() {
-    clearTimeout(closing.current);
+    setClosing(false);
     setAnchor(undefined);
   }
 
   function closeSoon() {
-    clearTimeout(closing.current);
-    closing.current = setTimeout(close, CLOSE_DELAY);
+    setClosing(true);
   }
 
-  function setRef(node: ComponentRef<typeof View> | null) {
-    trigger.current = node;
-    if (typeof ref === 'function') ref(node);
-    else if (ref) ref.current = node;
-  }
+  useEffect(() => {
+    if (!closing) return;
+
+    const timeout = setTimeout(close, CLOSE_DELAY);
+
+    return () => clearTimeout(timeout);
+  }, [closing]);
 
   return (
     <View
-      ref={setRef}
+      ref={setTrigger}
       testID={testID}
       collapsable={false}
       style={[styles.wrapper, style]}
@@ -90,7 +101,7 @@ function Tooltip({ ref, style, label, children, placement = 'top', testID = 'Too
           anchor={anchor}
           placement={placement}
           onClose={close}
-          onPointerEnter={() => clearTimeout(closing.current)}
+          onPointerEnter={() => setClosing(false)}
           onPointerLeave={closeSoon}
         />
       )}
