@@ -10,3 +10,17 @@ updates:
       separator: '-'
     open-pull-requests-limit: 6
     target-branch: 'main'
+    ignore:
+      # React has to match the version inside React Native's renderer, and Expo
+      # expects the same one. Update both by hand with each Expo SDK upgrade.
+      # Listing the update types keeps security updates enabled.
+      - dependency-name: 'react'
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
+          - 'version-update:semver-patch'
+      - dependency-name: 'react-dom'
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
+          - 'version-update:semver-patch'
