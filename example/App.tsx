@@ -42,6 +42,17 @@ const tabs: TabItem[] = [
   { label: 'Disabled', value: 'disabled', disabled: true },
 ];
 
+const countries = [
+  { label: 'Brazil', value: 'br' },
+  { label: 'Chile', value: 'cl' },
+  { label: 'Portugal', value: 'pt' },
+];
+
+const contacts = [
+  { label: 'Email', value: 'email' },
+  { label: 'Phone', value: 'phone' },
+];
+
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const theme = Astro.useTheme();
 
@@ -197,7 +208,12 @@ function Inputs() {
       <Astro.TextInput label="Name" value={text} onChangeText={setText} />
       <Astro.TextInput label="Password" password value={text} onChangeText={setText} />
       <Astro.TextInput label="With error" error="This field is required" touched />
-      <Astro.TextAreaInput label="Notes" value={text} onChangeText={setText} />
+      <Astro.TextInput label="With help" helperText="As written on your document" startIcon={HeartIcon} />
+      <Astro.SearchInput label="Search" />
+      <Astro.Select label="Country" options={countries} />
+      <Astro.DateInput label="Date of birth" maxDate={new Date()} />
+      <Astro.CheckboxGroup accessibilityLabel="Contact me by" options={contacts} inline />
+      <Astro.TextAreaInput label="Notes" value={text} onChangeText={setText} showCount maxLength={140} />
       <Astro.MaskedInput label="Masked" placeholder="000.000.000-00" value={masked} onChangeText={setMasked} />
       <Astro.CurrencyInput label="Currency" placeholder="0,00" defaultValue={1234} />
       <Astro.ControlInput label="Amount" step={10} defaultValue={100} />
