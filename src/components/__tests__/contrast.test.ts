@@ -25,6 +25,8 @@ function textPairs(theme: Theme): Pair[] {
 
   return [
     ['text', text.primary, background.default],
+    ['text on a card', text.primary, background.elevated],
+    ['secondary text on a card', text.secondary, background.elevated],
     ['input labels and placeholder', text.secondary, background.default],
     ['input error message', feedback.danger.text, background.default],
     ['input validated label', feedback.success.text, background.default],

@@ -193,6 +193,11 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
             <Astro.Spinner size="large" />
           </Astro.Stack>
         </Section>
+        <Section title="Content">
+          <Astro.Card>
+            <Astro.Text variant="bodyMediumStrong">Card</Astro.Text>
+          </Astro.Card>
+        </Section>
         <Section title="Feedback">
           <Astro.Stack direction="row" gap={8} align="center" wrap>
             {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((intent) => (

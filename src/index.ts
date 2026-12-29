@@ -11,6 +11,9 @@ export * from './theme';
 // Layout
 export * from './components/Layout';
 
+// Content
+export * from './components/Content';
+
 // Feedback
 export * from './components/Feedback';
 

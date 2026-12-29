@@ -59,6 +59,7 @@ system setting.
 | Kind     | Components                                                                                |
 | -------- | ----------------------------------------------------------------------------------------- |
 | Layout   | `Box`, `Divider`, `Stack`                                                                 |
+| Content  | `Card`                                                                                    |
 | Feedback | `Badge`, `Spinner`, `Tag`                                                                 |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
@@ -75,6 +76,10 @@ each child:
   <Button onPress={save}>Save</Button>
 </Stack>
 ```
+
+`Card` is a surface that groups related content, on the elevated background of the theme. It takes the
+spacing props of `Box`, with a `padding` of `16` by default, and an `elevation` from `0` (no shadow) to
+`4`, which follows the `shadows` tokens and is `1` by default.
 
 `Divider` is a horizontal or vertical line, with the `thickness` of a `borders` token and an `inverse`
 style. `Spinner` shows that something is loading, and is named "Loading" unless given another
