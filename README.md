@@ -60,7 +60,8 @@ system setting.
 | -------- | ----------------------------------------------------------------------------------------- |
 | Layout   | `Box`, `Divider`, `Stack`                                                                 |
 | Content  | `Avatar`, `Card`, `ListItem`                                                                                  |
-| Feedback | `Badge`, `Banner`, `Spinner`, `Tag`, `Toast`, `ToastProvider`                             |
+| Feedback | `Badge`, `Banner`, `ProgressBar`, `Skeleton`, `Spinner`, `Tag`, `Toast`, `ToastProvider`  |
+| Navigation | `Header`                                                                               |
 | Overlays | `BottomSheet`, `Modal`, `Tooltip`                                                         |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `CheckboxGroup`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
@@ -114,6 +115,29 @@ without `count`; give a dot an `accessibilityLabel` when it means something. Bot
 
 `Banner` is a message that stays in the layout, with an `intent`, an optional `title`, one `action` and, with
 `onDismiss`, a close button.
+
+`ProgressBar` shows how much of a task is done, from `0` to `maxValue` (`100` by default), with an optional
+`label` and, with `showValue`, the percentage. Use a `Spinner` when the progress is not known.
+
+`Skeleton` holds the place of content that is loading, so the layout does not move when it arrives. Give it the
+`width` and `height` of that content, or make it a `circle`. Screen readers skip it, so give one of a group an
+`accessibilityLabel`:
+
+```tsx
+<ProgressBar label="Uploading photos" value={3} maxValue={8} showValue />
+<Stack gap={8}>
+  <Skeleton accessibilityLabel="Loading messages" width="60%" />
+  <Skeleton width="90%" />
+</Stack>
+```
+
+`Header` is the bar at the top of a screen, with a `title`, an optional `subtitle` and actions as `trailing`. With
+`onBack` it has a back button, which `leading` replaces. The title is the level 1 heading of the screen. Give it the
+top safe area as `topInset`:
+
+```tsx
+<Header title="Messages" onBack={goBack} trailing={<IconButton icon={TrashIcon} accessibilityLabel="Delete" />} />
+```
 
 A toast reports the result of an action over the screen. Put one `ToastProvider` around the app, inside the
 `ThemeProvider`, and call `useToast`:
@@ -189,7 +213,7 @@ it is set.
 <DateInput label="Date of birth" maxDate={new Date()} onValueChange={setBirthday} />
 ```
 
-When the system asks for reduced motion, `Spinner` stands still, and `Toggle`, `Modal`, `BottomSheet` and the input
+When the system asks for reduced motion, `Spinner` and `Skeleton` stand still, and `Toggle`, `Modal`, `BottomSheet` and the input
 labels move at once.
 
 `Text` uses `bodyMedium` unless given another `variant`, in the primary text color of the theme.
@@ -218,7 +242,7 @@ Every component accepts `ref` and `style`. Components that hold a value work con
 The library names some controls itself, in English. Override these names to translate them:
 `showPasswordLabel` and `hidePasswordLabel` on `TextInput`, `incrementLabel` and `decrementLabel` on
 `ControlInput`, `clearLabel` on `SearchInput`, `invalidDateMessage` on `DateInput`,
-`accessibilityLabel` on `Spinner`, `closeLabel` on `Modal`, `BottomSheet` and `Select`, and `dismissLabel` on
+`accessibilityLabel` on `Spinner` and `ProgressBar`, `backLabel` on `Header`, `closeLabel` on `Modal`, `BottomSheet` and `Select`, and `dismissLabel` on
 `Banner` and `ToastProvider`.
 
 ## Icons
