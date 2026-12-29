@@ -75,6 +75,9 @@ function Buttons() {
       <Astro.Button variant="outline" intent="danger" onPress={press}>
         Outline
       </Astro.Button>
+      <Astro.Button variant="subtle" onPress={press}>
+        Subtle
+      </Astro.Button>
       <Astro.Button startIcon={HeartIcon} onPress={press}>
         Icon and label
       </Astro.Button>
@@ -185,6 +188,20 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
             <Astro.Spinner />
             <Astro.Divider orientation="vertical" thickness={2} />
             <Astro.Spinner size="large" />
+          </Astro.Stack>
+        </Section>
+        <Section title="Feedback">
+          <Astro.Stack direction="row" gap={8} align="center" wrap>
+            {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((intent) => (
+              <Astro.Tag key={intent} intent={intent}>
+                {intent}
+              </Astro.Tag>
+            ))}
+            <Astro.Tag intent="success" variant="solid" icon={HeartIcon}>
+              Solid
+            </Astro.Tag>
+            <Astro.Badge count={3} accessibilityLabel="3 unread messages" />
+            <Astro.Badge accessibilityLabel="Online" intent="success" />
           </Astro.Stack>
         </Section>
         <Buttons />

@@ -52,6 +52,32 @@ describe('Button', () => {
     });
   });
 
+  it.each(intents)('paints a subtle %s button with the subtle background', async (intent) => {
+    const { getByTestId, getByText } = await render(
+      <Button testID="button" variant="subtle" intent={intent}>
+        Go
+      </Button>
+    );
+    const { backgroundSubtle, foreground } = colorsOf(intent);
+
+    expect(style(getByTestId('button'))).toMatchObject({
+      backgroundColor: backgroundSubtle,
+      borderColor: backgroundSubtle,
+    });
+    expect(style(getByText('Go'))).toMatchObject({ color: foreground });
+  });
+
+  it('paints a disabled subtle button as disabled', async () => {
+    const { getByTestId, getByText } = await render(
+      <Button testID="button" variant="subtle" disabled>
+        Go
+      </Button>
+    );
+
+    expect(style(getByTestId('button'))).toMatchObject({ backgroundColor: light.background.disabled });
+    expect(style(getByText('Go'))).toMatchObject({ color: light.text.disabled });
+  });
+
   it.each([
     ['very-small', 20, 12],
     ['small', 24, 12],

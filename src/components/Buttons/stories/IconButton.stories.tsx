@@ -9,7 +9,7 @@ const meta = {
   component: IconButton,
   args: { icon: TrashIcon, accessibilityLabel: 'Delete', onPress: fn() },
   argTypes: {
-    variant: { control: 'select', options: ['solid', 'outline', 'ghost'] },
+    variant: { control: 'select', options: ['solid', 'subtle', 'outline', 'ghost'] },
     intent: { control: 'select', options: ['primary', 'success', 'danger', 'neutral', 'inverse'] },
     size: { control: 'select', options: ['very-small', 'small', 'medium', 'large'] },
   },
@@ -19,6 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Solid: Story = {};
+export const Subtle: Story = { args: { variant: 'subtle' } };
 export const Outline: Story = { args: { variant: 'outline' } };
 export const Ghost: Story = { args: { variant: 'ghost' } };
 export const Disabled: Story = { args: { disabled: true } };

@@ -31,8 +31,14 @@ function textPairs(theme: Theme): Pair[] {
     ['unselected Selection item', action.foreground, background.subtle],
     ['inverse solid button', action.inverse.text, action.inverse.background],
     ['inverse outline button', action.inverse.foreground, background.inverse],
+    ['inverse subtle button', action.inverse.foreground, action.inverse.backgroundSubtle],
+    ...(['info', 'success', 'warning', 'danger'] as const).flatMap<Pair>((status) => [
+      [`${status} subtle tag`, feedback[status].text, feedback[status].background],
+      [`${status} solid tag and badge`, feedback[status].onSolid, feedback[status].solid],
+    ]),
     ...Object.entries(intents).flatMap<Pair>(([intent, colors]) => [
       [`${intent} solid button`, colors.text, colors.background],
+      [`${intent} subtle button`, colors.foreground, colors.backgroundSubtle],
       [`${intent} outline button and link`, colors.foreground, background.default],
     ]),
   ];

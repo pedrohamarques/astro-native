@@ -63,6 +63,16 @@ export function getButtonColors(theme: Theme, { variant, intent, disabled, press
     return { backgroundColor, borderColor: backgroundColor, textColor: disabled ? theme.text.disabled : colors.text };
   }
 
+  if (variant === 'subtle') {
+    const backgroundColor = disabled ? theme.background.disabled : colors.backgroundSubtle;
+
+    return {
+      backgroundColor,
+      borderColor: backgroundColor,
+      textColor: disabled ? theme.text.disabled : colors.foreground,
+    };
+  }
+
   const textColor = disabled
     ? theme.text.disabled
     : variant === 'link' && pressed

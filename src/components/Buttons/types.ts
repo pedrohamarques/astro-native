@@ -8,7 +8,7 @@ export type ButtonSize = Size;
 
 export type ButtonIntent = 'primary' | 'success' | 'danger' | 'neutral' | 'inverse';
 
-export type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'link';
+export type ButtonVariant = 'solid' | 'subtle' | 'outline' | 'ghost' | 'link';
 
 interface CommonButtonProps extends Omit<PressableProps, 'children'> {
   ref?: Ref<ComponentRef<typeof View>>;

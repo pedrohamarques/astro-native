@@ -59,7 +59,7 @@ system setting.
 | Kind     | Components                                                                                |
 | -------- | ----------------------------------------------------------------------------------------- |
 | Layout   | `Box`, `Divider`, `Stack`                                                                 |
-| Feedback | `Spinner`                                                                                 |
+| Feedback | `Badge`, `Spinner`, `Tag`                                                                 |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `Radio`, `RadioGroup`, `Selection`, `Slider`, `Tabs`, `Toggle`              |
 | Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`               |
@@ -80,6 +80,16 @@ each child:
 style. `Spinner` shows that something is loading, and is named "Loading" unless given another
 `accessibilityLabel`.
 
+`Tag` is a short label, such as the status of an order, and cannot be pressed. `Badge` is a count, or a dot
+without `count`; give a dot an `accessibilityLabel` when it means something. Both take an `intent`:
+`neutral`, `info`, `success`, `warning`, `danger` or `inverse`. `Tag` is `subtle` unless its `variant` is
+`solid`. Do not rely on the color alone to tell the meaning.
+
+```tsx
+<Tag intent="success">Paid</Tag>
+<Badge count={3} accessibilityLabel="3 unread messages" />
+```
+
 When the system asks for reduced motion, `Spinner` stands still, and `Toggle` and the input labels move
 at once.
 
@@ -94,8 +104,8 @@ levels in order, or set `aria-level`, or `role="none"` for text that is not a he
 </Text>
 ```
 
-`Button` has the variants `solid` (default), `outline`, `ghost` and `link`. `IconButton` has the
-first three, and needs an `accessibilityLabel`.
+`Button` has the variants `solid` (default), `subtle`, `outline`, `ghost` and `link`. `IconButton` has the
+first four, and needs an `accessibilityLabel`.
 
 `Button`, `IconButton`, `Selection` and `Tabs` take a `size` of `very-small`, `small`, `medium`
 (default) or `large`, and inputs take `medium` or `large`. No component adds space around itself, so
