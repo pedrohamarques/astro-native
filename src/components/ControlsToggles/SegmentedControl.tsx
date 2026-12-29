@@ -121,6 +121,8 @@ function SegmentedControl({
               { backgroundColor, paddingVertical: VERTICAL_PADDING[size] },
               getWebTargetStyle(),
               getWebFocusStyle(theme.border.focus),
+              // Keeps the focus outline apart from a selected item, which has its color.
+              styles.focusOffset,
               hovered && !active && { opacity: HOVER_OPACITY },
             ]}
           >
@@ -136,6 +138,7 @@ function SegmentedControl({
 }
 
 const styles = StyleSheet.create({
+  focusOffset: { outlineOffset: 2 },
   track: { flexDirection: 'row', alignSelf: 'stretch', padding: sizes[4], borderRadius: radius.full },
   // A basis of zero gives every segment the same width, whatever its label.
   segment: {

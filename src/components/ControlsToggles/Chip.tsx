@@ -58,6 +58,8 @@ export function ChipBase({ style, label, selected, icon: Icon, disabled, size, .
         },
         getWebTargetStyle(),
         getWebFocusStyle(theme.border.focus),
+        // Keeps the focus outline apart from a selected item, which has its color.
+        styles.focusOffset,
         hovered && { opacity: HOVER_OPACITY },
         pressed && { opacity: opacity.pressed },
         style,
@@ -130,6 +132,7 @@ function Chip({
 }
 
 const styles = StyleSheet.create({
+  focusOffset: { outlineOffset: 2 },
   chip: {
     alignSelf: 'flex-start',
     flexDirection: 'row',
