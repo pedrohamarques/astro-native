@@ -290,6 +290,30 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
             <Astro.Badge count={3} accessibilityLabel="3 unread messages" />
             <Astro.Badge accessibilityLabel="Online" intent="success" />
           </Astro.Stack>
+          <Astro.ProgressBar label="Uploading photos" value={3} maxValue={8} showValue />
+          <Astro.Stack direction="row" gap={12} align="center">
+            <Astro.Skeleton circle />
+            <Astro.Stack gap={8} style={styles.fill}>
+              <Astro.Skeleton accessibilityLabel="Loading messages" width="60%" />
+              <Astro.Skeleton height={12} width="90%" />
+            </Astro.Stack>
+          </Astro.Stack>
+        </Section>
+        <Section title="Navigation">
+          <Astro.Header
+            title="Messages"
+            subtitle="3 unread"
+            onBack={() => {}}
+            trailing={
+              <Astro.IconButton
+                icon={ArchiveIcon}
+                variant="ghost"
+                intent="neutral"
+                size="small"
+                accessibilityLabel="Archive all"
+              />
+            }
+          />
         </Section>
         <Overlays />
         <Buttons />
@@ -335,6 +359,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  fill: { flex: 1 },
   content: { padding: 16, width: '100%', maxWidth: 480, alignSelf: 'center' },
   section: { marginBottom: 32, gap: 16 },
   heading: { fontSize: 20, fontWeight: 'bold' },
