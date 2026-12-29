@@ -13,6 +13,8 @@ interface BaseIconProps extends IconProps {
   children: ReactNode;
   viewBox?: string;
   id: string;
+  /** A view box for the gradient to span, in place of each shape's own box */
+  gradientArea?: string;
 }
 
 /** Turns numeric strings into numbers and leaves lengths such as `"100%"` alone. */
@@ -27,6 +29,7 @@ function BaseIcon({
   width = 32,
   children,
   gradient,
+  gradientArea,
   id,
   size,
   style,
@@ -46,7 +49,7 @@ function BaseIcon({
     <>
       {gradient && (
         <Defs>
-          <GradientConfig gradient={gradient} id={id} />
+          <GradientConfig gradient={gradient} id={id} area={gradientArea} />
         </Defs>
       )}
       {children}

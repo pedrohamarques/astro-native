@@ -1,3 +1,5 @@
+import { sizes } from '@pedrohalmeida/astro-tokens/native';
+
 import type { Theme } from '../../theme';
 import type { ButtonIntent, ButtonSize, ButtonVariant } from './types';
 import { getFontSize } from '../sizes';
@@ -7,6 +9,11 @@ interface getPropertiesOptionsParam {
   hasIcon: boolean;
 }
 
+const VERTICAL_PADDING = { 'very-small': sizes[4], small: sizes[8], medium: sizes[8], large: sizes[8] };
+const NARROW_PADDING = { 'very-small': sizes[4], small: sizes[8], medium: sizes[8], large: sizes[8] };
+const HORIZONTAL_PADDING = { 'very-small': sizes[20], small: sizes[24], medium: sizes[48], large: sizes[64] };
+const ICON_HORIZONTAL_PADDING = { 'very-small': sizes[12], small: sizes[12], medium: sizes[24], large: sizes[32] };
+
 /**
  * Calculates button padding according to button size and if should have horizontal padding
  * @param size Valid **ButtonSize**
@@ -14,35 +21,10 @@ interface getPropertiesOptionsParam {
  * @param options.noHorizontalPadding If button should have horizontal padding
  * @param options.hasIcon If button has an Icon
  */
-export function getButtonPadding(size: ButtonSize, options: getPropertiesOptionsParam) {
-  const { noHorizontalPadding, hasIcon } = options;
-  const noHorizontalPaddingValues = {
-    'very-small': 4,
-    small: 8,
-    medium: 8,
-    large: 8,
-  };
-  const regularHorizontalPadding = {
-    'very-small': 20,
-    small: 26,
-    medium: 46,
-    large: 64,
-  };
-  const regularVerticalPadding = {
-    'very-small': 4,
-    small: 8,
-    medium: 8,
-    large: 8,
-  };
+export function getButtonPadding(size: ButtonSize, { noHorizontalPadding, hasIcon }: getPropertiesOptionsParam) {
+  const horizontal = noHorizontalPadding ? NARROW_PADDING : hasIcon ? ICON_HORIZONTAL_PADDING : HORIZONTAL_PADDING;
 
-  if (noHorizontalPadding) {
-    return { paddingHorizontal: noHorizontalPaddingValues[size], paddingVertical: regularVerticalPadding[size] };
-  }
-
-  return {
-    paddingHorizontal: regularHorizontalPadding[size] / (hasIcon ? 2 : 1),
-    paddingVertical: regularVerticalPadding[size],
-  };
+  return { paddingHorizontal: horizontal[size], paddingVertical: VERTICAL_PADDING[size] };
 }
 
 /**
@@ -53,24 +35,6 @@ export function getIconSize(buttonSize: ButtonSize): { width: number; height: nu
   const size = getFontSize(buttonSize) * 2;
 
   return { width: size, height: size };
-}
-
-/**
- * Calculates button borderRadius according to button size
- * @param buttonSize Valid **ButtonSize**
- * @param options Options object
- * @param options.noHorizontalPadding If button should have horizontal padding
- * @param options.hasIcon If button has an Icon
- */
-export function getBorderRadius(size: ButtonSize, options: getPropertiesOptionsParam): number {
-  const padding = getButtonPadding(size, options).paddingVertical;
-  const fontSize = getFontSize(size);
-
-  if (options.noHorizontalPadding) {
-    return padding + fontSize * 2;
-  }
-
-  return padding + fontSize;
 }
 
 /**
@@ -97,6 +61,16 @@ export function getButtonColors(theme: Theme, { variant, intent, disabled, press
     const backgroundColor = disabled ? theme.background.disabled : colors.background;
 
     return { backgroundColor, borderColor: backgroundColor, textColor: disabled ? theme.text.disabled : colors.text };
+  }
+
+  if (variant === 'subtle') {
+    const backgroundColor = disabled ? theme.background.disabled : colors.backgroundSubtle;
+
+    return {
+      backgroundColor,
+      borderColor: backgroundColor,
+      textColor: disabled ? theme.text.disabled : colors.foreground,
+    };
   }
 
   const textColor = disabled

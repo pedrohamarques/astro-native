@@ -26,16 +26,6 @@ describe('RadioGroup', () => {
     expect(getByTestId('RadioGroup.Pizza'));
     expect(getByTestId('RadioGroup.Hamburguer'));
     expect(getByTestId('RadioGroup.Salad'));
-
-    expect(StyleSheet.flatten(getByTestId('RadioGroup.Wrapper.Pizza').props.style)).toEqual(
-      expect.objectContaining({ marginVertical: 12 })
-    );
-    expect(StyleSheet.flatten(getByTestId('RadioGroup.Wrapper.Hamburguer').props.style)).toEqual(
-      expect.objectContaining({ marginVertical: 12 })
-    );
-    expect(StyleSheet.flatten(getByTestId('RadioGroup.Wrapper.Salad').props.style)).toEqual(
-      expect.objectContaining({ marginVertical: 12 })
-    );
   });
 
   it('renders correctly with inline as true', async () => {
@@ -48,16 +38,6 @@ describe('RadioGroup', () => {
     expect(getByTestId('RadioGroup.Pizza'));
     expect(getByTestId('RadioGroup.Hamburguer'));
     expect(getByTestId('RadioGroup.Salad'));
-
-    expect(StyleSheet.flatten(getByTestId('RadioGroup.Wrapper.Pizza').props.style)).toEqual(
-      expect.objectContaining({ marginHorizontal: 12 })
-    );
-    expect(StyleSheet.flatten(getByTestId('RadioGroup.Wrapper.Hamburguer').props.style)).toEqual(
-      expect.objectContaining({ marginHorizontal: 12 })
-    );
-    expect(StyleSheet.flatten(getByTestId('RadioGroup.Wrapper.Salad').props.style)).toEqual(
-      expect.objectContaining({ marginHorizontal: 12 })
-    );
   });
 
   it('calls onValueChange when a diferent option is selected', async () => {

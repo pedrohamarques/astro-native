@@ -1,0 +1,35 @@
+# Takes the screenshots again and uploads them, for when a change to how components look is intended.
+# Push the branch to `baselines/<name>`, then download the `screenshots` artifact over `visual/__screenshots__`.
+name: Visual baselines
+
+on:
+  push:
+    branches: ['baselines/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Take screenshots
+    runs-on: ubuntu-latest
+    # The tag must match the `@playwright/test` version in package.json.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    env:
+      HUSKY: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build-storybook
+      # Starting empty drops the screenshots of stories that no longer exist.
+      - run: rm -rf visual/__screenshots__ && npx playwright test --update-snapshots
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: visual/__screenshots__
+          if-no-files-found: error

@@ -24,7 +24,7 @@ describe('Radio', () => {
       expect.objectContaining({
         width: 18,
         height: 18,
-        borderRadius: 18,
+        borderRadius: 512,
         marginEnd: 8,
       })
     );
@@ -56,7 +56,7 @@ describe('Radio', () => {
       expect.objectContaining({
         width: 18,
         height: 18,
-        borderRadius: 18,
+        borderRadius: 512,
         marginEnd: 8,
       })
     );
@@ -88,7 +88,7 @@ describe('Radio', () => {
       expect.objectContaining({
         width: 18,
         height: 18,
-        borderRadius: 18,
+        borderRadius: 512,
         marginEnd: 8,
       })
     );

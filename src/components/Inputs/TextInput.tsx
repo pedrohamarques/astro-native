@@ -1,16 +1,12 @@
-import React, { ComponentRef, useId, useImperativeHandle, useRef, useState } from 'react';
-import { Platform, TextInput as RNTextInput, StyleSheet, View } from 'react-native';
+import React, { ComponentRef, useImperativeHandle, useRef, useState } from 'react';
+import { TextInput as RNTextInput, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
-import { textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
-import { getInputBackgroundColor, getInputBorderColor } from './utils';
+import Field from './Field';
 import type { BaseInputProps } from './types';
-import { getFontSize } from '../sizes';
-import InputLabel from './InputLabel';
-import InputErrorMessage from './InputErrorMessage';
-import InputStatusIcon from './InputStatusIcon';
+import useField from './useField';
 import InputEyeToggle from './InputEyeToggle';
-import { useTheme } from '../../theme';
 
 interface TextInputProps extends BaseInputProps {
   /** Behaves as a password input when true */
@@ -36,7 +32,7 @@ function TextInput({
   validated = false,
   disabled = false,
   touched = false,
-  large = false,
+  size = 'medium',
   value,
   defaultValue,
   onBlur,
@@ -44,33 +40,30 @@ function TextInput({
   onChangeText,
   label,
   testID = 'TextInput.Input',
+  helperText,
+  startIcon,
+  endIcon,
   ...props
 }: TextInputProps) {
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
   useImperativeHandle(ref, () => inputRef.current!, []);
 
-  const theme = useTheme();
-  const errorId = useId();
   const [text, setText] = useState(defaultValue ?? '');
   const [hasFocus, setHasFocus] = useState(false);
   const [hidden, setHidden] = useState(true);
+  const field = useField({
+    size,
+    error,
+    touched,
+    validated,
+    disabled,
+    helperText,
+    hasStartIcon: Boolean(startIcon),
+    hasEndIcon: Boolean(endIcon),
+    hasAction: password,
+  });
 
   const isEmpty = !(value ?? text);
-  const hasError = touched && Boolean(error) && !disabled;
-  const isValidated = !hasError && !disabled && validated;
-
-  const baseSize = getFontSize(large ? 'large' : 'medium');
-
-  const computedContainerStyles = {
-    backgroundColor: getInputBackgroundColor(theme, { disabled }),
-    borderColor: getInputBorderColor(theme, { disabled, hasError, validated, hasFocus }),
-  };
-  const computedInputStyles = {
-    paddingStart: baseSize,
-    fontSize: baseSize,
-    color: theme.text.primary,
-    paddingEnd: password || hasError || isValidated ? 56 : baseSize,
-  };
 
   const handleInputFocus: NonNullable<RNTextInputProps['onFocus']> = (event) => {
     setHasFocus(true);
@@ -88,66 +81,56 @@ function TextInput({
   }
 
   return (
-    <View testID="TextInput" style={[styles.wrapper, style]}>
-      <View>
-        <View testID="TextInput.Container" style={[styles.container, computedContainerStyles]}>
-          <InputLabel
-            hasFocus={hasFocus}
-            disabled={disabled}
-            hasError={hasError}
-            validated={validated}
-            isEmpty={isEmpty}
-            large={large}
-            baseSize={baseSize}
-            label={label}
-          />
-          <RNTextInput
-            aria-label={label}
-            accessibilityHint={hasError ? error : undefined}
-            aria-disabled={disabled}
-            // The web has no accessibility hint, so point to the message there.
-            {...(Platform.OS === 'web' && hasError ? { 'aria-invalid': true, 'aria-describedby': errorId } : {})}
-            {...props}
-            value={value}
-            defaultValue={defaultValue}
-            secureTextEntry={password ? hidden : secureTextEntry}
-            testID={testID}
-            editable={!disabled}
-            style={[styles.input, computedInputStyles]}
-            onFocus={handleInputFocus}
-            onBlur={handleInputBlur}
-            ref={inputRef}
-            onChangeText={handleOnChangeText}
-          />
-          {!password && <InputStatusIcon hasError={hasError} isValidated={isValidated} large={large} />}
-        </View>
-        {password && (
+    <Field
+      name="TextInput"
+      field={field}
+      style={style}
+      label={label}
+      hasFocus={hasFocus}
+      disabled={disabled}
+      validated={validated}
+      isEmpty={isEmpty}
+      error={error}
+      helperText={helperText}
+      startIcon={startIcon}
+      endIcon={endIcon}
+      onPress={() => inputRef.current?.focus()}
+      action={
+        password && (
           <InputEyeToggle
-            hasError={hasError}
+            hasError={field.hasError}
             hasFocus={hasFocus}
-            large={large}
+            large={field.large}
             visible={hidden}
             accessibilityLabel={hidden ? showPasswordLabel : hidePasswordLabel}
             onPress={() => setHidden((current) => !current)}
           />
-        )}
-      </View>
-      {hasError && <InputErrorMessage id={errorId} error={error} hasError={hasError} />}
-    </View>
+        )
+      }
+    >
+      <RNTextInput
+        aria-label={label}
+        {...field.accessibilityProps}
+        {...props}
+        value={value}
+        defaultValue={defaultValue}
+        secureTextEntry={password ? hidden : secureTextEntry}
+        testID={testID}
+        editable={!disabled}
+        style={[styles.input, field.inputStyle]}
+        onFocus={handleInputFocus}
+        onBlur={handleInputBlur}
+        ref={inputRef}
+        onChangeText={handleOnChangeText}
+      />
+    </Field>
   );
 }
 
 const styles = StyleSheet.create({
-  wrapper: { paddingBottom: 12 },
-  container: {
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingTop: 0,
-    paddingBottom: 0,
-  },
   input: {
     fontFamily: textStyles.bodyMedium.fontFamily,
-    paddingBottom: 8,
+    paddingBottom: sizes[8],
     paddingTop: 28,
     flexGrow: 1,
     margin: 0,

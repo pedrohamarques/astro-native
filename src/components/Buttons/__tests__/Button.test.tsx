@@ -52,12 +52,38 @@ describe('Button', () => {
     });
   });
 
+  it.each(intents)('paints a subtle %s button with the subtle background', async (intent) => {
+    const { getByTestId, getByText } = await render(
+      <Button testID="button" variant="subtle" intent={intent}>
+        Go
+      </Button>
+    );
+    const { backgroundSubtle, foreground } = colorsOf(intent);
+
+    expect(style(getByTestId('button'))).toMatchObject({
+      backgroundColor: backgroundSubtle,
+      borderColor: backgroundSubtle,
+    });
+    expect(style(getByText('Go'))).toMatchObject({ color: foreground });
+  });
+
+  it('paints a disabled subtle button as disabled', async () => {
+    const { getByTestId, getByText } = await render(
+      <Button testID="button" variant="subtle" disabled>
+        Go
+      </Button>
+    );
+
+    expect(style(getByTestId('button'))).toMatchObject({ backgroundColor: light.background.disabled });
+    expect(style(getByText('Go'))).toMatchObject({ color: light.text.disabled });
+  });
+
   it.each([
-    ['very-small', 20],
-    ['small', 26],
-    ['medium', 46],
-    ['large', 64],
-  ] as [ButtonSize, number][])('pads a %s button, halving the padding next to an icon', async (size, padding) => {
+    ['very-small', 20, 12],
+    ['small', 24, 12],
+    ['medium', 48, 24],
+    ['large', 64, 32],
+  ] as [ButtonSize, number, number][])('pads a %s button, less next to an icon', async (size, padding, withIcon) => {
     const { getByTestId } = await render(
       <>
         <Button testID="text" size={size}>
@@ -70,7 +96,7 @@ describe('Button', () => {
     );
 
     expect(style(getByTestId('text')).paddingHorizontal).toBe(padding);
-    expect(style(getByTestId('icon')).paddingHorizontal).toBe(padding / 2);
+    expect(style(getByTestId('icon')).paddingHorizontal).toBe(withIcon);
   });
 
   it('shows a link without a box, in regular text', async () => {

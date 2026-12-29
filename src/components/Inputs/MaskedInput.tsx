@@ -1,14 +1,11 @@
-import React, { ComponentRef, useId, useImperativeHandle, useRef, useState } from 'react';
-import { Platform, TextInput as RNTextInput, Pressable, StyleSheet, View } from 'react-native';
+import React, { ComponentRef, useImperativeHandle, useRef, useState } from 'react';
+import { TextInput as RNTextInput, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
+import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
-import { getFontSize } from '../sizes';
-import { textStyles } from '@pedrohalmeida/astro-tokens/native';
-import InputLabel from './InputLabel';
+import Field from './Field';
 import type { BaseInputProps } from './types';
-import InputStatusIcon from './InputStatusIcon';
-import InputErrorMessage from './InputErrorMessage';
-import { getInputBackgroundColor, getInputBorderColor } from './utils';
+import useField from './useField';
 import { useTheme } from '../../theme';
 
 interface MaskedInputProps extends BaseInputProps {
@@ -32,37 +29,33 @@ function MaskedInput({
   validated = false,
   disabled = false,
   touched = false,
-  large = false,
+  size = 'medium',
   blockCursor = false,
   onBlur,
   onFocus,
   onChangeText,
   label,
   testID = 'MaskedInput.Input',
+  helperText,
+  startIcon,
+  endIcon,
   ...props
 }: MaskedInputProps) {
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
   useImperativeHandle(ref, () => inputRef.current!, []);
 
   const theme = useTheme();
-  const errorId = useId();
   const [hasFocus, setHasFocus] = useState(false);
-
-  const hasError = touched && Boolean(error) && !disabled;
-  const isValidated = !hasError && !disabled && validated;
-
-  const baseSize = getFontSize(large ? 'large' : 'medium');
-
-  const computedContainerStyles = {
-    backgroundColor: getInputBackgroundColor(theme, { disabled }),
-    borderColor: getInputBorderColor(theme, { disabled, hasError, validated, hasFocus }),
-  };
-  const computedInputStyles = {
-    paddingStart: baseSize,
-    fontSize: baseSize,
-    color: theme.text.primary,
-    paddingEnd: hasError || isValidated ? 56 : baseSize,
-  };
+  const field = useField({
+    size,
+    error,
+    touched,
+    validated,
+    disabled,
+    helperText,
+    hasStartIcon: Boolean(startIcon),
+    hasEndIcon: Boolean(endIcon),
+  });
 
   const handleInputFocus: NonNullable<RNTextInputProps['onFocus']> = (event) => {
     setHasFocus(true);
@@ -75,58 +68,42 @@ function MaskedInput({
   };
 
   return (
-    <View testID="MaskedInput" style={[styles.wrapper, style]}>
-      <Pressable
-        testID="MaskedInput.Container"
-        // The input is the accessible element. This only widens the area that focuses it.
-        accessible={false}
-        tabIndex={-1}
-        disabled={disabled}
-        onPress={() => inputRef.current?.focus()}
-        style={[styles.container, computedContainerStyles]}
-      >
-        <InputLabel
-          disableAnimation
-          hasFocus={hasFocus}
-          disabled={disabled}
-          hasError={hasError}
-          validated={validated}
-          large={large}
-          baseSize={baseSize}
-          label={label}
-        />
-        <RNTextInput
-          aria-label={label}
-          accessibilityHint={hasError ? error : undefined}
-          aria-disabled={disabled}
-          {...(Platform.OS === 'web' && hasError ? { 'aria-invalid': true, 'aria-describedby': errorId } : {})}
-          {...props}
-          caretHidden={blockCursor}
-          placeholderTextColor={theme.text.secondary}
-          testID={testID}
-          editable={!disabled}
-          style={[styles.input, computedInputStyles]}
-          onFocus={handleInputFocus}
-          onBlur={handleInputBlur}
-          ref={inputRef}
-          onChangeText={onChangeText}
-        />
-        <InputStatusIcon hasError={hasError} isValidated={isValidated} large={large} />
-      </Pressable>
-      {hasError && <InputErrorMessage id={errorId} error={error} hasError={hasError} />}
-    </View>
+    <Field
+      name="MaskedInput"
+      field={field}
+      style={style}
+      label={label}
+      hasFocus={hasFocus}
+      disabled={disabled}
+      validated={validated}
+      error={error}
+      helperText={helperText}
+      startIcon={startIcon}
+      endIcon={endIcon}
+      onPress={() => inputRef.current?.focus()}
+    >
+      <RNTextInput
+        aria-label={label}
+        {...field.accessibilityProps}
+        {...props}
+        caretHidden={blockCursor}
+        placeholderTextColor={theme.text.secondary}
+        testID={testID}
+        editable={!disabled}
+        style={[styles.input, field.inputStyle]}
+        onFocus={handleInputFocus}
+        onBlur={handleInputBlur}
+        ref={inputRef}
+        onChangeText={onChangeText}
+      />
+    </Field>
   );
 }
 
 const styles = StyleSheet.create({
-  wrapper: { paddingBottom: 12 },
-  container: {
-    borderWidth: 1,
-    borderRadius: 8,
-  },
   input: {
     fontFamily: textStyles.bodyMedium.fontFamily,
-    paddingBottom: 8,
+    paddingBottom: sizes[8],
     paddingTop: 28,
   },
 });

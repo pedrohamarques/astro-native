@@ -5,10 +5,11 @@ import RNSlider from '@react-native-community/slider';
 import type { SliderProps as RNSliderProps } from '@react-native-community/slider';
 
 import useControllableState from '../../hooks/useControllableState';
-import { SecondaryTextMedium } from '../Text';
+import Text from '../Text/Text';
 import { useTheme } from '../../theme';
 import { MIN_HIT_SLOP } from '../constants';
 import { getWebFocusStyle, getWebKeyProps } from '../web';
+import { sizes } from '@pedrohalmeida/astro-tokens/native';
 
 type Unit = string | { singular: string; plural: string };
 
@@ -130,10 +131,10 @@ function Slider({
     <View testID="Slider.Container" style={[styles.container, style]}>
       {!hideHeader && (
         <View testID="Slider.LabelContainer" style={styles.labelContainer}>
-          <SecondaryTextMedium color={textColor} bold>
+          <Text variant="bodyMediumStrong" color={textColor}>
             {`${shownValue} ${unitString}`}
-          </SecondaryTextMedium>
-          {label !== '' && <SecondaryTextMedium color={textColor}>{label}</SecondaryTextMedium>}
+          </Text>
+          {label !== '' && <Text color={textColor}>{label}</Text>}
         </View>
       )}
       <RNSlider
@@ -167,7 +168,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row-reverse',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 4,
+    paddingHorizontal: sizes[4],
   },
 });
 

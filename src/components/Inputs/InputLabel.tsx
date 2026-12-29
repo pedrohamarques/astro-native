@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useMemo } from 'react';
 import { Animated, Platform, StyleSheet, Text } from 'react-native';
 
 import useDidMount from '../../hooks/useDidMount';
-import { durations, textStyles } from '@pedrohalmeida/astro-tokens/native';
+import useReducedMotion from '../../hooks/useReducedMotion';
+import { durations, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 import { getInputLabelColor, getInputLabelFontSize, getLabelPosition, getInputBackgroundColor } from './utils';
 import { useTheme } from '../../theme';
 
@@ -14,6 +15,8 @@ interface InputLabelProps {
   isEmpty?: boolean;
   large: boolean;
   baseSize: number;
+  /** Where the label starts. Defaults to `baseSize`. */
+  start?: number;
   label: string;
   disableAnimation?: boolean;
 }
@@ -26,14 +29,17 @@ function InputLabel({
   isEmpty = false,
   large,
   baseSize,
+  start = baseSize,
   label,
   disableAnimation = false,
 }: InputLabelProps) {
   const didMount = useDidMount();
   const theme = useTheme();
+  const reducedMotion = useReducedMotion();
   const expandLabel = !disableAnimation && !hasFocus && isEmpty;
   const labelAnim = useRef(new Animated.Value(getLabelPosition({ expandLabel, large }))).current;
 
+  // Not the library's `Text`: the label grows and shrinks, so it cannot take the line height of a variant.
   const computedTextStyles = {
     fontSize: getInputLabelFontSize({ expandLabel, large, baseSize }),
     color: getInputLabelColor(theme, { disabled, hasError, validated, hasFocus }),
@@ -43,19 +49,25 @@ function InputLabel({
     () => ({
       backgroundColor: getInputBackgroundColor(theme, { disabled }),
       top: large ? -8 : -6,
-      start: baseSize,
+      start,
     }),
-    [theme, large, disabled, baseSize]
+    [theme, large, disabled, start]
   );
 
   useEffect(() => {
     if (didMount && !disableAnimation) {
+      const position = getLabelPosition({ expandLabel, large });
       labelAnim.stopAnimation();
-      Animated.timing(labelAnim, {
-        useNativeDriver: Platform.OS !== 'web',
-        duration: durations[200],
-        toValue: getLabelPosition({ expandLabel, large }),
-      }).start();
+
+      if (reducedMotion) {
+        labelAnim.setValue(position);
+      } else {
+        Animated.timing(labelAnim, {
+          useNativeDriver: Platform.OS !== 'web',
+          duration: durations[200],
+          toValue: position,
+        }).start();
+      }
     }
   }, [hasFocus, isEmpty]);
 
@@ -78,8 +90,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     overflow: 'hidden',
     start: 0,
-    paddingTop: 8,
-    paddingBottom: 4,
+    paddingTop: sizes[8],
+    paddingBottom: sizes[4],
   },
   label: {
     fontFamily: textStyles.captionStrong.fontFamily,

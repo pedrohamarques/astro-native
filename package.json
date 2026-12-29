@@ -55,6 +55,7 @@
     "typecheck": "tsc && npm run example typecheck",
     "test": "cross-env TZ=UTC jest",
     "test:ci": "cross-env TZ=UTC jest --ci --coverage",
+    "test:visual": "npm run build-storybook && playwright test",
     "icons": "node scripts/generate-icons.mjs",
     "build": "bob build",
     "prepack": "npm run build",
@@ -67,7 +68,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@pedrohalmeida/astro-tokens": "^0.3.0"
+    "@pedrohalmeida/astro-tokens": "^0.4.0"
   },
   "peerDependencies": {
     "@react-native-community/slider": ">=5.2.0",
@@ -92,6 +93,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.1",
     "@react-native-community/slider": "^5.2.1",
     "@react-native/babel-preset": "^0.88.2",
     "@react-native/jest-preset": "^0.88.2",
@@ -99,6 +101,7 @@
     "@testing-library/react-native": "^14.2.0",
     "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
     "commitizen": "^6.1.1",
     "conventional-changelog-conventionalcommits": "^10.4.3",
     "cross-env": "^10.1.0",
@@ -112,8 +115,8 @@
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "publint": "^0.3.25",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
     "react-native": "^0.88.2",
     "react-native-builder-bob": "^0.44.2",
     "react-native-svg": "^15.16.0",

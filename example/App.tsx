@@ -1,6 +1,6 @@
 import * as Astro from '@pedrohalmeida/astro-native';
 import * as Icons from '@pedrohalmeida/astro-native/icons';
-import type { ColorScheme, IconProps, TabItem } from '@pedrohalmeida/astro-native';
+import type { ColorScheme, IconProps, TabItem, TextVariant } from '@pedrohalmeida/astro-native';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { ComponentType, ReactNode, useState } from 'react';
@@ -15,27 +15,42 @@ const fonts = {
 
 const schemes = [undefined, 'light', 'dark'] as const;
 
-const texts = [
-  'TitleLarge',
-  'TitleMedium',
-  'TitleSmall',
-  'PrimaryTextLarge',
-  'PrimaryTextMedium',
-  'PrimaryTextSmall',
-  'PrimaryTextVerySmall',
-  'SecondaryTextLarge',
-  'SecondaryTextMedium',
-  'SecondaryTextSmall',
-  'SecondaryTextVerySmall',
-] as const;
+const textVariants: TextVariant[] = [
+  'display',
+  'headingExtraLarge',
+  'headingLarge',
+  'headingMedium',
+  'headingSmall',
+  'bodyExtraLarge',
+  'bodyLarge',
+  'bodyLargeStrong',
+  'bodyMedium',
+  'bodyMediumStrong',
+  'bodySmall',
+  'bodySmallStrong',
+  'label',
+  'caption',
+  'captionStrong',
+];
 
 const icons = Object.entries(Icons) as [string, ComponentType<IconProps>][];
-const { HeartIcon, HouseIcon, LinkIcon, TrashIcon } = Icons;
+const { ArchiveIcon, HeartIcon, HouseIcon, LinkIcon, TrashIcon } = Icons;
 
 const tabs: TabItem[] = [
   { label: 'First', value: 'first', icon: HouseIcon },
   { label: 'Second', value: 'second' },
   { label: 'Disabled', value: 'disabled', disabled: true },
+];
+
+const countries = [
+  { label: 'Brazil', value: 'br' },
+  { label: 'Chile', value: 'cl' },
+  { label: 'Portugal', value: 'pt' },
+];
+
+const contacts = [
+  { label: 'Email', value: 'email' },
+  { label: 'Phone', value: 'phone' },
 ];
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -48,6 +63,55 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       </Text>
       {children}
     </View>
+  );
+}
+
+function Overlays() {
+  const [open, setOpen] = useState<'modal' | 'sheet'>();
+  const toast = Astro.useToast();
+  const close = () => setOpen(undefined);
+  const undo = () => toast.show({ message: 'Conversation archived', action: { label: 'Undo', onPress: () => {} } });
+
+  return (
+    <Section title="Overlays">
+      <Astro.Banner
+        intent="warning"
+        title="Payment due"
+        action={{ label: 'Pay now', onPress: () => toast.show({ message: 'Paid', intent: 'success' }) }}
+      >
+        Your bill is due tomorrow.
+      </Astro.Banner>
+      <Astro.Button onPress={() => setOpen('modal')}>Open modal</Astro.Button>
+      <Astro.Button variant="outline" onPress={() => setOpen('sheet')}>
+        Open bottom sheet
+      </Astro.Button>
+      <Astro.Button variant="subtle" onPress={undo}>
+        Show toast
+      </Astro.Button>
+      <Astro.Tooltip label="Move to archive">
+        <Astro.IconButton icon={ArchiveIcon} accessibilityLabel="Archive" onPress={undo} />
+      </Astro.Tooltip>
+      <Astro.Modal
+        visible={open === 'modal'}
+        title="Delete file?"
+        onClose={close}
+        footer={
+          <Astro.Button intent="danger" onPress={close}>
+            Delete
+          </Astro.Button>
+        }
+      >
+        <Astro.Text>This cannot be undone.</Astro.Text>
+        <Astro.TextInput label="Reason" />
+        <Astro.Button variant="ghost" onPress={undo}>
+          Show toast over the modal
+        </Astro.Button>
+      </Astro.Modal>
+      <Astro.BottomSheet visible={open === 'sheet'} title="Share" onClose={close}>
+        <Astro.ListItem title="Copy link" onPress={close} />
+        <Astro.ListItem title="Send by email" onPress={close} />
+      </Astro.BottomSheet>
+    </Section>
   );
 }
 
@@ -71,6 +135,9 @@ function Buttons() {
       <Astro.Button variant="outline" intent="danger" onPress={press}>
         Outline
       </Astro.Button>
+      <Astro.Button variant="subtle" onPress={press}>
+        Subtle
+      </Astro.Button>
       <Astro.Button startIcon={HeartIcon} onPress={press}>
         Icon and label
       </Astro.Button>
@@ -91,7 +158,7 @@ function Buttons() {
         </Astro.Button>
       </View>
       <Astro.Link onPress={press}>
-        <Astro.PrimaryTextMedium>Link</Astro.PrimaryTextMedium>
+        <Astro.Text>Link</Astro.Text>
       </Astro.Link>
     </Section>
   );
@@ -104,6 +171,8 @@ function Controls() {
   return (
     <Section title="Controls and toggles">
       <Astro.Toggle accessibilityLabel="Notifications" />
+      <Astro.Chip icon={HeartIcon}>Favorites</Astro.Chip>
+      <Astro.ChipGroup accessibilityLabel="Chips" items={tabs} />
       <Astro.Checkbox label="Checkbox" />
       <Astro.RadioGroup
         accessibilityLabel="Options"
@@ -124,6 +193,7 @@ function Controls() {
         Slider value: {sliderValue}
       </Text>
       <Astro.Tabs accessibilityLabel="Tabs" items={tabs} />
+      <Astro.SegmentedControl accessibilityLabel="Segments" items={tabs} />
       <Astro.Selection accessibilityLabel="Selection" items={tabs} />
     </Section>
   );
@@ -138,7 +208,12 @@ function Inputs() {
       <Astro.TextInput label="Name" value={text} onChangeText={setText} />
       <Astro.TextInput label="Password" password value={text} onChangeText={setText} />
       <Astro.TextInput label="With error" error="This field is required" touched />
-      <Astro.TextAreaInput label="Notes" value={text} onChangeText={setText} />
+      <Astro.TextInput label="With help" helperText="As written on your document" startIcon={HeartIcon} />
+      <Astro.SearchInput label="Search" />
+      <Astro.Select label="Country" options={countries} />
+      <Astro.DateInput label="Date of birth" maxDate={new Date()} />
+      <Astro.CheckboxGroup accessibilityLabel="Contact me by" options={contacts} inline />
+      <Astro.TextAreaInput label="Notes" value={text} onChangeText={setText} showCount maxLength={140} />
       <Astro.MaskedInput label="Masked" placeholder="000.000.000-00" value={masked} onChangeText={setMasked} />
       <Astro.CurrencyInput label="Currency" placeholder="0,00" defaultValue={1234} />
       <Astro.ControlInput label="Amount" step={10} defaultValue={100} />
@@ -158,11 +233,89 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
           <Text style={textStyle}>Theme: {scheme ?? 'system'}</Text>
         </Pressable>
         <Section title="Text">
-          {texts.map((name) => {
-            const Component = Astro[name];
-            return <Component key={name}>{name}</Component>;
-          })}
+          {textVariants.map((variant) => (
+            <Astro.Text key={variant} variant={variant}>
+              {variant}
+            </Astro.Text>
+          ))}
         </Section>
+        <Section title="Layout">
+          <Astro.Stack direction="row" gap={8} wrap>
+            {[8, 16, 24].map((space) => (
+              <Astro.Box
+                key={space}
+                padding={space as Astro.Space}
+                style={{ backgroundColor: theme.background.subtle }}
+              >
+                <Astro.Text>{space}</Astro.Text>
+              </Astro.Box>
+            ))}
+          </Astro.Stack>
+          <Astro.Divider />
+          <Astro.Stack direction="row" gap={16}>
+            <Astro.Spinner />
+            <Astro.Divider orientation="vertical" thickness={2} />
+            <Astro.Spinner size="large" />
+          </Astro.Stack>
+        </Section>
+        <Section title="Content">
+          <Astro.Card>
+            <Astro.Stack direction="row" gap={8}>
+              <Astro.Avatar name="Ana Silva" />
+              <Astro.Avatar name="Favorites" icon={HeartIcon} />
+            </Astro.Stack>
+            <Astro.Text variant="bodyMediumStrong">Card</Astro.Text>
+          </Astro.Card>
+          <Astro.Card padding={0}>
+            <Astro.ListItem
+              title="Ana Silva"
+              description="Pressable"
+              leading={<Astro.Avatar name="Ana Silva" aria-hidden />}
+              onPress={() => {}}
+            />
+            <Astro.Divider />
+            <Astro.ListItem title="Notifications" trailing={<Astro.Toggle accessibilityLabel="Email" />} />
+          </Astro.Card>
+        </Section>
+        <Section title="Feedback">
+          <Astro.Stack direction="row" gap={8} align="center" wrap>
+            {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((intent) => (
+              <Astro.Tag key={intent} intent={intent}>
+                {intent}
+              </Astro.Tag>
+            ))}
+            <Astro.Tag intent="success" variant="solid" icon={HeartIcon}>
+              Solid
+            </Astro.Tag>
+            <Astro.Badge count={3} accessibilityLabel="3 unread messages" />
+            <Astro.Badge accessibilityLabel="Online" intent="success" />
+          </Astro.Stack>
+          <Astro.ProgressBar label="Uploading photos" value={3} maxValue={8} showValue />
+          <Astro.Stack direction="row" gap={12} align="center">
+            <Astro.Skeleton circle />
+            <Astro.Stack gap={8} style={styles.fill}>
+              <Astro.Skeleton accessibilityLabel="Loading messages" width="60%" />
+              <Astro.Skeleton height={12} width="90%" />
+            </Astro.Stack>
+          </Astro.Stack>
+        </Section>
+        <Section title="Navigation">
+          <Astro.Header
+            title="Messages"
+            subtitle="3 unread"
+            onBack={() => {}}
+            trailing={
+              <Astro.IconButton
+                icon={ArchiveIcon}
+                variant="ghost"
+                intent="neutral"
+                size="small"
+                accessibilityLabel="Archive all"
+              />
+            }
+          />
+        </Section>
+        <Overlays />
         <Buttons />
         <Controls />
         <Inputs />
@@ -196,7 +349,9 @@ export default function App() {
     <SafeAreaProvider>
       <Astro.ThemeProvider colorScheme={scheme}>
         <StatusBar style={scheme === 'light' ? 'dark' : scheme === 'dark' ? 'light' : 'auto'} />
-        <Screen scheme={scheme} onSchemeChange={() => setScheme(schemes[(schemes.indexOf(scheme) + 1) % 3])} />
+        <Astro.ToastProvider>
+          <Screen scheme={scheme} onSchemeChange={() => setScheme(schemes[(schemes.indexOf(scheme) + 1) % 3])} />
+        </Astro.ToastProvider>
       </Astro.ThemeProvider>
     </SafeAreaProvider>
   );
@@ -204,8 +359,9 @@ export default function App() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  fill: { flex: 1 },
   content: { padding: 16, width: '100%', maxWidth: 480, alignSelf: 'center' },
-  section: { marginBottom: 32, gap: 8 },
+  section: { marginBottom: 32, gap: 16 },
   heading: { fontSize: 20, fontWeight: 'bold' },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   inverse: { padding: 8, borderRadius: 8 },

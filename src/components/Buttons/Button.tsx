@@ -1,18 +1,18 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { borders } from '@pedrohalmeida/astro-tokens/native';
+import { borders, radius, sizes } from '@pedrohalmeida/astro-tokens/native';
 
 import { useTheme } from '../../theme';
 import { getFontSize } from '../sizes';
 import BaseButton from './BaseButton';
 import BaseButtonText from './BaseButtonText';
 import type { ButtonProps } from './types';
-import { getBorderRadius, getButtonColors, getButtonPadding, getIconSize } from './utils';
+import { getButtonColors, getButtonPadding, getIconSize } from './utils';
 
 /**
  * A button with text, and optionally an icon before or after it.
  *
- * Use one `solid` button for the main action in a section or screen, `outline` for secondary actions,
+ * Use one `solid` button for the main action in a section or screen, `subtle` or `outline` for secondary actions,
  * `ghost` for smaller commands and `link` for menu items and simple interactions.
  */
 function Button({
@@ -38,10 +38,10 @@ function Button({
       activityIndicatorColor={colors.textColor}
       containerStyle={
         isLink
-          ? styles.link
+          ? {}
           : {
               ...getButtonPadding(size, paddingOptions),
-              borderRadius: getBorderRadius(size, paddingOptions),
+              borderRadius: radius.full,
               borderWidth: borders[2],
               backgroundColor: colors.backgroundColor,
               borderColor: colors.borderColor,
@@ -74,8 +74,7 @@ function Button({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  link: { marginBottom: 0 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: sizes[8] },
 });
 
 export default Button;

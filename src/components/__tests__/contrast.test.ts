@@ -25,14 +25,22 @@ function textPairs(theme: Theme): Pair[] {
 
   return [
     ['text', text.primary, background.default],
+    ['text on a card', text.primary, background.elevated],
+    ['secondary text on a card', text.secondary, background.elevated],
     ['input labels and placeholder', text.secondary, background.default],
     ['input error message', feedback.danger.text, background.default],
     ['input validated label', feedback.success.text, background.default],
     ['unselected Selection item', action.foreground, background.subtle],
     ['inverse solid button', action.inverse.text, action.inverse.background],
     ['inverse outline button', action.inverse.foreground, background.inverse],
+    ['inverse subtle button', action.inverse.foreground, action.inverse.backgroundSubtle],
+    ...(['info', 'success', 'warning', 'danger'] as const).flatMap<Pair>((status) => [
+      [`${status} subtle tag`, feedback[status].text, feedback[status].background],
+      [`${status} solid tag and badge`, feedback[status].onSolid, feedback[status].solid],
+    ]),
     ...Object.entries(intents).flatMap<Pair>(([intent, colors]) => [
       [`${intent} solid button`, colors.text, colors.background],
+      [`${intent} subtle button`, colors.foreground, colors.backgroundSubtle],
       [`${intent} outline button and link`, colors.foreground, background.default],
     ]),
   ];
@@ -40,6 +48,7 @@ function textPairs(theme: Theme): Pair[] {
 
 function graphicPairs({ action, background, border, control }: Theme): Pair[] {
   return [
+    ['progress bar fill on its track', action.background, background.disabled],
     ['input, checkbox and radio border', border.strong, background.default],
     ['focused input border', border.focus, background.default],
     ['checked checkbox and radio', action.background, background.default],
