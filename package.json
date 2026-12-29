@@ -1,6 +1,6 @@
 {
   "name": "@pedrohalmeida/astro-native",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Astro components for React Native, forked from Magnetis Astro Native",
   "type": "module",
   "keywords": [
