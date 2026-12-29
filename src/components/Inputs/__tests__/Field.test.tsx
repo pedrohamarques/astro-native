@@ -1,6 +1,6 @@
 import React from 'react';
 import { Platform, StyleSheet } from 'react-native';
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 
 import ControlInput from '../ControlInput';
 import CurrencyInput from '../CurrencyInput';
@@ -87,5 +87,34 @@ describe('end icon', () => {
 
     expect(endOf(getByTestId('TextInput.EndIcon', { includeHiddenElements: true })).end).toBe(56);
     expect(StyleSheet.flatten(getByTestId('input').props.style).paddingEnd).toBe(88);
+  });
+});
+
+describe('TextAreaInput character count', () => {
+  it('counts the characters out of maxLength, and follows typing', async () => {
+    const { getByText, getByTestId } = await render(
+      <TextAreaInput label="Label" testID="input" showCount maxLength={20} defaultValue="abc" />
+    );
+
+    expect(getByText('3/20')).toBeTruthy();
+    await fireEvent.changeText(getByTestId('input'), 'abcde');
+    expect(getByText('5/20')).toBeTruthy();
+  });
+
+  it('counts without a maxLength', async () => {
+    const { getByText } = await render(<TextAreaInput label="Label" showCount value="ab" />);
+
+    expect(getByText('2')).toBeTruthy();
+  });
+
+  it('describes the input with the count and the message on the web', async () => {
+    Platform.OS = 'web';
+    const { getByText, getByTestId } = await render(
+      <TextAreaInput label="Label" testID="input" showCount helperText="Help" />
+    );
+
+    expect(getByTestId('input').props['aria-describedby']).toBe(
+      `${getByText('Help').props.nativeID} ${getByText('0').props.nativeID}`
+    );
   });
 });

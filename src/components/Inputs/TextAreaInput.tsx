@@ -10,6 +10,8 @@ import useField from './useField';
 interface TextAreaInputProps extends BaseInputProps {
   /** Makes it have fixed, or grow according to given text */
   elastic?: boolean;
+  /** Shows the number of characters under the input, out of `maxLength` when it is set. Defaults to `false`. */
+  showCount?: boolean;
 }
 
 /**
@@ -23,6 +25,7 @@ function TextAreaInput({
   defaultValue,
   error = '',
   elastic = false,
+  showCount = false,
   validated = false,
   disabled = false,
   touched = false,
@@ -51,9 +54,12 @@ function TextAreaInput({
     helperText,
     hasStartIcon: Boolean(startIcon),
     hasEndIcon: Boolean(endIcon),
+    hasCount: showCount,
   });
 
-  const isEmpty = !(value ?? text);
+  const current = value ?? text;
+  const isEmpty = !current;
+  const count = props.maxLength === undefined ? `${current.length}` : `${current.length}/${props.maxLength}`;
 
   const handleInputFocus: NonNullable<RNTextInputProps['onFocus']> = (event) => {
     setHasFocus(true);
@@ -82,6 +88,7 @@ function TextAreaInput({
       isEmpty={isEmpty}
       error={error}
       helperText={helperText}
+      count={showCount ? count : undefined}
       startIcon={startIcon}
       endIcon={endIcon}
       onPress={() => inputRef.current?.focus()}
