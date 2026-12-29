@@ -50,4 +50,9 @@ export type {
   MaskedInputProps,
   CurrencyInputProps,
   ControlInputProps,
+  SearchInputProps,
+  SelectProps,
+  SelectOption,
+  DateInputProps,
+  DateFormat,
 } from './components/Inputs';

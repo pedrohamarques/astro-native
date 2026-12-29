@@ -63,8 +63,8 @@ system setting.
 | Feedback | `Badge`, `Banner`, `Spinner`, `Tag`, `Toast`, `ToastProvider`                             |
 | Overlays | `BottomSheet`, `Modal`, `Tooltip`                                                         |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
-| Controls | `Checkbox`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
-| Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`               |
+| Controls | `Checkbox`, `CheckboxGroup`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
+| Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`, `SearchInput`, `Select`, `DateInput` |
 | Text     | `Text`, with a `variant` for every text style of the tokens                              |
 
 `Box` is a view whose padding and margin props take a step of the `sizes` tokens. `Stack` is a `Box`
@@ -169,6 +169,26 @@ scrolling sideways when they do not fit:
 `SegmentedControl` switches between a few views of the same content, such as "Day", "Week" and
 "Month", in segments of equal width. Use `Tabs` for more items or longer labels.
 
+Every input has a `label`, and takes a `helperText` under it, which an `error` replaces once `touched` is set.
+`startIcon` and `endIcon` decorate it. `ControlInput` and `Select` have no `endIcon`, because their buttons and
+arrow are there. With `showCount`, `TextAreaInput` counts the characters, out of `maxLength` when
+it is set.
+
+`SearchInput` has a search icon and a button that clears it. `CheckboxGroup` chooses any number of `options`, as
+`RadioGroup` chooses one.
+
+`Select` shows one choice out of many in a `BottomSheet`. It is controlled with `value`, or uncontrolled with
+`defaultValue`, and reports a choice with `onValueChange`. Give it the bottom safe area as `bottomInset`.
+
+`DateInput` takes a date typed with digits, as `DD/MM/YYYY` (default), `MM/DD/YYYY` or `YYYY-MM-DD`. Its value is a
+`Date` in local time, and `null` while the text is not a date between `minDate` and `maxDate`. It shows
+`invalidDateMessage` for one that is not:
+
+```tsx
+<Select label="Country" options={countries} value={country} onValueChange={setCountry} />
+<DateInput label="Date of birth" maxDate={new Date()} onValueChange={setBirthday} />
+```
+
 When the system asks for reduced motion, `Spinner` stands still, and `Toggle`, `Modal`, `BottomSheet` and the input
 labels move at once.
 
@@ -197,7 +217,8 @@ Every component accepts `ref` and `style`. Components that hold a value work con
 
 The library names some controls itself, in English. Override these names to translate them:
 `showPasswordLabel` and `hidePasswordLabel` on `TextInput`, `incrementLabel` and `decrementLabel` on
-`ControlInput`, `accessibilityLabel` on `Spinner`, `closeLabel` on `Modal` and `BottomSheet`, and `dismissLabel` on
+`ControlInput`, `clearLabel` on `SearchInput`, `invalidDateMessage` on `DateInput`,
+`accessibilityLabel` on `Spinner`, `closeLabel` on `Modal`, `BottomSheet` and `Select`, and `dismissLabel` on
 `Banner` and `ToastProvider`.
 
 ## Icons

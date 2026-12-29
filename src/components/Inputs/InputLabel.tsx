@@ -15,6 +15,8 @@ interface InputLabelProps {
   isEmpty?: boolean;
   large: boolean;
   baseSize: number;
+  /** Where the label starts. Defaults to `baseSize`. */
+  start?: number;
   label: string;
   disableAnimation?: boolean;
 }
@@ -27,6 +29,7 @@ function InputLabel({
   isEmpty = false,
   large,
   baseSize,
+  start = baseSize,
   label,
   disableAnimation = false,
 }: InputLabelProps) {
@@ -46,9 +49,9 @@ function InputLabel({
     () => ({
       backgroundColor: getInputBackgroundColor(theme, { disabled }),
       top: large ? -8 : -6,
-      start: baseSize,
+      start,
     }),
-    [theme, large, disabled, baseSize]
+    [theme, large, disabled, start]
   );
 
   useEffect(() => {

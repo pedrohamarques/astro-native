@@ -1,20 +1,22 @@
-import React, { ComponentRef, useId, useImperativeHandle, useRef, useState } from 'react';
-import { Platform, TextInput, View, Pressable, StyleSheet } from 'react-native';
+import React, { ComponentRef, useImperativeHandle, useRef, useState } from 'react';
+import { TextInput, View, Pressable, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
-import { borders, radius, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import useControllableState from '../../hooks/useControllableState';
-import { getFontSize } from '../sizes';
-import InputLabel from './InputLabel';
+import Field from './Field';
 import type { BaseInputProps } from './types';
-import InputErrorMessage from './InputErrorMessage';
-import { formatRawValueToCurrency, getInputBackgroundColor, getInputBorderColor, parseCurrencyText } from './utils';
+import useField from './useField';
+import { formatRawValueToCurrency, getInputBorderColor, parseCurrencyText } from './utils';
 import CircleLessIcon from '../../icons/CircleLessIcon';
 import CircleMoreIcon from '../../icons/CircleMoreIcon';
 import { useTheme } from '../../theme';
 import { getWebTargetStyle } from '../web';
 
-interface ControlInputProps extends Omit<BaseInputProps, 'onChangeText' | 'value' | 'defaultValue' | 'validated'> {
+interface ControlInputProps extends Omit<
+  BaseInputProps,
+  'onChangeText' | 'value' | 'defaultValue' | 'validated' | 'endIcon'
+> {
   /** Amount which value will increase or decrease */
   step: number;
   /** Value of a controlled input */
@@ -67,6 +69,8 @@ function ControlInput({
   label,
   onValueChange,
   testID = 'ControlInput.Input',
+  helperText,
+  startIcon,
   caretHidden = true,
   ...props
 }: ControlInputProps) {
@@ -74,16 +78,22 @@ function ControlInput({
   useImperativeHandle(ref, () => inputRef.current!, []);
 
   const theme = useTheme();
-  const errorId = useId();
   const [hasFocus, setHasFocus] = useState(false);
   const [rawValue, setRawValue] = useControllableState(value, defaultValue ?? minValue ?? 0);
   // Holds what the user has typed while it is still below `minValue`, so that "500" can be typed past a
   // minimum of 100. It is not reported, and leaving the input raises it to the minimum.
   const [draft, setDraft] = useState<number | null>(null);
 
-  const hasError = touched && Boolean(error) && !disabled;
-  const large = size === 'large';
-  const baseSize = getFontSize(size);
+  const field = useField({
+    size,
+    error,
+    touched,
+    validated,
+    disabled,
+    helperText,
+    hasStartIcon: Boolean(startIcon),
+  });
+  const { hasError, baseSize } = field;
   const iconSize = baseSize * 2;
   const mainColor = getInputBorderColor(theme, { disabled, hasError, validated, hasFocus });
 
@@ -139,54 +149,22 @@ function ControlInput({
   ];
 
   return (
-    <View testID="ControlInput" style={style}>
-      <View>
-        <Pressable
-          testID="ControlInput.Container"
-          // The input is the accessible element. This only widens the area that focuses it.
-          accessible={false}
-          tabIndex={-1}
-          onPress={() => inputRef.current?.focus()}
-          style={[
-            styles.container,
-            {
-              backgroundColor: getInputBackgroundColor(theme, { disabled }),
-              borderColor: mainColor,
-              paddingEnd: baseSize,
-            },
-          ]}
-          disabled={disabled}
-        >
-          <InputLabel
-            isEmpty={disabled}
-            hasFocus={hasFocus}
-            disabled={disabled}
-            hasError={hasError}
-            validated={validated}
-            large={large}
-            baseSize={baseSize}
-            label={label}
-          />
-          <TextInput
-            aria-label={label}
-            accessibilityHint={hasError ? error : undefined}
-            aria-disabled={disabled}
-            {...(Platform.OS === 'web' && hasError ? { 'aria-invalid': true, 'aria-describedby': errorId } : {})}
-            keyboardType="numeric"
-            autoComplete="off"
-            {...props}
-            caretHidden={caretHidden}
-            editable={!disabled}
-            value={disabled ? '' : format(draft ?? rawValue)}
-            testID={testID}
-            style={[styles.input, { paddingStart: baseSize, fontSize: baseSize, color: theme.text.primary }]}
-            onFocus={handleInputFocus}
-            onBlur={handleInputBlur}
-            ref={inputRef}
-            onChangeText={handleOnChangeText}
-          />
-        </Pressable>
-        {/* Outside the container, so screen readers and the keyboard reach the buttons. */}
+    <Field
+      name="ControlInput"
+      field={field}
+      style={style}
+      containerStyle={[styles.container, { paddingEnd: baseSize }]}
+      label={label}
+      hasFocus={hasFocus}
+      disabled={disabled}
+      validated={validated}
+      isEmpty={disabled}
+      error={error}
+      helperText={helperText}
+      startIcon={startIcon}
+      statusIcon={false}
+      onPress={() => inputRef.current?.focus()}
+      action={
         <View style={styles.controls} pointerEvents="box-none">
           {controls.map((control) => (
             <Pressable
@@ -204,9 +182,25 @@ function ControlInput({
             </Pressable>
           ))}
         </View>
-      </View>
-      <InputErrorMessage id={errorId} error={error} hasError={hasError} />
-    </View>
+      }
+    >
+      <TextInput
+        aria-label={label}
+        {...field.accessibilityProps}
+        keyboardType="numeric"
+        autoComplete="off"
+        {...props}
+        caretHidden={caretHidden}
+        editable={!disabled}
+        value={disabled ? '' : format(draft ?? rawValue)}
+        testID={testID}
+        style={[styles.input, { paddingStart: field.paddingStart, fontSize: baseSize, color: theme.text.primary }]}
+        onFocus={handleInputFocus}
+        onBlur={handleInputBlur}
+        ref={inputRef}
+        onChangeText={handleOnChangeText}
+      />
+    </Field>
   );
 }
 
@@ -214,8 +208,6 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: borders[1],
-    borderRadius: radius[8],
   },
   input: {
     flex: 1,

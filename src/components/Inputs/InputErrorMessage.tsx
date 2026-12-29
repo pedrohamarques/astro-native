@@ -10,23 +10,27 @@ interface InputErrorMessageProps {
   id?: string;
   error?: string;
   hasError: boolean;
+  /** Shown while there is no error */
+  helperText?: string;
 }
 
-function InputErrorMessage({ id, error, hasError }: InputErrorMessageProps) {
+/** The message under a field: its error, or else its helper text. */
+function InputErrorMessage({ id, error, hasError, helperText }: InputErrorMessageProps) {
   const theme = useTheme();
+  const message = hasError ? error : helperText;
 
   return (
-    // Stays mounted without an error, so that screen readers announce the one that appears in it. It takes no
+    // Stays mounted without a message, so that screen readers announce the error that appears in it. It takes no
     // space until then.
     <View
       testID="InputErrorMessage"
-      aria-hidden={!hasError}
+      aria-hidden={!message}
       aria-live="polite"
-      style={hasError && styles.errorContainer}
+      style={Boolean(message) && styles.container}
     >
-      {hasError && (
-        <Text nativeID={id} variant="caption" color={theme.feedback.danger.text}>
-          {error}
+      {Boolean(message) && (
+        <Text nativeID={id} variant="caption" color={hasError ? theme.feedback.danger.text : theme.text.secondary}>
+          {message}
         </Text>
       )}
     </View>
@@ -35,7 +39,7 @@ function InputErrorMessage({ id, error, hasError }: InputErrorMessageProps) {
 
 const styles = StyleSheet.create({
   // Separates the message from the input. There is none below it.
-  errorContainer: { paddingTop: sizes[4], paddingHorizontal: sizes[4] },
+  container: { paddingTop: sizes[4], paddingHorizontal: sizes[4] },
 });
 
 export default InputErrorMessage;
