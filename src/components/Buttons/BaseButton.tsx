@@ -6,7 +6,7 @@ import { opacity as tokenOpacity } from '@pedrohalmeida/astro-tokens/native';
 import { useTheme } from '../../theme';
 import Spinner from '../Feedback/Spinner';
 import type { HitSlop } from '../types';
-import { getFixedHitSlop } from '../utils';
+import { getFixedHitSlop, isSameHitSlop } from '../utils';
 import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
 
 export interface BaseButtonProps extends Omit<PressableProps, 'children'> {
@@ -43,7 +43,9 @@ function BaseButton({
   function handleLayout(event: LayoutChangeEvent) {
     onLayout?.(event);
     if (hitSlop === undefined) {
-      setMeasuredHitSlop(getFixedHitSlop(event.nativeEvent.layout));
+      const next = getFixedHitSlop(event.nativeEvent.layout);
+      // It is a new object each time, which would render the button again.
+      if (!isSameHitSlop(measuredHitSlop, next)) setMeasuredHitSlop(next);
     }
   }
 

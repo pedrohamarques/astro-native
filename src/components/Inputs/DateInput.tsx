@@ -103,7 +103,7 @@ function DateInput({
       disabled={disabled}
       error={invalid ? invalidDateMessage : error}
       touched={invalid || touched}
-      value={disabled ? '' : text}
+      value={text}
       testID={testID}
       onChangeText={handleChangeText}
       onFocus={handleFocus}

@@ -67,7 +67,12 @@ export default function useField({
     messageId,
     countId,
     paddingStart,
-    inputStyle: { paddingStart, paddingEnd, fontSize: baseSize, color: theme.text.primary },
+    inputStyle: {
+      paddingStart,
+      paddingEnd,
+      fontSize: baseSize,
+      color: disabled ? theme.text.disabled : theme.text.primary,
+    },
     accessibilityProps: {
       accessibilityHint: message,
       'aria-disabled': disabled,
