@@ -74,7 +74,10 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: true
+          # The emulator's own launcher can stop responding on a slow runner, and its dialog covers the app.
           script: |
+            adb shell settings put global hide_error_dialogs 1
+            adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
             adb install example/android/app/build/outputs/apk/release/app-release.apk
             maestro test --test-output-dir maestro-results example/.maestro
       - uses: actions/upload-artifact@v7
