@@ -60,7 +60,8 @@ system setting.
 | -------- | ----------------------------------------------------------------------------------------- |
 | Layout   | `Box`, `Divider`, `Stack`                                                                 |
 | Content  | `Avatar`, `Card`, `ListItem`                                                                                  |
-| Feedback | `Badge`, `Spinner`, `Tag`                                                                 |
+| Feedback | `Badge`, `Banner`, `Spinner`, `Tag`, `Toast`, `ToastProvider`                             |
+| Overlays | `BottomSheet`, `Modal`, `Tooltip`                                                         |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
 | Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`               |
@@ -111,6 +112,52 @@ without `count`; give a dot an `accessibilityLabel` when it means something. Bot
 <Badge count={3} accessibilityLabel="3 unread messages" />
 ```
 
+`Banner` is a message that stays in the layout, with an `intent`, an optional `title`, one `action` and, with
+`onDismiss`, a close button.
+
+A toast reports the result of an action over the screen. Put one `ToastProvider` around the app, inside the
+`ThemeProvider`, and call `useToast`:
+
+```tsx
+const toast = useToast();
+
+toast.show({ message: 'Conversation archived', action: { label: 'Undo', onPress: restore } });
+```
+
+A toast leaves after 5 seconds, or stays until closed when it has an `action` or a `duration` of `0`. Three show at
+once, and the others wait. Set the `offset` of the provider to keep them above a safe area or a tab bar. While a
+`Modal` or `BottomSheet` is open, they show over it.
+
+`Modal` is a dialog in the middle of the screen, and `BottomSheet` one that slides up from the bottom, without drag
+gestures. Both are controlled with `visible` and `onClose`, take a `title` and a `footer` for the actions, and close
+with their button, their scrim, Escape and the back button of Android. With `dismissible={false}`, only your actions
+close them. Give a `BottomSheet` the bottom safe area as `bottomInset`.
+
+```tsx
+<Modal
+  visible={visible}
+  title="Delete file?"
+  onClose={close}
+  footer={
+    <Button intent="danger" onPress={remove}>
+      Delete
+    </Button>
+  }
+>
+  <Text>This cannot be undone.</Text>
+</Modal>
+```
+
+`Tooltip` explains a control in a few words, when the pointer is over it or it has the keyboard focus, and after a long
+press on a touch screen. Its child has to accept `onLongPress`, as every button here does. Never put in it what the user
+needs to do the task.
+
+```tsx
+<Tooltip label="Move to archive">
+  <IconButton icon={ArchiveIcon} accessibilityLabel="Archive" onPress={archive} />
+</Tooltip>
+```
+
 `Chip` is turned on or off on its own, such as a filter, and `ChipGroup` chooses one of a few `items`,
 scrolling sideways when they do not fit:
 
@@ -122,8 +169,8 @@ scrolling sideways when they do not fit:
 `SegmentedControl` switches between a few views of the same content, such as "Day", "Week" and
 "Month", in segments of equal width. Use `Tabs` for more items or longer labels.
 
-When the system asks for reduced motion, `Spinner` stands still, and `Toggle` and the input labels move
-at once.
+When the system asks for reduced motion, `Spinner` stands still, and `Toggle`, `Modal`, `BottomSheet` and the input
+labels move at once.
 
 `Text` uses `bodyMedium` unless given another `variant`, in the primary text color of the theme.
 `display` and the `heading…` variants are headings for screen readers, from level 1 to 5. Keep those
@@ -150,7 +197,8 @@ Every component accepts `ref` and `style`. Components that hold a value work con
 
 The library names some controls itself, in English. Override these names to translate them:
 `showPasswordLabel` and `hidePasswordLabel` on `TextInput`, `incrementLabel` and `decrementLabel` on
-`ControlInput`, and `accessibilityLabel` on `Spinner`.
+`ControlInput`, `accessibilityLabel` on `Spinner`, `closeLabel` on `Modal` and `BottomSheet`, and `dismissLabel` on
+`Banner` and `ToastProvider`.
 
 ## Icons
 
