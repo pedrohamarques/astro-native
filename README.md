@@ -58,10 +58,51 @@ system setting.
 
 | Kind     | Components                                                                                |
 | -------- | ----------------------------------------------------------------------------------------- |
+| Layout   | `Box`, `Divider`, `Stack`                                                                 |
+| Feedback | `Badge`, `Spinner`, `Tag`                                                                 |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
-| Controls | `Checkbox`, `Radio`, `RadioGroup`, `Selection`, `Slider`, `Tabs`, `Toggle`              |
+| Controls | `Checkbox`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
 | Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`               |
 | Text     | `Text`, with a `variant` for every text style of the tokens                              |
+
+`Box` is a view whose padding and margin props take a step of the `sizes` tokens. `Stack` is a `Box`
+that places its children in a column or a row, with the same `gap` between them. Prefer it to margins on
+each child:
+
+```tsx
+<Stack gap={12} padding={16}>
+  <TextInput label="Name" />
+  <Button onPress={save}>Save</Button>
+</Stack>
+```
+
+`Divider` is a horizontal or vertical line, with the `thickness` of a `borders` token and an `inverse`
+style. `Spinner` shows that something is loading, and is named "Loading" unless given another
+`accessibilityLabel`.
+
+`Tag` is a short label, such as the status of an order, and cannot be pressed. `Badge` is a count, or a dot
+without `count`; give a dot an `accessibilityLabel` when it means something. Both take an `intent`:
+`neutral`, `info`, `success`, `warning`, `danger` or `inverse`. `Tag` is `subtle` unless its `variant` is
+`solid`. Do not rely on the color alone to tell the meaning.
+
+```tsx
+<Tag intent="success">Paid</Tag>
+<Badge count={3} accessibilityLabel="3 unread messages" />
+```
+
+`Chip` is turned on or off on its own, such as a filter, and `ChipGroup` chooses one of a few `items`,
+scrolling sideways when they do not fit:
+
+```tsx
+<Chip onValueChange={setVegan}>Vegan</Chip>
+<ChipGroup accessibilityLabel="Status" items={statuses} onValueChange={setStatus} />
+```
+
+`SegmentedControl` switches between a few views of the same content, such as "Day", "Week" and
+"Month", in segments of equal width. Use `Tabs` for more items or longer labels.
+
+When the system asks for reduced motion, `Spinner` stands still, and `Toggle` and the input labels move
+at once.
 
 `Text` uses `bodyMedium` unless given another `variant`, in the primary text color of the theme.
 `display` and the `heading…` variants are headings for screen readers, from level 1 to 5. Keep those
@@ -74,10 +115,10 @@ levels in order, or set `aria-level`, or `role="none"` for text that is not a he
 </Text>
 ```
 
-`Button` has the variants `solid` (default), `outline`, `ghost` and `link`. `IconButton` has the
-first three, and needs an `accessibilityLabel`.
+`Button` has the variants `solid` (default), `subtle`, `outline`, `ghost` and `link`. `IconButton` has the
+first four, and needs an `accessibilityLabel`.
 
-`Button`, `IconButton`, `Selection` and `Tabs` take a `size` of `very-small`, `small`, `medium`
+`Button`, `IconButton`, `Chip`, `ChipGroup`, `SegmentedControl`, `Selection` and `Tabs` take a `size` of `very-small`, `small`, `medium`
 (default) or `large`, and inputs take `medium` or `large`. No component adds space around itself, so
 set it in your layout, with the `sizes` tokens for example.
 
@@ -87,8 +128,8 @@ Every component accepts `ref` and `style`. Components that hold a value work con
 `style` applies to the container.
 
 The library names some controls itself, in English. Override these names to translate them:
-`showPasswordLabel` and `hidePasswordLabel` on `TextInput`, and `incrementLabel` and
-`decrementLabel` on `ControlInput`.
+`showPasswordLabel` and `hidePasswordLabel` on `TextInput`, `incrementLabel` and `decrementLabel` on
+`ControlInput`, and `accessibilityLabel` on `Spinner`.
 
 ## Icons
 

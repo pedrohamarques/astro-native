@@ -12,7 +12,7 @@ import { getButtonColors, getButtonPadding, getIconSize } from './utils';
 /**
  * A button with text, and optionally an icon before or after it.
  *
- * Use one `solid` button for the main action in a section or screen, `outline` for secondary actions,
+ * Use one `solid` button for the main action in a section or screen, `subtle` or `outline` for secondary actions,
  * `ghost` for smaller commands and `link` for menu items and simple interactions.
  */
 function Button({

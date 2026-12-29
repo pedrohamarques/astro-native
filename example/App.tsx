@@ -75,6 +75,9 @@ function Buttons() {
       <Astro.Button variant="outline" intent="danger" onPress={press}>
         Outline
       </Astro.Button>
+      <Astro.Button variant="subtle" onPress={press}>
+        Subtle
+      </Astro.Button>
       <Astro.Button startIcon={HeartIcon} onPress={press}>
         Icon and label
       </Astro.Button>
@@ -108,6 +111,8 @@ function Controls() {
   return (
     <Section title="Controls and toggles">
       <Astro.Toggle accessibilityLabel="Notifications" />
+      <Astro.Chip icon={HeartIcon}>Favorites</Astro.Chip>
+      <Astro.ChipGroup accessibilityLabel="Chips" items={tabs} />
       <Astro.Checkbox label="Checkbox" />
       <Astro.RadioGroup
         accessibilityLabel="Options"
@@ -128,6 +133,7 @@ function Controls() {
         Slider value: {sliderValue}
       </Text>
       <Astro.Tabs accessibilityLabel="Tabs" items={tabs} />
+      <Astro.SegmentedControl accessibilityLabel="Segments" items={tabs} />
       <Astro.Selection accessibilityLabel="Selection" items={tabs} />
     </Section>
   );
@@ -167,6 +173,39 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
               {variant}
             </Astro.Text>
           ))}
+        </Section>
+        <Section title="Layout">
+          <Astro.Stack direction="row" gap={8} wrap>
+            {[8, 16, 24].map((space) => (
+              <Astro.Box
+                key={space}
+                padding={space as Astro.Space}
+                style={{ backgroundColor: theme.background.subtle }}
+              >
+                <Astro.Text>{space}</Astro.Text>
+              </Astro.Box>
+            ))}
+          </Astro.Stack>
+          <Astro.Divider />
+          <Astro.Stack direction="row" gap={16}>
+            <Astro.Spinner />
+            <Astro.Divider orientation="vertical" thickness={2} />
+            <Astro.Spinner size="large" />
+          </Astro.Stack>
+        </Section>
+        <Section title="Feedback">
+          <Astro.Stack direction="row" gap={8} align="center" wrap>
+            {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((intent) => (
+              <Astro.Tag key={intent} intent={intent}>
+                {intent}
+              </Astro.Tag>
+            ))}
+            <Astro.Tag intent="success" variant="solid" icon={HeartIcon}>
+              Solid
+            </Astro.Tag>
+            <Astro.Badge count={3} accessibilityLabel="3 unread messages" />
+            <Astro.Badge accessibilityLabel="Online" intent="success" />
+          </Astro.Stack>
         </Section>
         <Buttons />
         <Controls />

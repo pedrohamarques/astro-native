@@ -4,6 +4,7 @@ import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 import { durations, radius } from '@pedrohalmeida/astro-tokens/native';
 
 import useControllableState from '../../hooks/useControllableState';
+import useReducedMotion from '../../hooks/useReducedMotion';
 import { useTheme } from '../../theme';
 import { MIN_HIT_SLOP } from '../constants';
 import { getWebFocusStyle, getWebKeyProps, HOVER_OPACITY, PressState } from '../web';
@@ -43,6 +44,7 @@ function Toggle({
 }: ToggleProps) {
   const theme = useTheme();
   const [checked, setChecked] = useControllableState(value, defaultValue);
+  const reducedMotion = useReducedMotion();
   // Transforms are not mirrored in right-to-left layouts, so the direction of travel is.
   const direction = I18nManager.isRTL ? -1 : 1;
   const position = (checked ? ON_POSITION : OFF_POSITION) * direction;
@@ -60,13 +62,18 @@ function Toggle({
     if (previousPosition.current !== position) {
       previousPosition.current = position;
       bulletAnim.stopAnimation();
-      Animated.timing(bulletAnim, {
-        useNativeDriver: Platform.OS !== 'web',
-        toValue: position,
-        duration: durations[300],
-      }).start();
+
+      if (reducedMotion) {
+        bulletAnim.setValue(position);
+      } else {
+        Animated.timing(bulletAnim, {
+          useNativeDriver: Platform.OS !== 'web',
+          toValue: position,
+          duration: durations[300],
+        }).start();
+      }
     }
-  }, [position, bulletAnim]);
+  }, [position, bulletAnim, reducedMotion]);
 
   function handlePress(event: GestureResponderEvent) {
     setChecked(!checked);

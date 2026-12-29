@@ -1,9 +1,10 @@
 import React, { ComponentRef, ReactNode, Ref, useState } from 'react';
-import { View, StyleSheet, ActivityIndicator, Pressable } from 'react-native';
+import { View, StyleSheet, Pressable } from 'react-native';
 import type { ColorValue, LayoutChangeEvent, PressableProps, ViewStyle } from 'react-native';
 import { opacity as tokenOpacity } from '@pedrohalmeida/astro-tokens/native';
 
 import { useTheme } from '../../theme';
+import Spinner from '../Feedback/Spinner';
 import type { HitSlop } from '../types';
 import { getFixedHitSlop } from '../utils';
 import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
@@ -71,9 +72,10 @@ function BaseButton({
           <View style={{ opacity: loading ? 0 : 1 }}>{children(state)}</View>
           {loading && (
             <View style={styles.spinnerContainer}>
-              <ActivityIndicator
+              {/* The button says it is busy, so the spinner stays out of its name. */}
+              <Spinner
+                aria-hidden
                 testID="BaseButton.ActivityIndicator"
-                size="small"
                 style={styles.spinner}
                 color={activityIndicatorColor}
               />
