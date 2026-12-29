@@ -58,10 +58,22 @@ system setting.
 
 | Kind     | Components                                                                                |
 | -------- | ----------------------------------------------------------------------------------------- |
+| Layout   | `Box`, `Stack`                                                                            |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `Radio`, `RadioGroup`, `Selection`, `Slider`, `Tabs`, `Toggle`              |
 | Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`               |
 | Text     | `Text`, with a `variant` for every text style of the tokens                              |
+
+`Box` is a view whose padding and margin props take a step of the `sizes` tokens. `Stack` is a `Box`
+that places its children in a column or a row, with the same `gap` between them. Prefer it to margins on
+each child:
+
+```tsx
+<Stack gap={12} padding={16}>
+  <TextInput label="Name" />
+  <Button onPress={save}>Save</Button>
+</Stack>
+```
 
 `Text` uses `bodyMedium` unless given another `variant`, in the primary text color of the theme.
 `display` and the `heading…` variants are headings for screen readers, from level 1 to 5. Keep those

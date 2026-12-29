@@ -168,6 +168,19 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
             </Astro.Text>
           ))}
         </Section>
+        <Section title="Layout">
+          <Astro.Stack direction="row" gap={8} wrap>
+            {[8, 16, 24].map((space) => (
+              <Astro.Box
+                key={space}
+                padding={space as Astro.Space}
+                style={{ backgroundColor: theme.background.subtle }}
+              >
+                <Astro.Text>{space}</Astro.Text>
+              </Astro.Box>
+            ))}
+          </Astro.Stack>
+        </Section>
         <Buttons />
         <Controls />
         <Inputs />

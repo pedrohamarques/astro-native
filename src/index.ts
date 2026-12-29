@@ -8,6 +8,9 @@ export * from './theme';
  * Components
  */
 
+// Layout
+export * from './components/Layout';
+
 // Text
 export * from './components/Text';
 export type { TextProps, TextVariant } from './components/Text';
