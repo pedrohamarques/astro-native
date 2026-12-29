@@ -1,17 +1,11 @@
-import React, { ComponentRef, useId, useImperativeHandle, useRef, useState } from 'react';
-import { Platform, TextInput as RNTextInput, Pressable, StyleSheet, View } from 'react-native';
+import React, { ComponentRef, useImperativeHandle, useRef, useState } from 'react';
+import { TextInput as RNTextInput, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
+import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
-import { borders, radius, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
-import { getFontSize } from '../sizes';
-
-import { getInputBackgroundColor, getInputBorderColor } from './utils';
-import InputLabel from './InputLabel';
-import InputErrorMessage from './InputErrorMessage';
-import InputStatusIcon from './InputStatusIcon';
-
+import Field from './Field';
 import type { BaseInputProps } from './types';
-import { useTheme } from '../../theme';
+import useField from './useField';
 
 interface TextAreaInputProps extends BaseInputProps {
   /** Makes it have fixed, or grow according to given text */
@@ -38,35 +32,28 @@ function TextAreaInput({
   onChangeText,
   label,
   testID = 'TextAreaInput.Input',
+  helperText,
+  startIcon,
+  endIcon,
   ...props
 }: TextAreaInputProps) {
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
   useImperativeHandle(ref, () => inputRef.current!, []);
 
-  const theme = useTheme();
-  const errorId = useId();
   const [text, setText] = useState(defaultValue ?? '');
   const [hasFocus, setHasFocus] = useState(false);
+  const field = useField({
+    size,
+    error,
+    touched,
+    validated,
+    disabled,
+    helperText,
+    hasStartIcon: Boolean(startIcon),
+    hasEndIcon: Boolean(endIcon),
+  });
 
   const isEmpty = !(value ?? text);
-  const hasError = touched && Boolean(error) && !disabled;
-  const isValidated = !hasError && !disabled && validated;
-
-  const large = size === 'large';
-  const baseSize = getFontSize(size);
-
-  const computedContainerStyles = {
-    backgroundColor: getInputBackgroundColor(theme, { disabled }),
-    borderColor: getInputBorderColor(theme, { disabled, hasError, validated, hasFocus }),
-  };
-
-  const computedInputStyles = {
-    paddingStart: baseSize,
-    fontSize: baseSize,
-    color: theme.text.primary,
-    paddingEnd: hasError || isValidated ? sizes[56] : baseSize,
-    height: elastic ? undefined : sizes[160],
-  };
 
   const handleInputFocus: NonNullable<RNTextInputProps['onFocus']> = (event) => {
     setHasFocus(true);
@@ -84,56 +71,42 @@ function TextAreaInput({
   }
 
   return (
-    <View testID="TextAreaInput" style={style}>
-      <Pressable
-        testID="TextAreaInput.Container"
-        // The input is the accessible element. This only widens the area that focuses it.
-        accessible={false}
-        tabIndex={-1}
-        disabled={disabled}
-        onPress={() => inputRef.current?.focus()}
-        style={[styles.container, computedContainerStyles]}
-      >
-        <InputLabel
-          hasFocus={hasFocus}
-          disabled={disabled}
-          hasError={hasError}
-          validated={validated}
-          isEmpty={isEmpty}
-          large={large}
-          baseSize={baseSize}
-          label={label}
-        />
-        <RNTextInput
-          aria-label={label}
-          accessibilityHint={hasError ? error : undefined}
-          aria-disabled={disabled}
-          {...(Platform.OS === 'web' && hasError ? { 'aria-invalid': true, 'aria-describedby': errorId } : {})}
-          {...props}
-          value={value}
-          defaultValue={defaultValue}
-          testID={testID}
-          editable={!disabled}
-          style={[styles.input, computedInputStyles]}
-          onFocus={handleInputFocus}
-          onBlur={handleInputBlur}
-          ref={inputRef}
-          multiline={true}
-          textAlignVertical="top"
-          onChangeText={handleOnChangeText}
-        />
-        <InputStatusIcon hasError={hasError} isValidated={isValidated} large={large} />
-      </Pressable>
-      {hasError && <InputErrorMessage id={errorId} error={error} hasError={hasError} />}
-    </View>
+    <Field
+      name="TextAreaInput"
+      field={field}
+      style={style}
+      label={label}
+      hasFocus={hasFocus}
+      disabled={disabled}
+      validated={validated}
+      isEmpty={isEmpty}
+      error={error}
+      helperText={helperText}
+      startIcon={startIcon}
+      endIcon={endIcon}
+      onPress={() => inputRef.current?.focus()}
+    >
+      <RNTextInput
+        aria-label={label}
+        {...field.accessibilityProps}
+        {...props}
+        value={value}
+        defaultValue={defaultValue}
+        testID={testID}
+        editable={!disabled}
+        style={[styles.input, field.inputStyle, { height: elastic ? undefined : sizes[160] }]}
+        onFocus={handleInputFocus}
+        onBlur={handleInputBlur}
+        ref={inputRef}
+        multiline={true}
+        textAlignVertical="top"
+        onChangeText={handleOnChangeText}
+      />
+    </Field>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    borderWidth: borders[1],
-    borderRadius: radius[8],
-  },
   input: {
     fontFamily: textStyles.bodyMedium.fontFamily,
     paddingBottom: sizes[8],
