@@ -111,6 +111,8 @@ function Controls() {
   return (
     <Section title="Controls and toggles">
       <Astro.Toggle accessibilityLabel="Notifications" />
+      <Astro.Chip icon={HeartIcon}>Favorites</Astro.Chip>
+      <Astro.ChipGroup accessibilityLabel="Chips" items={tabs} />
       <Astro.Checkbox label="Checkbox" />
       <Astro.RadioGroup
         accessibilityLabel="Options"

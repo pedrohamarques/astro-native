@@ -61,7 +61,7 @@ system setting.
 | Layout   | `Box`, `Divider`, `Stack`                                                                 |
 | Feedback | `Badge`, `Spinner`, `Tag`                                                                 |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
-| Controls | `Checkbox`, `Radio`, `RadioGroup`, `Selection`, `Slider`, `Tabs`, `Toggle`              |
+| Controls | `Checkbox`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `Selection`, `Slider`, `Tabs`, `Toggle` |
 | Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`               |
 | Text     | `Text`, with a `variant` for every text style of the tokens                              |
 
@@ -88,6 +88,14 @@ without `count`; give a dot an `accessibilityLabel` when it means something. Bot
 ```tsx
 <Tag intent="success">Paid</Tag>
 <Badge count={3} accessibilityLabel="3 unread messages" />
+```
+
+`Chip` is turned on or off on its own, such as a filter, and `ChipGroup` chooses one of a few `items`,
+scrolling sideways when they do not fit:
+
+```tsx
+<Chip onValueChange={setVegan}>Vegan</Chip>
+<ChipGroup accessibilityLabel="Status" items={statuses} onValueChange={setStatus} />
 ```
 
 When the system asks for reduced motion, `Spinner` stands still, and `Toggle` and the input labels move
