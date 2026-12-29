@@ -48,6 +48,7 @@ function textPairs(theme: Theme): Pair[] {
 
 function graphicPairs({ action, background, border, control }: Theme): Pair[] {
   return [
+    ['progress bar fill on its track', action.background, background.disabled],
     ['input, checkbox and radio border', border.strong, background.default],
     ['focused input border', border.focus, background.default],
     ['checked checkbox and radio', action.background, background.default],
