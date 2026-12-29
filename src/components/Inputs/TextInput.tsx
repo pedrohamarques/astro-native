@@ -1,4 +1,4 @@
-import React, { ComponentRef, useRef, useState } from 'react';
+import React, { ComponentRef, useCallback, useRef, useState } from 'react';
 import { TextInput as RNTextInput, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
@@ -48,8 +48,13 @@ function TextInput({
 }: TextInputProps) {
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
 
-  const [text, setText] = useState(defaultValue ?? '');
-  useInputHandle(ref, inputRef, () => setText(''));
+  // Only whether it is empty: storing the text would re-render on every keystroke.
+  const [hasText, setHasText] = useState(Boolean(defaultValue));
+  useInputHandle(
+    ref,
+    inputRef,
+    useCallback(() => setHasText(false), [])
+  );
   const [hasFocus, setHasFocus] = useState(false);
   const [hidden, setHidden] = useState(true);
   const field = useField({
@@ -64,7 +69,7 @@ function TextInput({
     hasAction: password,
   });
 
-  const isEmpty = !(value ?? text);
+  const isEmpty = value === undefined ? !hasText : !value;
 
   const handleInputFocus: NonNullable<RNTextInputProps['onFocus']> = (event) => {
     setHasFocus(true);
@@ -77,7 +82,7 @@ function TextInput({
   };
 
   function handleOnChangeText(next: string) {
-    setText(next);
+    setHasText(next !== '');
     onChangeText?.(next);
   }
 

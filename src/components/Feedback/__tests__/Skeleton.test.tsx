@@ -60,6 +60,16 @@ describe('Skeleton', () => {
     expect(loop).toHaveBeenCalled();
   });
 
+  // Virtualized lists wait for interactions before they render more rows.
+  it('does not count its endless pulse as an interaction', async () => {
+    preferReducedMotion(false);
+    const timing = jest.spyOn(Animated, 'timing');
+    await render(<Skeleton />);
+    await act(async () => {});
+
+    expect(timing).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ isInteraction: false }));
+  });
+
   it('stands still when the system asks for reduced motion', async () => {
     preferReducedMotion(true);
     const loop = jest.spyOn(Animated, 'loop');

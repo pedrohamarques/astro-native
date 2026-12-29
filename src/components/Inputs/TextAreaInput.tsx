@@ -1,4 +1,4 @@
-import React, { ComponentRef, useRef, useState } from 'react';
+import React, { ComponentRef, useCallback, useRef, useState } from 'react';
 import { TextInput as RNTextInput, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
@@ -44,7 +44,11 @@ function TextAreaInput({
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
 
   const [text, setText] = useState(defaultValue ?? '');
-  useInputHandle(ref, inputRef, () => setText(''));
+  useInputHandle(
+    ref,
+    inputRef,
+    useCallback(() => setText(''), [])
+  );
   const [hasFocus, setHasFocus] = useState(false);
   const field = useField({
     size,

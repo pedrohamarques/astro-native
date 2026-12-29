@@ -83,13 +83,13 @@ function Tabs({
 
   const selectedIndex = items.findIndex((item) => item.value === selected);
   const getItemProps = useRovingFocus(enabledItems, selectedIndex, select);
-  const reveal = useRevealSelected(selectedIndex);
-  useImperativeHandle(ref, () => reveal.ref.current!, []);
+  const { ref: scrollRef, scrollProps, onItemLayout } = useRevealSelected(selectedIndex);
+  useImperativeHandle(ref, () => scrollRef.current!, [scrollRef]);
 
   return (
     <ScrollView
-      {...reveal.scrollProps}
-      ref={reveal.ref}
+      {...scrollProps}
+      ref={scrollRef}
       testID={testID}
       role="tablist"
       aria-label={accessibilityLabel}
@@ -112,7 +112,7 @@ function Tabs({
         return (
           <Pressable
             {...getItemProps(index)}
-            onLayout={reveal.onItemLayout(index)}
+            onLayout={onItemLayout(index)}
             testID={`Tabs.Item.Pressable-${item.value}`}
             key={item.value}
             role="tab"
