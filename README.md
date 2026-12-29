@@ -58,7 +58,8 @@ system setting.
 
 | Kind     | Components                                                                                |
 | -------- | ----------------------------------------------------------------------------------------- |
-| Layout   | `Box`, `Stack`                                                                            |
+| Layout   | `Box`, `Divider`, `Stack`                                                                 |
+| Feedback | `Spinner`                                                                                 |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `Radio`, `RadioGroup`, `Selection`, `Slider`, `Tabs`, `Toggle`              |
 | Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`               |
@@ -74,6 +75,13 @@ each child:
   <Button onPress={save}>Save</Button>
 </Stack>
 ```
+
+`Divider` is a horizontal or vertical line, with the `thickness` of a `borders` token and an `inverse`
+style. `Spinner` shows that something is loading, and is named "Loading" unless given another
+`accessibilityLabel`.
+
+When the system asks for reduced motion, `Spinner` stands still, and `Toggle` and the input labels move
+at once.
 
 `Text` uses `bodyMedium` unless given another `variant`, in the primary text color of the theme.
 `display` and the `heading…` variants are headings for screen readers, from level 1 to 5. Keep those
@@ -99,8 +107,8 @@ Every component accepts `ref` and `style`. Components that hold a value work con
 `style` applies to the container.
 
 The library names some controls itself, in English. Override these names to translate them:
-`showPasswordLabel` and `hidePasswordLabel` on `TextInput`, and `incrementLabel` and
-`decrementLabel` on `ControlInput`.
+`showPasswordLabel` and `hidePasswordLabel` on `TextInput`, `incrementLabel` and `decrementLabel` on
+`ControlInput`, and `accessibilityLabel` on `Spinner`.
 
 ## Icons
 

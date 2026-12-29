@@ -180,6 +180,12 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
               </Astro.Box>
             ))}
           </Astro.Stack>
+          <Astro.Divider />
+          <Astro.Stack direction="row" gap={16}>
+            <Astro.Spinner />
+            <Astro.Divider orientation="vertical" thickness={2} />
+            <Astro.Spinner size="large" />
+          </Astro.Stack>
         </Section>
         <Buttons />
         <Controls />

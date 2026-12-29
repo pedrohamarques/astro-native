@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useMemo } from 'react';
 import { Animated, Platform, StyleSheet, Text } from 'react-native';
 
 import useDidMount from '../../hooks/useDidMount';
+import useReducedMotion from '../../hooks/useReducedMotion';
 import { durations, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 import { getInputLabelColor, getInputLabelFontSize, getLabelPosition, getInputBackgroundColor } from './utils';
 import { useTheme } from '../../theme';
@@ -31,6 +32,7 @@ function InputLabel({
 }: InputLabelProps) {
   const didMount = useDidMount();
   const theme = useTheme();
+  const reducedMotion = useReducedMotion();
   const expandLabel = !disableAnimation && !hasFocus && isEmpty;
   const labelAnim = useRef(new Animated.Value(getLabelPosition({ expandLabel, large }))).current;
 
@@ -51,12 +53,18 @@ function InputLabel({
 
   useEffect(() => {
     if (didMount && !disableAnimation) {
+      const position = getLabelPosition({ expandLabel, large });
       labelAnim.stopAnimation();
-      Animated.timing(labelAnim, {
-        useNativeDriver: Platform.OS !== 'web',
-        duration: durations[200],
-        toValue: getLabelPosition({ expandLabel, large }),
-      }).start();
+
+      if (reducedMotion) {
+        labelAnim.setValue(position);
+      } else {
+        Animated.timing(labelAnim, {
+          useNativeDriver: Platform.OS !== 'web',
+          duration: durations[200],
+          toValue: position,
+        }).start();
+      }
     }
   }, [hasFocus, isEmpty]);
 

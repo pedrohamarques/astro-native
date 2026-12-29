@@ -11,6 +11,9 @@ export * from './theme';
 // Layout
 export * from './components/Layout';
 
+// Feedback
+export * from './components/Feedback';
+
 // Text
 export * from './components/Text';
 export type { TextProps, TextVariant } from './components/Text';
