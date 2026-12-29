@@ -17,6 +17,9 @@ export * from './components/Content';
 // Feedback
 export * from './components/Feedback';
 
+// Overlays
+export * from './components/Overlays';
+
 // Text
 export * from './components/Text';
 export type { TextProps, TextVariant } from './components/Text';

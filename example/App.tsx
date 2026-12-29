@@ -34,7 +34,7 @@ const textVariants: TextVariant[] = [
 ];
 
 const icons = Object.entries(Icons) as [string, ComponentType<IconProps>][];
-const { HeartIcon, HouseIcon, LinkIcon, TrashIcon } = Icons;
+const { ArchiveIcon, HeartIcon, HouseIcon, LinkIcon, TrashIcon } = Icons;
 
 const tabs: TabItem[] = [
   { label: 'First', value: 'first', icon: HouseIcon },
@@ -52,6 +52,55 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       </Text>
       {children}
     </View>
+  );
+}
+
+function Overlays() {
+  const [open, setOpen] = useState<'modal' | 'sheet'>();
+  const toast = Astro.useToast();
+  const close = () => setOpen(undefined);
+  const undo = () => toast.show({ message: 'Conversation archived', action: { label: 'Undo', onPress: () => {} } });
+
+  return (
+    <Section title="Overlays">
+      <Astro.Banner
+        intent="warning"
+        title="Payment due"
+        action={{ label: 'Pay now', onPress: () => toast.show({ message: 'Paid', intent: 'success' }) }}
+      >
+        Your bill is due tomorrow.
+      </Astro.Banner>
+      <Astro.Button onPress={() => setOpen('modal')}>Open modal</Astro.Button>
+      <Astro.Button variant="outline" onPress={() => setOpen('sheet')}>
+        Open bottom sheet
+      </Astro.Button>
+      <Astro.Button variant="subtle" onPress={undo}>
+        Show toast
+      </Astro.Button>
+      <Astro.Tooltip label="Move to archive">
+        <Astro.IconButton icon={ArchiveIcon} accessibilityLabel="Archive" onPress={undo} />
+      </Astro.Tooltip>
+      <Astro.Modal
+        visible={open === 'modal'}
+        title="Delete file?"
+        onClose={close}
+        footer={
+          <Astro.Button intent="danger" onPress={close}>
+            Delete
+          </Astro.Button>
+        }
+      >
+        <Astro.Text>This cannot be undone.</Astro.Text>
+        <Astro.TextInput label="Reason" />
+        <Astro.Button variant="ghost" onPress={undo}>
+          Show toast over the modal
+        </Astro.Button>
+      </Astro.Modal>
+      <Astro.BottomSheet visible={open === 'sheet'} title="Share" onClose={close}>
+        <Astro.ListItem title="Copy link" onPress={close} />
+        <Astro.ListItem title="Send by email" onPress={close} />
+      </Astro.BottomSheet>
+    </Section>
   );
 }
 
@@ -226,6 +275,7 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
             <Astro.Badge accessibilityLabel="Online" intent="success" />
           </Astro.Stack>
         </Section>
+        <Overlays />
         <Buttons />
         <Controls />
         <Inputs />
@@ -259,7 +309,9 @@ export default function App() {
     <SafeAreaProvider>
       <Astro.ThemeProvider colorScheme={scheme}>
         <StatusBar style={scheme === 'light' ? 'dark' : scheme === 'dark' ? 'light' : 'auto'} />
-        <Screen scheme={scheme} onSchemeChange={() => setScheme(schemes[(schemes.indexOf(scheme) + 1) % 3])} />
+        <Astro.ToastProvider>
+          <Screen scheme={scheme} onSchemeChange={() => setScheme(schemes[(schemes.indexOf(scheme) + 1) % 3])} />
+        </Astro.ToastProvider>
       </Astro.ThemeProvider>
     </SafeAreaProvider>
   );

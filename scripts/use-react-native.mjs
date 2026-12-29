@@ -9,6 +9,7 @@ const releases = {
     react: '19.2.3',
     'react-dom': '19.2.3',
     '@types/react': '~19.2.0',
+    '@types/react-dom': '~19.2.0',
     'react-native-svg': '15.15.4',
     '@react-native-community/slider': '5.2.0',
   },
@@ -17,6 +18,7 @@ const releases = {
     react: '^19.3.0',
     'react-dom': '^19.3.0',
     '@types/react': '~19.3.0',
+    '@types/react-dom': '~19.3.0',
   },
 };
 
