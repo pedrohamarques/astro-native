@@ -61,7 +61,7 @@ system setting.
 | Layout   | `Box`, `Divider`, `Stack`                                                                 |
 | Feedback | `Badge`, `Spinner`, `Tag`                                                                 |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
-| Controls | `Checkbox`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `Selection`, `Slider`, `Tabs`, `Toggle` |
+| Controls | `Checkbox`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
 | Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`               |
 | Text     | `Text`, with a `variant` for every text style of the tokens                              |
 
@@ -98,6 +98,9 @@ scrolling sideways when they do not fit:
 <ChipGroup accessibilityLabel="Status" items={statuses} onValueChange={setStatus} />
 ```
 
+`SegmentedControl` switches between a few views of the same content, such as "Day", "Week" and
+"Month", in segments of equal width. Use `Tabs` for more items or longer labels.
+
 When the system asks for reduced motion, `Spinner` stands still, and `Toggle` and the input labels move
 at once.
 
@@ -115,7 +118,7 @@ levels in order, or set `aria-level`, or `role="none"` for text that is not a he
 `Button` has the variants `solid` (default), `subtle`, `outline`, `ghost` and `link`. `IconButton` has the
 first four, and needs an `accessibilityLabel`.
 
-`Button`, `IconButton`, `Selection` and `Tabs` take a `size` of `very-small`, `small`, `medium`
+`Button`, `IconButton`, `Chip`, `ChipGroup`, `SegmentedControl`, `Selection` and `Tabs` take a `size` of `very-small`, `small`, `medium`
 (default) or `large`, and inputs take `medium` or `large`. No component adds space around itself, so
 set it in your layout, with the `sizes` tokens for example.
 

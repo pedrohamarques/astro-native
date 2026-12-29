@@ -1,6 +1,7 @@
 export { default as Toggle } from './Toggle';
 export { default as Radio } from './Radio';
 export { default as RadioGroup } from './RadioGroup';
+export { default as SegmentedControl } from './SegmentedControl';
 export { default as Checkbox } from './Checkbox';
 export { default as Chip } from './Chip';
 export { default as ChipGroup } from './ChipGroup';
@@ -11,6 +12,7 @@ export { default as Tabs } from './Tabs';
 export type { ToggleProps } from './Toggle';
 export type { RadioProps } from './Radio';
 export type { RadioGroupProps } from './RadioGroup';
+export type { SegmentedControlProps, SegmentItem } from './SegmentedControl';
 export type { CheckboxProps } from './Checkbox';
 export type { ChipProps } from './Chip';
 export type { ChipGroupProps, ChipItem } from './ChipGroup';

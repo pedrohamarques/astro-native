@@ -133,6 +133,7 @@ function Controls() {
         Slider value: {sliderValue}
       </Text>
       <Astro.Tabs accessibilityLabel="Tabs" items={tabs} />
+      <Astro.SegmentedControl accessibilityLabel="Segments" items={tabs} />
       <Astro.Selection accessibilityLabel="Selection" items={tabs} />
     </Section>
   );
