@@ -1,0 +1,115 @@
+# Builds the example app in release mode, with the library as published, and runs `example/.maestro` on it.
+name: Native smoke test
+
+on:
+  pull_request:
+    branches: [main, 'release/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HUSKY: 0
+  ASTRO_NATIVE_BUILT: '1'
+  MAESTRO_VERSION: 2.14.0
+  MAESTRO_CLI_NO_ANALYTICS: '1'
+  # A slow runner can take longer than the default to start the Maestro driver.
+  MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000'
+
+jobs:
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npx expo prebuild --platform android --no-install
+        working-directory: example
+      - run: ./gradlew assembleRelease -PreactNativeArchitectures=x86_64
+        working-directory: example/android
+      - name: Install Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: |
+            adb install example/android/app/build/outputs/apk/release/app-release.apk
+            maestro test --test-output-dir maestro-results example/.maestro
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: maestro-android
+          path: maestro-results
+
+  ios:
+    name: iOS
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - run: npm run build
+      - run: npx expo prebuild --platform ios --no-install
+        working-directory: example
+      - run: pod install
+        working-directory: example/ios
+      - name: Build for the simulator
+        working-directory: example/ios
+        run: |
+          workspace=$(ls -d *.xcworkspace)
+          set -o pipefail
+          xcodebuild -workspace "$workspace" -scheme "${workspace%.xcworkspace}" -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Install Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Start a simulator
+        run: |
+          device=$(xcrun simctl list devices available | grep -m1 -E '^ +iPhone' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device"
+          xcrun simctl install "$device" example/ios/build/Build/Products/Release-iphonesimulator/*.app
+          echo "DEVICE=$device" >> "$GITHUB_ENV"
+      - run: maestro --device "$DEVICE" test --test-output-dir maestro-results example/.maestro
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: maestro-ios
+          path: maestro-results

@@ -1,0 +1,3 @@
+# Native smoke test of the example app. `.github/workflows/native.yml` runs it on Android and iOS.
+flows:
+  - '*.yaml'

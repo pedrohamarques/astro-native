@@ -1,0 +1,15 @@
+appId: com.pedrohalmeida.astronative.example
+---
+- runFlow: launch.yml
+- scrollUntilVisible:
+    element: 'Number 400'
+    timeout: 90000
+    centerElement: true
+- tapOn: 'Number 400'
+# Only the list has this option, and it is far past what a list renders first: the list opened on the selection.
+- assertVisible: 'Number 401'
+- takeScreenshot: select-open
+- tapOn: 'Number 401'
+- assertVisible: 'Number 401'
+- assertNotVisible: 'Number 402'
+- takeScreenshot: select-chosen

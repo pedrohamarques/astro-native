@@ -1,0 +1,7 @@
+appId: com.pedrohalmeida.astronative.example
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Theme: system'
+    timeout: 120000

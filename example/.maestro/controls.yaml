@@ -1,0 +1,16 @@
+appId: com.pedrohalmeida.astronative.example
+---
+- runFlow: launch.yml
+- scrollUntilVisible:
+    element: 'Primary'
+    timeout: 90000
+    centerElement: true
+- tapOn: 'Primary'
+- assertVisible: 'Pressed 1 times'
+- takeScreenshot: controls-buttons
+# The slider is a native dependency.
+- scrollUntilVisible:
+    element: 'Slider value: 0'
+    timeout: 90000
+    centerElement: true
+- takeScreenshot: controls-slider
