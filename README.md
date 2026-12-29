@@ -59,6 +59,7 @@ system setting.
 | Kind     | Components                                                                                |
 | -------- | ----------------------------------------------------------------------------------------- |
 | Layout   | `Box`, `Divider`, `Stack`                                                                 |
+| Content  | `Avatar`, `Card`, `ListItem`                                                                                  |
 | Feedback | `Badge`, `Spinner`, `Tag`                                                                 |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
@@ -74,6 +75,26 @@ each child:
   <TextInput label="Name" />
   <Button onPress={save}>Save</Button>
 </Stack>
+```
+
+`Card` is a surface that groups related content, on the elevated background of the theme. It takes the
+spacing props of `Box`, with a `padding` of `16` by default, and an `elevation` from `0` (no shadow) to
+`4`, which follows the `shadows` tokens and is `1` by default.
+
+`Avatar` is a round picture from `source`. Without one, or when it does not load, it shows an `icon` or
+the initials of its `name`, which screen readers read. Add `aria-hidden` when the name is written next to
+it.
+
+`ListItem` is a row with a `title`, an optional `description`, and any content as `leading` and
+`trailing`. With `onPress`, the whole row is a button, so put no other control in it. It has its own
+padding, so give a `Card` around a list `padding={0}`:
+
+```tsx
+<Card padding={0}>
+  <ListItem title="Ana Silva" leading={<Avatar name="Ana Silva" aria-hidden />} onPress={open} />
+  <Divider />
+  <ListItem title="Notifications" trailing={<Toggle accessibilityLabel="Notifications" />} />
+</Card>
 ```
 
 `Divider` is a horizontal or vertical line, with the `thickness` of a `borders` token and an `inverse`
@@ -118,7 +139,7 @@ levels in order, or set `aria-level`, or `role="none"` for text that is not a he
 `Button` has the variants `solid` (default), `subtle`, `outline`, `ghost` and `link`. `IconButton` has the
 first four, and needs an `accessibilityLabel`.
 
-`Button`, `IconButton`, `Chip`, `ChipGroup`, `SegmentedControl`, `Selection` and `Tabs` take a `size` of `very-small`, `small`, `medium`
+`Avatar`, `Button`, `IconButton`, `Chip`, `ChipGroup`, `SegmentedControl`, `Selection` and `Tabs` take a `size` of `very-small`, `small`, `medium`
 (default) or `large`, and inputs take `medium` or `large`. No component adds space around itself, so
 set it in your layout, with the `sizes` tokens for example.
 
