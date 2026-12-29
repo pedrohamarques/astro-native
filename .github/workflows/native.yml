@@ -1,9 +1,13 @@
 # Builds the example app in release mode, with the library as published, and runs `example/.maestro` on it.
 name: Native smoke test
 
+# It takes much longer than the other checks, so only pull requests into `main` run it. To run it on other work, push
+# the branch to `native/<name>`.
 on:
   pull_request:
-    branches: [main, 'release/**']
+    branches: [main]
+  push:
+    branches: ['native/**']
   workflow_dispatch:
 
 permissions:
