@@ -83,6 +83,12 @@ function ControlInput({
   // Holds what the user has typed while it is still below `minValue`, so that "500" can be typed past a
   // minimum of 100. It is not reported, and leaving the input raises it to the minimum.
   const [draft, setDraft] = useState<number | null>(null);
+  // Another value replaces what was being typed.
+  const [draftBase, setDraftBase] = useState(rawValue);
+  if (draftBase !== rawValue) {
+    setDraftBase(rawValue);
+    setDraft(null);
+  }
 
   const field = useField({
     size,
@@ -115,8 +121,6 @@ function ControlInput({
   }
 
   function change(offset: number) {
-    setHasFocus(true);
-
     const changed = (draft ?? rawValue) + offset;
     commit(clamp(enableCents ? Math.round(changed * 100) / 100 : Math.floor(changed)));
   }
@@ -143,10 +147,12 @@ function ControlInput({
     onBlur?.(event);
   };
 
+  const current = draft ?? rawValue;
+  // A value past a limit keeps both buttons, which bring it back.
   const controls = [
-    { testID: 'ControlInput.Decrement', label: decrementLabel, Icon: CircleLessIcon, offset: -step },
-    { testID: 'ControlInput.Increment', label: incrementLabel, Icon: CircleMoreIcon, offset: step },
-  ];
+    { name: 'Decrement', label: decrementLabel, Icon: CircleLessIcon, offset: -step, limit: minValue },
+    { name: 'Increment', label: incrementLabel, Icon: CircleMoreIcon, offset: step, limit: maxValue },
+  ].map((control) => ({ ...control, disabled: disabled || current === control.limit }));
 
   return (
     <Field
@@ -158,7 +164,6 @@ function ControlInput({
       hasFocus={hasFocus}
       disabled={disabled}
       validated={validated}
-      isEmpty={disabled}
       error={error}
       helperText={helperText}
       startIcon={startIcon}
@@ -168,17 +173,21 @@ function ControlInput({
         <View style={styles.controls} pointerEvents="box-none">
           {controls.map((control) => (
             <Pressable
-              key={control.testID}
-              testID={control.testID}
+              key={control.name}
+              testID={`ControlInput.${control.name}`}
               role="button"
               aria-label={control.label}
-              aria-disabled={disabled}
+              aria-disabled={control.disabled}
               onPress={() => change(control.offset)}
-              disabled={disabled}
+              disabled={control.disabled}
               hitSlop={8}
               style={[styles.control, getWebTargetStyle()]}
             >
-              <control.Icon width={iconSize} height={iconSize} color={mainColor} />
+              <control.Icon
+                width={iconSize}
+                height={iconSize}
+                color={control.disabled ? theme.border.disabled : mainColor}
+              />
             </Pressable>
           ))}
         </View>
@@ -192,9 +201,9 @@ function ControlInput({
         {...props}
         caretHidden={caretHidden}
         editable={!disabled}
-        value={disabled ? '' : format(draft ?? rawValue)}
+        value={format(current)}
         testID={testID}
-        style={[styles.input, { paddingStart: field.paddingStart, fontSize: baseSize, color: theme.text.primary }]}
+        style={[styles.input, { paddingStart: field.paddingStart, fontSize: baseSize, color: field.inputStyle.color }]}
         onFocus={handleInputFocus}
         onBlur={handleInputBlur}
         ref={inputRef}

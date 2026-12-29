@@ -1,8 +1,9 @@
-import React, { ComponentRef, useImperativeHandle, useRef, useState } from 'react';
+import React, { ComponentRef, useRef, useState } from 'react';
 import { TextInput as RNTextInput, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
+import useInputHandle from '../../hooks/useInputHandle';
 import Field from './Field';
 import type { BaseInputProps } from './types';
 import useField from './useField';
@@ -46,9 +47,9 @@ function TextInput({
   ...props
 }: TextInputProps) {
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
-  useImperativeHandle(ref, () => inputRef.current!, []);
 
   const [text, setText] = useState(defaultValue ?? '');
+  useInputHandle(ref, inputRef, () => setText(''));
   const [hasFocus, setHasFocus] = useState(false);
   const [hidden, setHidden] = useState(true);
   const field = useField({

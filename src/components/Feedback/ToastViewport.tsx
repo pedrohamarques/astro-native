@@ -14,7 +14,7 @@ const MAX_VISIBLE = 3;
 
 function TimedToast({ toast, dismissLabel }: { toast: ToastItem; dismissLabel: string }) {
   const api = useContext(ToastApiContext)!;
-  const { id, message, intent, action, duration = action ? 0 : DEFAULT_DURATION } = toast;
+  const { id, message, intent, action, elapsed, duration = action ? 0 : DEFAULT_DURATION } = toast;
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   // Gives time to read or use a toast that the user points at.
@@ -23,10 +23,14 @@ function TimedToast({ toast, dismissLabel }: { toast: ToastItem; dismissLabel: s
   useEffect(() => {
     if (duration === 0 || paused) return;
 
-    const timer = setTimeout(() => api.dismiss(id), duration);
+    const start = Date.now();
+    const timer = setTimeout(() => api.dismiss(id), duration - elapsed.current);
 
-    return () => clearTimeout(timer);
-  }, [api, id, duration, paused]);
+    return () => {
+      clearTimeout(timer);
+      elapsed.current += Date.now() - start;
+    };
+  }, [api, id, duration, elapsed, paused]);
 
   return (
     <Toast

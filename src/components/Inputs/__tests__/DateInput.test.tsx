@@ -80,13 +80,13 @@ describe('DateInput', () => {
     expect(getByTestId('DateInput').props.value).toBe('');
   });
 
-  it('shows the given error, and is empty when disabled', async () => {
+  it('shows the given error, and keeps the date when disabled', async () => {
     const { getByText, getByTestId, rerender } = await render(
       <DateInput label="Date" defaultValue={day} error="Required" touched />
     );
     expect(getByText('Required')).toBeTruthy();
 
     await rerender(<DateInput label="Date" defaultValue={day} disabled />);
-    expect(getByTestId('DateInput').props.value).toBe('');
+    expect(getByTestId('DateInput').props.value).toBe('29/12/2026');
   });
 });

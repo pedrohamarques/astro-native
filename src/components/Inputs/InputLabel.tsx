@@ -55,11 +55,11 @@ function InputLabel({
   );
 
   useEffect(() => {
-    if (didMount && !disableAnimation) {
+    if (didMount) {
       const position = getLabelPosition({ expandLabel, large });
       labelAnim.stopAnimation();
 
-      if (reducedMotion) {
+      if (reducedMotion || disableAnimation) {
         labelAnim.setValue(position);
       } else {
         Animated.timing(labelAnim, {
@@ -69,7 +69,7 @@ function InputLabel({
         }).start();
       }
     }
-  }, [hasFocus, isEmpty]);
+  }, [expandLabel, large, reducedMotion, disableAnimation]);
 
   return (
     <Animated.View

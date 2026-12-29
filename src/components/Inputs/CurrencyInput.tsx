@@ -49,7 +49,7 @@ function CurrencyInput({
       keyboardType="numeric"
       {...props}
       disabled={disabled}
-      value={disabled ? '' : format(rawValue)}
+      value={format(rawValue)}
       testID={testID}
       onChangeText={handleOnChangeText}
     />

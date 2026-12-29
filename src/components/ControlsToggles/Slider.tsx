@@ -13,6 +13,14 @@ import { sizes } from '@pedrohalmeida/astro-tokens/native';
 
 type Unit = string | { singular: string; plural: string };
 
+const MAX_DECIMALS = 10;
+
+function countDecimals(value: number) {
+  const [digits, exponent = '0'] = String(value).split('e');
+
+  return Math.max(0, (digits.split('.')[1]?.length ?? 0) - Number(exponent));
+}
+
 interface SliderProps extends Omit<RNSliderProps, 'value' | 'style' | 'ref' | 'onValueChange'> {
   // The slider's own type, which differs between React type versions.
   ref?: ComponentProps<typeof RNSlider>['ref'];
@@ -78,7 +86,7 @@ function Slider({
   const [value, setValue] = useControllableState(valueProp, defaultValue ?? minimumValue);
   const [slidingValue, setSlidingValue] = useState<number | null>(null);
   const shownValue = slidingValue ?? value;
-  const unitString = typeof unit === 'string' ? unit : shownValue > 1 ? unit.plural : unit.singular;
+  const unitString = typeof unit === 'string' ? unit : shownValue === 1 ? unit.singular : unit.plural;
   const valueText = `${shownValue} ${unitString}`.trim();
   const trackColor = disabled ? theme.border.disabled : theme.control.trackActive;
   const textColor = disabled ? theme.text.disabled : theme.text.primary;
@@ -95,7 +103,10 @@ function Slider({
   }
 
   function moveTo(next: number) {
-    const clamped = Math.min(Math.max(next, minimumValue), maximumValue);
+    // Adding steps drifts, as in 0.1 + 0.2, so this keeps the decimals that the numbers involved already have.
+    const places = Math.max(...[keyStep, minimumValue, value].map(countDecimals));
+    const rounded = Number(next.toFixed(Math.min(places, MAX_DECIMALS)));
+    const clamped = Math.min(Math.max(rounded, minimumValue), maximumValue);
     if (disabled || clamped === value) return;
 
     onValueChange?.(clamped);

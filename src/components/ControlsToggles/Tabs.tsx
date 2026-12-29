@@ -1,9 +1,10 @@
-import React, { ComponentRef, ComponentType, Ref } from 'react';
+import React, { ComponentRef, ComponentType, Ref, useImperativeHandle } from 'react';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
 import type { IconProps } from '../Icons/types';
 import useControllableState from '../../hooks/useControllableState';
+import useRevealSelected from '../../hooks/useRevealSelected';
 import useRovingFocus from '../../hooks/useRovingFocus';
 import Text from '../Text/Text';
 import { getFontSize, getItemPadding, getTextVariant } from '../sizes';
@@ -80,15 +81,15 @@ function Tabs({
     onValueChange?.(next, event);
   }
 
-  const getItemProps = useRovingFocus(
-    enabledItems,
-    items.findIndex((item) => item.value === selected),
-    select
-  );
+  const selectedIndex = items.findIndex((item) => item.value === selected);
+  const getItemProps = useRovingFocus(enabledItems, selectedIndex, select);
+  const reveal = useRevealSelected(selectedIndex);
+  useImperativeHandle(ref, () => reveal.ref.current!, []);
 
   return (
     <ScrollView
-      ref={ref}
+      {...reveal.scrollProps}
+      ref={reveal.ref}
       testID={testID}
       role="tablist"
       aria-label={accessibilityLabel}
@@ -111,6 +112,7 @@ function Tabs({
         return (
           <Pressable
             {...getItemProps(index)}
+            onLayout={reveal.onItemLayout(index)}
             testID={`Tabs.Item.Pressable-${item.value}`}
             key={item.value}
             role="tab"

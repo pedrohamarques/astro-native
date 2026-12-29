@@ -1,3 +1,4 @@
+import type { HitSlop } from './types';
 import { MIN_HIT_SLOP } from './constants';
 
 export function getFixedHitSlop({ width, height }: { width: number; height: number }) {
@@ -13,4 +14,11 @@ export function getFixedHitSlop({ width, height }: { width: number; height: numb
     return newHitSlop;
   }
   return 0;
+}
+
+/** Whether two hit slops reach as far on every side. */
+export function isSameHitSlop(a: HitSlop, b: HitSlop) {
+  if (typeof a !== 'object' || typeof b !== 'object' || !a || !b) return a === b;
+
+  return a.top === b.top && a.bottom === b.bottom && a.left === b.left && a.right === b.right;
 }

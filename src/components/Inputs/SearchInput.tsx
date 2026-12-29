@@ -1,4 +1,4 @@
-import React, { ComponentRef, useImperativeHandle, useRef, useState } from 'react';
+import React, { ComponentRef, useRef, useState } from 'react';
 import { Pressable, StyleSheet, TextInput as RNTextInput } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
@@ -8,6 +8,7 @@ import CloseIcon from '../../icons/CloseIcon';
 import SearchIcon from '../../icons/SearchIcon';
 import { useTheme } from '../../theme';
 import { getWebFocusStyle, getWebTargetStyle } from '../web';
+import useInputHandle from '../../hooks/useInputHandle';
 import Field from './Field';
 import type { BaseInputProps } from './types';
 import useField, { ICON_SIZE } from './useField';
@@ -50,10 +51,10 @@ function SearchInput({
   ...props
 }: SearchInputProps) {
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
-  useImperativeHandle(ref, () => inputRef.current!, []);
 
   const theme = useTheme();
   const [text, setText] = useControllableState(value, defaultValue);
+  useInputHandle(ref, inputRef, () => setText(''));
   const [hasFocus, setHasFocus] = useState(false);
   const clearable = Boolean(text) && !disabled;
   const field = useField({

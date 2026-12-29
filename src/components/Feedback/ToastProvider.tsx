@@ -28,7 +28,7 @@ export function ToastProvider({ children, offset = sizes[16], dismissLabel = 'Di
         count.current += 1;
         const id = `toast-${count.current}`;
 
-        setToasts((current) => [...current, { ...options, id }]);
+        setToasts((current) => [...current, { ...options, id, elapsed: { current: 0 } }]);
         // iOS has no live regions.
         if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(options.message);
 
