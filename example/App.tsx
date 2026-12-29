@@ -201,6 +201,16 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
             </Astro.Stack>
             <Astro.Text variant="bodyMediumStrong">Card</Astro.Text>
           </Astro.Card>
+          <Astro.Card padding={0}>
+            <Astro.ListItem
+              title="Ana Silva"
+              description="Pressable"
+              leading={<Astro.Avatar name="Ana Silva" aria-hidden />}
+              onPress={() => {}}
+            />
+            <Astro.Divider />
+            <Astro.ListItem title="Notifications" trailing={<Astro.Toggle accessibilityLabel="Email" />} />
+          </Astro.Card>
         </Section>
         <Section title="Feedback">
           <Astro.Stack direction="row" gap={8} align="center" wrap>

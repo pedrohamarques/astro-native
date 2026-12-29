@@ -59,7 +59,7 @@ system setting.
 | Kind     | Components                                                                                |
 | -------- | ----------------------------------------------------------------------------------------- |
 | Layout   | `Box`, `Divider`, `Stack`                                                                 |
-| Content  | `Avatar`, `Card`                                                                                  |
+| Content  | `Avatar`, `Card`, `ListItem`                                                                                  |
 | Feedback | `Badge`, `Spinner`, `Tag`                                                                 |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
@@ -84,6 +84,18 @@ spacing props of `Box`, with a `padding` of `16` by default, and an `elevation` 
 `Avatar` is a round picture from `source`. Without one, or when it does not load, it shows an `icon` or
 the initials of its `name`, which screen readers read. Add `aria-hidden` when the name is written next to
 it.
+
+`ListItem` is a row with a `title`, an optional `description`, and any content as `leading` and
+`trailing`. With `onPress`, the whole row is a button, so put no other control in it. It has its own
+padding, so give a `Card` around a list `padding={0}`:
+
+```tsx
+<Card padding={0}>
+  <ListItem title="Ana Silva" leading={<Avatar name="Ana Silva" aria-hidden />} onPress={open} />
+  <Divider />
+  <ListItem title="Notifications" trailing={<Toggle accessibilityLabel="Notifications" />} />
+</Card>
+```
 
 `Divider` is a horizontal or vertical line, with the `thickness` of a `borders` token and an `inverse`
 style. `Spinner` shows that something is loading, and is named "Loading" unless given another
