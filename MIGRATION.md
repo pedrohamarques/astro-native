@@ -1,5 +1,16 @@
 # Migrating from 0.2.0 to 1.0.0
 
+Changes that can break your code:
+
+- [eleven text components](#text) are replaced by `Text`;
+- [components add no space](#spacing-around-components) around themselves;
+- [three logo icons](#icons) are removed;
+- [some props](#component-props) of inputs, `Tabs` and `Selection` are renamed or removed.
+
+Then check [how your screens look](#other-changes-you-may-notice). The minimum versions of React, React Native,
+`react-native-svg` and the slider are the same as in 0.2.0. The library now uses `@pedrohalmeida/astro-tokens` 0.4.0,
+so if your app depends on that package too, update it to the same version.
+
 ## Text
 
 The eleven text components are replaced by one `Text` with a `variant`. `PrimaryText…` and
@@ -97,3 +108,15 @@ and `Tax` (each followed by `Icon` in the import).
   colors, use a `ThemeProvider`.
 - **`Tabs` container.** It no longer has a transparent border with rounded corners. If you give it a
   border or a background through `style`, set `borderRadius` too.
+
+## Other changes you may notice
+
+These need no change to your code, unless your layout or tests depend on them.
+
+- **Padding.** `Button`, `Tabs` and `Selection` use steps of the `sizes` tokens, so their horizontal padding differs by
+  a few pixels, mostly on buttons with icons. `Tabs` items are 2 px taller, and `Checkbox` has rounder corners.
+- **Loading buttons** show the library's `Spinner` instead of React Native's `ActivityIndicator`.
+- **Reduced motion.** When the system asks for it, `Toggle` and the input labels move at once, and the spinner of a
+  loading button stands still.
+- **Input messages.** The error under an input is closer to it.
+

@@ -7,7 +7,8 @@ longer public.
 
 ## Status
 
-The library is before version 1.0, so component names, props and import paths can still change.
+The library follows [Semantic Versioning](https://semver.org/): a breaking change to component names, props or import
+paths comes with a new major version.
 
 [Storybook](https://pedrohamarques.github.io/astro-native/) shows the components on the web.
 
