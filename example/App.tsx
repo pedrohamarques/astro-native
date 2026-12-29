@@ -195,6 +195,10 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
         </Section>
         <Section title="Content">
           <Astro.Card>
+            <Astro.Stack direction="row" gap={8}>
+              <Astro.Avatar name="Ana Silva" />
+              <Astro.Avatar name="Favorites" icon={HeartIcon} />
+            </Astro.Stack>
             <Astro.Text variant="bodyMediumStrong">Card</Astro.Text>
           </Astro.Card>
         </Section>
