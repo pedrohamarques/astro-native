@@ -3,6 +3,7 @@ export { default as MaskedInput } from './MaskedInput';
 export { default as ControlInput } from './ControlInput';
 export { default as TextAreaInput } from './TextAreaInput';
 export { default as CurrencyInput } from './CurrencyInput';
+export { default as DateInput } from './DateInput';
 export { default as SearchInput } from './SearchInput';
 export { default as Select } from './Select';
 
@@ -12,6 +13,8 @@ export type { MaskedInputProps } from './MaskedInput';
 export type { ControlInputProps } from './ControlInput';
 export type { TextAreaInputProps } from './TextAreaInput';
 export type { CurrencyInputProps } from './CurrencyInput';
+export type { DateInputProps } from './DateInput';
+export type { DateFormat } from './date';
 export type { SearchInputProps } from './SearchInput';
 export type { SelectProps } from './Select';
 export type { SelectOption } from './SelectOptions';
