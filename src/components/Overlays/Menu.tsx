@@ -15,7 +15,7 @@ import React, {
 } from 'react';
 import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { AccessibilityProps, GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
-import { radius, shadows, sizes } from '@pedrohalmeida/astro-tokens/native';
+import { borders, radius, shadows, sizes } from '@pedrohalmeida/astro-tokens/native';
 
 import { useTheme } from '../../theme';
 import { MIN_HIT_SLOP } from '../constants';
@@ -293,6 +293,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: sizes[12],
     paddingVertical: sizes[8],
     borderRadius: radius[8],
+    // Inside the item, where the scroll view around the list does not cut it.
+    outlineOffset: -borders[2],
   },
   label: { flexShrink: 1 },
 });
