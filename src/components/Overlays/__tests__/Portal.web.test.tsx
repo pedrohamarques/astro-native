@@ -7,7 +7,7 @@ import Portal from '../Portal.web';
 // The test renderer has no page to draw into.
 jest.mock('react-dom', () => ({ createPortal: (children: React.ReactNode) => children }));
 
-type Listener = (event: { key?: string; stopPropagation: () => void }) => void;
+type Listener = (event: { key?: string; target?: unknown; stopPropagation: () => void }) => void;
 
 function fakeTarget() {
   const listeners: Record<string, Listener> = {};
@@ -53,7 +53,7 @@ describe('Portal on the web', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(stopPropagation).toHaveBeenCalled();
 
-    page.listeners.scroll({ stopPropagation });
+    page.listeners.scroll({ stopPropagation, target: {} });
     expect(onClose).toHaveBeenCalledTimes(2);
 
     await unmount();

@@ -239,6 +239,7 @@ function Inputs() {
       <Astro.SearchInput label="Search" />
       <Astro.Select label="Country" options={countries} bottomInset={bottom} />
       <Astro.Select label="Long list" options={numbers} defaultValue={400} bottomInset={bottom} />
+      <Astro.Combobox label="Find a number" options={numbers} bottomInset={bottom} />
       <Astro.DateInput label="Date of birth" maxDate={new Date()} />
       <Astro.CheckboxGroup accessibilityLabel="Contact me by" options={contacts} inline />
       <Astro.TextAreaInput label="Notes" value={text} onChangeText={setText} showCount maxLength={140} />

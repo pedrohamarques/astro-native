@@ -1,4 +1,4 @@
-import React, { ComponentRef, useRef, useState } from 'react';
+import React, { ComponentRef, useEffect, useRef, useState } from 'react';
 import { FlatList, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { GestureResponderEvent } from 'react-native';
 import { radius, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
@@ -27,12 +27,24 @@ interface SelectOptionsProps {
   selected: SelectOption['value'] | null;
   onSelect: (value: SelectOption['value'], event: GestureResponderEvent) => void;
   accessibilityLabel: string;
+  /**
+   * The option that the keys of an input act on. With it, the focus stays in that input, which names this option with
+   * `aria-activedescendant`, and the options cannot be focused.
+   */
+  activeIndex?: number;
+  /** ID of the list of the web. The one of each option adds its position. */
+  id?: string;
 }
 
 /** How many heights of the list stay rendered, so that the arrow keys find the next options */
 const WINDOW_SIZE = 5;
 /** Options left in view above the selected one */
 const OPTIONS_ABOVE = 2;
+
+/** ID of an option of the list, on the web */
+export function getOptionId(id: string, index: number) {
+  return `${id}option${index}`;
+}
 
 /**
  * The height of each option and where it starts, which the list needs to open far down without rendering what is
@@ -55,7 +67,7 @@ function getLayouts(options: SelectOption[], fontScale: number) {
  * The list of a `Select`, which opens on the selected option. It only renders the options near the visible ones. On the
  * web, it is one tab stop, the arrow keys move the focus, and Enter or Space choose.
  */
-function SelectOptions({ options, selected, onSelect, accessibilityLabel }: SelectOptionsProps) {
+function SelectOptions({ options, selected, onSelect, accessibilityLabel, activeIndex, id }: SelectOptionsProps) {
   const theme = useTheme();
   const list = useRef<FlatList<SelectOption>>(null);
   const refs = useRef<(ComponentRef<typeof View> | null)[]>([]);
@@ -70,6 +82,25 @@ function SelectOptions({ options, selected, onSelect, accessibilityLabel }: Sele
   // While `initialScrollIndex` is set, the list renders nothing new at the very top, so it is dropped after the
   // first scroll.
   const [scrolled, setScrolled] = useState(false);
+  const driven = activeIndex !== undefined;
+  const offset = useRef(0);
+  const height = useRef(0);
+  const active = driven ? layouts[activeIndex] : undefined;
+  const activeStart = active?.offset;
+  const activeEnd = active && active.offset + active.length;
+
+  // Keeps the active option in view, scrolling only as far as needed.
+  useEffect(() => {
+    if (activeStart === undefined || activeEnd === undefined || !height.current) return;
+
+    let next: number;
+    if (activeStart < offset.current) next = activeStart;
+    else if (activeEnd > offset.current + height.current) next = activeEnd - height.current;
+    else return;
+
+    offset.current = next;
+    list.current?.scrollToOffset({ offset: next, animated: false });
+  }, [activeStart, activeEnd]);
 
   function focusNode(node: ComponentRef<typeof View> | null) {
     (node as unknown as { focus?: () => void } | null)?.focus?.();
@@ -103,6 +134,7 @@ function SelectOptions({ options, selected, onSelect, accessibilityLabel }: Sele
       <Pressable
         ref={(node) => setOptionRef(index, node)}
         testID={`Select.Option.${option.value}`}
+        nativeID={id === undefined ? undefined : getOptionId(id, index)}
         role="option"
         aria-selected={isSelected}
         aria-disabled={option.disabled}
@@ -110,13 +142,16 @@ function SelectOptions({ options, selected, onSelect, accessibilityLabel }: Sele
         {...(Platform.OS === 'web' ? { 'aria-posinset': index + 1, 'aria-setsize': options.length } : {})}
         disabled={option.disabled}
         onPress={(event) => onSelect(option.value, event)}
-        {...(Platform.OS === 'web' ? { tabIndex: index === tabStop ? (0 as const) : (-1 as const) } : {})}
+        {...(Platform.OS === 'web' ? { tabIndex: !driven && index === tabStop ? (0 as const) : (-1 as const) } : {})}
         {...getWebKeyProps({
           ' ': (event) => onSelect(option.value, event),
           ArrowDown: () => focus(index, 1),
           ArrowUp: () => focus(index, -1),
         })}
-        style={[styles.option, isSelected && { backgroundColor: theme.background.subtle }]}
+        style={[
+          styles.option,
+          (driven ? index === activeIndex : isSelected) && { backgroundColor: theme.background.subtle },
+        ]}
       >
         <View style={styles.texts}>
           <Text color={color}>{option.label}</Text>
@@ -133,17 +168,24 @@ function SelectOptions({ options, selected, onSelect, accessibilityLabel }: Sele
 
   return (
     // React Native does not type the `listbox` role, which the web needs around options.
-    <View {...({ role: 'listbox' } as object)} aria-label={accessibilityLabel} style={styles.listbox}>
+    <View {...({ role: 'listbox' } as object)} nativeID={id} aria-label={accessibilityLabel} style={styles.listbox}>
       <FlatList
         ref={list}
         testID="Select.List"
         data={options}
         keyExtractor={(option) => `${typeof option.value}:${option.value}`}
         renderItem={renderOption}
-        extraData={selected}
+        extraData={`${selected}:${activeIndex}`}
         getItemLayout={(_, index) => layouts[index]}
         initialScrollIndex={!scrolled && firstShown > 0 ? firstShown : undefined}
-        onScroll={() => setScrolled(true)}
+        onLayout={(event) => {
+          height.current = event.nativeEvent.layout.height;
+        }}
+        onScroll={(event) => {
+          offset.current = event.nativeEvent.contentOffset.y;
+          setScrolled(true);
+        }}
+        scrollEventThrottle={16}
         windowSize={WINDOW_SIZE}
         keyboardShouldPersistTaps="handled"
         style={styles.list}

@@ -19,6 +19,8 @@ const english = {
   dismiss: 'Dismiss',
   /** Button of an `AlertDialog` that gives up the action */
   cancel: 'Cancel',
+  /** Shown by a `Combobox` when nothing matches */
+  noResults: 'No results',
   /** Name of a `Spinner` */
   loading: 'Loading',
   /** Name of a `ProgressBar` without a label */
