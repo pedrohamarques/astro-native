@@ -1,12 +1,12 @@
 import React, { ComponentRef, ReactNode, Ref } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { GestureResponderEvent, PressableProps, StyleProp, ViewStyle } from 'react-native';
-import { opacity, sizes } from '@pedrohalmeida/astro-tokens/native';
+import { sizes } from '@pedrohalmeida/astro-tokens/native';
 
 import { useTheme } from '../../theme';
 import { MIN_HIT_SLOP } from '../constants';
 import Text from '../Text/Text';
-import { getWebFocusStyle, HOVER_OPACITY, PressState } from '../web';
+import Pressable from '../Pressable';
 
 export interface ListItemProps extends Omit<PressableProps, 'children' | 'style'> {
   ref?: Ref<ComponentRef<typeof View>>;
@@ -72,13 +72,7 @@ function ListItem({
       {...props}
       disabled={disabled}
       onPress={onPress}
-      style={({ hovered, pressed }: PressState) => [
-        styles.item,
-        getWebFocusStyle(theme.border.focus),
-        hovered && { opacity: HOVER_OPACITY },
-        pressed && { opacity: opacity.pressed },
-        style,
-      ]}
+      style={[styles.item, style]}
     >
       {content}
     </Pressable>

@@ -1,12 +1,13 @@
 import React, { ComponentRef, Ref } from 'react';
-import { StyleSheet, View, Pressable } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { GestureResponderEvent, PressableProps, StyleProp, ViewStyle } from 'react-native';
 
 import useControllableState from '../../hooks/useControllableState';
 import Text from '../Text/Text';
 import { useTheme } from '../../theme';
-import { getWebFocusStyle, getWebKeyProps, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
+import { getWebKeyProps, getWebTargetStyle } from '../web';
 import { radius, sizes } from '@pedrohalmeida/astro-tokens/native';
+import Pressable from '../Pressable';
 
 interface RadioProps {
   ref?: Ref<ComponentRef<typeof View>>;
@@ -63,13 +64,8 @@ function Radio({
       disabled={disabled}
       onPress={handlePress}
       hitSlop={10}
-      style={({ hovered }: PressState) => [
-        styles.wrapper,
-        getWebTargetStyle(),
-        getWebFocusStyle(theme.border.focus),
-        hovered && { opacity: HOVER_OPACITY },
-        style,
-      ]}
+      pressedOpacity={false}
+      style={[styles.wrapper, getWebTargetStyle(), style]}
     >
       <View
         testID="Radio.Circle"

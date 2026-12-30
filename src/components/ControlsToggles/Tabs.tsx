@@ -1,5 +1,5 @@
 import React, { ComponentRef, ComponentType, Ref, useImperativeHandle } from 'react';
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
 import type { IconProps } from '../Icons/types';
@@ -10,8 +10,9 @@ import Text from '../Text/Text';
 import { getFontSize, getItemPadding, getTextVariant } from '../sizes';
 import type { Size } from '../sizes';
 import { useTheme } from '../../theme';
-import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
+import { getWebTargetStyle } from '../web';
 import { borders, radius, sizes } from '@pedrohalmeida/astro-tokens/native';
+import Pressable from '../Pressable';
 
 interface TabItem {
   /** Text to be shown inside tab */
@@ -119,7 +120,8 @@ function Tabs({
             aria-label={item.label}
             aria-selected={active}
             aria-disabled={itemDisabled}
-            style={({ hovered }: PressState) => [
+            pressedOpacity={false}
+            style={[
               styles.item,
               borderBottom && styles.itemWithBorderBottom,
               {
@@ -127,8 +129,6 @@ function Tabs({
                 borderBottomColor: color,
               },
               getWebTargetStyle(),
-              getWebFocusStyle(theme.border.focus),
-              hovered && { opacity: HOVER_OPACITY },
             ]}
             onPress={(event) => select(index, event)}
             disabled={itemDisabled}

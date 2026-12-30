@@ -8,6 +8,7 @@ import ArrowRightIcon from '../../icons/ArrowRightIcon';
 import { useTheme } from '../../theme';
 import IconButton from '../Buttons/IconButton';
 import Text from '../Text/Text';
+import { useStrings } from '../StringsProvider';
 
 export interface HeaderProps extends Omit<ViewProps, 'children'> {
   ref?: Ref<ComponentRef<typeof View>>;
@@ -37,7 +38,7 @@ function Header({
   title,
   subtitle,
   onBack,
-  backLabel = 'Back',
+  backLabel,
   leading,
   trailing,
   topInset = 0,
@@ -45,6 +46,7 @@ function Header({
   style,
   ...props
 }: HeaderProps) {
+  const strings = useStrings();
   const theme = useTheme();
   const before =
     leading ??
@@ -56,7 +58,7 @@ function Header({
         variant="ghost"
         intent="neutral"
         size="small"
-        accessibilityLabel={backLabel}
+        accessibilityLabel={backLabel ?? strings.back}
         onPress={onBack}
       />
     ));

@@ -1,4 +1,4 @@
-export type TooltipPlacement = 'top' | 'bottom' | 'start' | 'end';
+export type Placement = 'top' | 'bottom' | 'start' | 'end';
 
 export interface Rect {
   x: number;
@@ -13,14 +13,14 @@ interface Size {
 }
 
 /**
- * Where to put a tooltip next to its trigger, in window coordinates. It goes to the opposite side when it does not fit
+ * Where to put a popover next to its trigger, in window coordinates. It goes to the opposite side when it does not fit
  * the one asked for, and it never leaves the window.
  */
-export function getTooltipPosition(
+export function getPopoverPosition(
   anchor: Rect,
   bubble: Size,
   window: Size,
-  placement: TooltipPlacement,
+  placement: Placement,
   { gap, rtl }: { gap: number; rtl: boolean }
 ) {
   const above = anchor.y - gap - bubble.height;

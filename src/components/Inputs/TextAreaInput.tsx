@@ -4,7 +4,7 @@ import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import useInputHandle from '../../hooks/useInputHandle';
-import Field from './Field';
+import FieldFrame from './FieldFrame';
 import type { BaseInputProps } from './types';
 import useField from './useField';
 
@@ -82,7 +82,7 @@ function TextAreaInput({
   }
 
   return (
-    <Field
+    <FieldFrame
       name="TextAreaInput"
       field={field}
       style={style}
@@ -114,7 +114,7 @@ function TextAreaInput({
         textAlignVertical="top"
         onChangeText={handleOnChangeText}
       />
-    </Field>
+    </FieldFrame>
   );
 }
 

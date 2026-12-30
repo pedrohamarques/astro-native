@@ -32,6 +32,10 @@
       "types": "./dist/typescript/src/icons/*.d.ts",
       "default": "./dist/module/icons/*.js"
     },
+    "./*": {
+      "types": "./dist/typescript/src/entries/*.d.ts",
+      "default": "./dist/module/entries/*.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

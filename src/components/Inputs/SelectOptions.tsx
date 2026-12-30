@@ -1,14 +1,15 @@
 import React, { ComponentRef, useRef, useState } from 'react';
-import { FlatList, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { FlatList, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { GestureResponderEvent } from 'react-native';
-import { opacity, radius, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
+import { radius, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import CheckIcon from '../../icons/CheckIcon';
 import { useTheme } from '../../theme';
 import { MIN_HIT_SLOP } from '../constants';
 import Text from '../Text/Text';
-import { getWebFocusStyle, getWebKeyProps, HOVER_OPACITY, PressState } from '../web';
+import { getWebKeyProps } from '../web';
 import { ICON_SIZE } from './useField';
+import Pressable from '../Pressable';
 
 export interface SelectOption {
   /** Text of the option */
@@ -115,13 +116,7 @@ function SelectOptions({ options, selected, onSelect, accessibilityLabel }: Sele
           ArrowDown: () => focus(index, 1),
           ArrowUp: () => focus(index, -1),
         })}
-        style={({ hovered, pressed }: PressState) => [
-          styles.option,
-          isSelected && { backgroundColor: theme.background.subtle },
-          getWebFocusStyle(theme.border.focus),
-          hovered && { opacity: HOVER_OPACITY },
-          pressed && { opacity: opacity.pressed },
-        ]}
+        style={[styles.option, isSelected && { backgroundColor: theme.background.subtle }]}
       >
         <View style={styles.texts}>
           <Text color={color}>{option.label}</Text>

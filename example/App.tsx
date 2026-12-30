@@ -4,7 +4,7 @@ import type { ColorScheme, IconProps, TabItem, TextVariant } from '@pedrohalmeid
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { ComponentType, ReactNode, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const fonts = {
@@ -211,6 +211,9 @@ function Inputs() {
   return (
     <Section title="Inputs">
       <Astro.TextInput label="Name" value={text} onChangeText={setText} />
+      <Astro.Field label="Custom field" helperText="Built with Field">
+        {(props) => <TextInput {...props} />}
+      </Astro.Field>
       <Astro.TextInput label="Password" password value={text} onChangeText={setText} />
       <Astro.TextInput label="With error" error="This field is required" touched />
       <Astro.TextInput label="With help" helperText="As written on your document" startIcon={HeartIcon} />

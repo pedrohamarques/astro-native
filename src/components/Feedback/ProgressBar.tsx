@@ -5,6 +5,7 @@ import { radius, sizes } from '@pedrohalmeida/astro-tokens/native';
 
 import { useTheme } from '../../theme';
 import Text from '../Text/Text';
+import { useStrings } from '../StringsProvider';
 
 export interface ProgressBarProps extends Omit<ViewProps, 'children'> {
   ref?: Ref<ComponentRef<typeof View>>;
@@ -42,6 +43,7 @@ function ProgressBar({
   style,
   ...props
 }: ProgressBarProps) {
+  const strings = useStrings();
   const theme = useTheme();
   const percentage = getPercentage(value, maxValue);
 
@@ -50,7 +52,7 @@ function ProgressBar({
       ref={ref}
       accessible
       role="progressbar"
-      aria-label={accessibilityLabel ?? label ?? 'Progress'}
+      aria-label={accessibilityLabel ?? label ?? strings.progress}
       // A percentage, because Android only takes whole numbers.
       aria-valuemin={0}
       aria-valuemax={100}

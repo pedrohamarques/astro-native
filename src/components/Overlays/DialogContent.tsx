@@ -6,6 +6,7 @@ import CloseIcon from '../../icons/CloseIcon';
 import IconButton from '../Buttons/IconButton';
 import Text from '../Text/Text';
 import type { OverlayCloseEvent } from './Overlay';
+import { useStrings } from '../StringsProvider';
 
 export interface DialogProps {
   /** Whether the dialog is open */
@@ -46,6 +47,8 @@ function DialogContent({
   testID,
   ownScroll,
 }: DialogContentProps) {
+  const strings = useStrings();
+
   return (
     <>
       {(title !== undefined || dismissible) && (
@@ -64,7 +67,7 @@ function DialogContent({
               variant="ghost"
               intent="neutral"
               size="small"
-              accessibilityLabel={closeLabel ?? 'Close'}
+              accessibilityLabel={closeLabel ?? strings.close}
               onPress={(event) => onClose?.(event)}
             />
           )}

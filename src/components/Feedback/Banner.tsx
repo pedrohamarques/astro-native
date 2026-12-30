@@ -10,6 +10,7 @@ import { ActionButton, DismissButton, FeedbackAction } from './FeedbackControls'
 import { getStatusColors } from './status';
 import type { StatusIntent } from './status';
 import { STATUS_ICONS } from './statusIcons';
+import { useStrings } from '../StringsProvider';
 
 export type BannerIntent = Exclude<StatusIntent, 'inverse'>;
 
@@ -46,11 +47,12 @@ function Banner({
   icon,
   action,
   onDismiss,
-  dismissLabel = 'Dismiss',
+  dismissLabel,
   testID = 'Banner',
   style,
   ...props
 }: BannerProps) {
+  const strings = useStrings();
   const theme = useTheme();
   const { backgroundColor, color } = getStatusColors(theme, intent, 'subtle');
   const Icon = icon ?? STATUS_ICONS[intent];
@@ -79,7 +81,12 @@ function Banner({
         )}
       </View>
       {onDismiss && (
-        <DismissButton testID={`${testID}.Dismiss`} label={dismissLabel} color={color} onPress={onDismiss} />
+        <DismissButton
+          testID={`${testID}.Dismiss`}
+          label={dismissLabel ?? strings.dismiss}
+          color={color}
+          onPress={onDismiss}
+        />
       )}
     </View>
   );

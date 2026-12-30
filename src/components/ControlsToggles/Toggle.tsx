@@ -1,5 +1,5 @@
 import React, { ComponentRef, Ref, useEffect, useRef, useState } from 'react';
-import { Animated, I18nManager, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, I18nManager, Platform, StyleSheet, View } from 'react-native';
 import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 import { durations, radius } from '@pedrohalmeida/astro-tokens/native';
 
@@ -7,7 +7,8 @@ import useControllableState from '../../hooks/useControllableState';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import { useTheme } from '../../theme';
 import { MIN_HIT_SLOP } from '../constants';
-import { getWebFocusStyle, getWebKeyProps, HOVER_OPACITY, PressState } from '../web';
+import { getWebKeyProps } from '../web';
+import Pressable from '../Pressable';
 
 interface ToggleProps {
   ref?: Ref<ComponentRef<typeof View>>;
@@ -92,13 +93,8 @@ function Toggle({
       onPress={handlePress}
       {...getWebKeyProps({ ' ': handlePress })}
       hitSlop={{ top: 9, bottom: 9 }}
-      style={({ hovered }: PressState) => [
-        styles.target,
-        getWebFocusStyle(theme.border.focus),
-        Platform.OS === 'web' && { minHeight: MIN_HIT_SLOP },
-        hovered && { opacity: HOVER_OPACITY },
-        style,
-      ]}
+      pressedOpacity={false}
+      style={[styles.target, Platform.OS === 'web' && { minHeight: MIN_HIT_SLOP }, style]}
     >
       <View testID={`${testID}.Track`} style={[styles.track, { backgroundColor }]}>
         <Animated.View

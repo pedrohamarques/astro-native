@@ -57,6 +57,11 @@ system setting.
 
 ## Components
 
+Everything can be imported from `@pedrohalmeida/astro-native`. Each component also has an entry point of its own, such
+as `@pedrohalmeida/astro-native/Button`, which loads only what that component needs. Without a bundler that removes
+unused code, such as Metro by default, this keeps the others out of your app, `Slider` and its native dependency among
+them. `useTheme` is in `/ThemeProvider`, and `useToast` in `/Toast`.
+
 | Kind     | Components                                                                                |
 | -------- | ----------------------------------------------------------------------------------------- |
 | Layout   | `Box`, `Divider`, `Stack`                                                                 |
@@ -236,6 +241,15 @@ typed. It applies `maxValue` while typing, and `minValue` when the input loses f
 <DateInput label="Date of birth" maxDate={new Date()} onValueChange={setBirthday} />
 ```
 
+To build an input that looks like these, wrap it in `Field`. It draws the box, label, icons and messages, and hands
+the input the props that style and name it:
+
+```tsx
+<Field label="Card number" error={error} touched={submitted} isEmpty={!number} onPress={() => input.current?.focus()}>
+  {(props) => <TextInput {...props} ref={input} value={number} onChangeText={setNumber} />}
+</Field>
+```
+
 ### Content
 
 `Card` is a surface that groups related content, on the elevated background of the theme. It takes the
@@ -355,11 +369,18 @@ Every component accepts `ref` and `style`. Components that hold a value work con
 When the system asks for reduced motion, `Spinner` and `Skeleton` stand still, and `Toggle`, `Modal`, `BottomSheet` and the input
 labels move at once.
 
-The library names some controls itself, in English. Override these names to translate them:
-`showPasswordLabel` and `hidePasswordLabel` on `TextInput`, `incrementLabel` and `decrementLabel` on
-`ControlInput`, `clearLabel` on `SearchInput`, `invalidDateMessage` on `DateInput`,
-`accessibilityLabel` on `Spinner` and `ProgressBar`, `backLabel` on `Header`, `closeLabel` on `Modal`, `BottomSheet` and `Select`, and `dismissLabel` on
-`Banner` and `ToastProvider`.
+The library writes some texts itself, in English, such as the name of a close button. `StringsProvider` translates
+them for the whole app. Put it around the `ToastProvider` too:
+
+```tsx
+<StringsProvider strings={{ close: 'Fechar', dismiss: 'Dispensar', back: 'Voltar' }}>
+  <App />
+</StringsProvider>
+```
+
+The strings are `showPassword`, `hidePassword`, `clearSearch`, `increase`, `decrease`, `invalidDate`, `close`,
+`dismiss`, `loading`, `progress` and `back`. To change one in a single place, use the label prop of the component, such
+as `closeLabel` or `backLabel`, which takes priority.
 
 ## Icons
 
