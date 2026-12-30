@@ -90,6 +90,9 @@ jobs:
     name: iOS
     runs-on: macos-26
     timeout-minutes: 60
+    # Optional while GitHub often has no free macOS runner and drops the job: a failure here does not fail the run.
+    # It also hides real iOS failures, so read this job's result. Remove once runners are reliably available.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
