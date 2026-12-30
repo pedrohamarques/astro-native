@@ -5,6 +5,7 @@ import { borders, radius } from '@pedrohalmeida/astro-tokens/native';
 
 import useReducedMotion from '../../hooks/useReducedMotion';
 import { useTheme } from '../../theme';
+import { useStrings } from '../StringsProvider';
 
 export interface SpinnerProps extends ViewProps {
   ref?: Ref<ComponentRef<typeof View>>;
@@ -23,11 +24,16 @@ const DIAMETERS = { small: 20, large: 36 };
  * Shows that something is loading, when its progress is not known. It stands still when the system asks for reduced
  * motion.
  */
-function Spinner({ ref, size = 'small', color, accessibilityLabel = 'Loading', style, ...props }: SpinnerProps) {
+function Spinner({ ref, size = 'small', color, accessibilityLabel, style, ...props }: SpinnerProps) {
+  const strings = useStrings();
   const theme = useTheme();
   const reducedMotion = useReducedMotion();
   const spinnerColor = color ?? theme.action.foreground;
-  const accessibility = { accessible: true, role: 'progressbar' as const, 'aria-label': accessibilityLabel };
+  const accessibility = {
+    accessible: true,
+    role: 'progressbar' as const,
+    'aria-label': accessibilityLabel ?? strings.loading,
+  };
 
   if (reducedMotion) {
     const diameter = DIAMETERS[size];

@@ -9,9 +9,10 @@ import SearchIcon from '../../icons/SearchIcon';
 import { useTheme } from '../../theme';
 import { getWebFocusStyle, getWebTargetStyle } from '../web';
 import useInputHandle from '../../hooks/useInputHandle';
-import Field from './Field';
+import FieldFrame from './FieldFrame';
 import type { BaseInputProps } from './types';
 import useField, { ICON_SIZE } from './useField';
+import { useStrings } from '../StringsProvider';
 
 interface SearchInputProps extends Omit<BaseInputProps, 'value' | 'defaultValue'> {
   /** Text of a controlled input */
@@ -45,13 +46,14 @@ function SearchInput({
   onFocus,
   onChangeText,
   onClear,
-  clearLabel = 'Clear search',
+  clearLabel,
   label,
   testID = 'SearchInput.Input',
   ...props
 }: SearchInputProps) {
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
 
+  const strings = useStrings();
   const theme = useTheme();
   const [text, setText] = useControllableState(value, defaultValue);
   useInputHandle(ref, inputRef, () => setText(''));
@@ -91,7 +93,7 @@ function SearchInput({
   };
 
   return (
-    <Field
+    <FieldFrame
       name="SearchInput"
       field={field}
       style={style}
@@ -110,7 +112,7 @@ function SearchInput({
           <Pressable
             testID="SearchInput.Clear"
             role="button"
-            aria-label={clearLabel}
+            aria-label={clearLabel ?? strings.clearSearch}
             onPress={clear}
             hitSlop={12}
             style={[
@@ -140,7 +142,7 @@ function SearchInput({
         ref={inputRef}
         onChangeText={change}
       />
-    </Field>
+    </FieldFrame>
   );
 }
 

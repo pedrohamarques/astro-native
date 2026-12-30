@@ -1,149 +1,133 @@
-import React, { ComponentType, ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
-import type { StyleProp, ViewStyle } from 'react-native';
-import { borders, radius, sizes } from '@pedrohalmeida/astro-tokens/native';
+import React, { ComponentRef, ComponentType, ReactNode, Ref, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
+import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
-import { useTheme } from '../../theme';
 import type { IconProps } from '../Icons/types';
-import Text from '../Text/Text';
-import FieldIcon from './FieldIcon';
-import InputLabel from './InputLabel';
-import InputMessage from './InputErrorMessage';
-import InputStatusIcon from './InputStatusIcon';
-import type useField from './useField';
-import { SLOT_SIZE } from './useField';
-import { getInputBackgroundColor, getInputBorderColor } from './utils';
+import FieldFrame from './FieldFrame';
+import type { InputSize } from './types';
+import useField from './useField';
 
-interface FieldProps {
-  /** Prefix of the test IDs */
-  name: string;
-  /** What `useField` returned for this field */
-  field: ReturnType<typeof useField>;
+/** What the input of a `Field` needs to look and be read like the library's. */
+export interface FieldInputProps {
+  style: StyleProp<TextStyle>;
+  'aria-label': string;
+  accessibilityHint?: string;
+  'aria-disabled': boolean;
+  'aria-describedby'?: string;
+  'aria-invalid'?: boolean;
+  /** `false` while the field is disabled */
+  editable: boolean;
+  onFocus: () => void;
+  onBlur: () => void;
+}
+
+export interface FieldProps {
+  /** The element around the field and its message */
+  ref?: Ref<ComponentRef<typeof View>>;
+  /** Style of the component's container */
   style?: StyleProp<ViewStyle>;
-  containerStyle?: StyleProp<ViewStyle>;
+  /** Label of the field, which is also the name of the input */
   label: string;
-  hasFocus: boolean;
-  disabled: boolean;
-  validated: boolean;
-  /** Lets the label rest inside the field while it is empty. Without it, the label stays on the border. */
+  /**
+   * Renders the input, such as a `TextInput` of React Native. Spread the props it receives on it. To also listen to
+   * the focus, call their `onFocus` and `onBlur` from yours.
+   */
+  children: (props: FieldInputProps) => ReactNode;
+  /** Lets the label rest inside the field while the input is empty. Without it, the label stays on the border. */
   isEmpty?: boolean;
-  error: string;
+  /** Called on a press on the field outside the input. Focus the input there. */
+  onPress?: () => void;
+  /** Error message or empty string when no error */
+  error?: string;
+  /** Explains what to type. An error message takes its place. */
   helperText?: string;
-  /** Character count, shown under the field */
-  count?: string;
+  /** Does not show error message when false */
+  touched?: boolean;
+  /** Show validated visual feedback when true */
+  validated?: boolean;
+  /** Disable any user interaction with the input */
+  disabled?: boolean;
+  /** Size of the field. Defaults to `"medium"`. */
+  size?: InputSize;
+  /** Icon that decorates the start of the field */
   startIcon?: ComponentType<IconProps>;
+  /** Icon that decorates the end of the field, before the status icon */
   endIcon?: ComponentType<IconProps>;
-  /** Shows an icon for errors and validated values. Defaults to `true`. */
-  statusIcon?: boolean;
-  /** Buttons over the end of the field. They stay outside it, so screen readers and the keyboard reach them. */
-  action?: ReactNode;
-  /** Focuses or opens the input, which is the accessible element. This only widens the area that does it. */
-  onPress: () => void;
-  /** The input */
-  children: ReactNode;
+  /** Used to locate this component in end-to-end tests. Defaults to `"Field"`. */
+  testID?: string;
 }
 
 /**
- * The frame shared by the inputs: a bordered box with a floating label and icons, and the helper text or error
- * message under it.
+ * The frame of the library's inputs, to build one that looks like them: a bordered box with a floating label and icons,
+ * and the helper text or error message under it.
  */
 function Field({
-  name,
-  field,
+  ref,
   style,
-  containerStyle,
   label,
-  hasFocus,
-  disabled,
-  validated,
+  children,
   isEmpty,
-  error,
+  onPress,
+  error = '',
   helperText,
-  count,
+  touched = false,
+  validated = false,
+  disabled = false,
+  size = 'medium',
   startIcon,
   endIcon,
-  statusIcon = true,
-  action,
-  onPress,
-  children,
+  testID = 'Field',
 }: FieldProps) {
-  const theme = useTheme();
-  const { hasError, isValidated, large, baseSize, paddingStart } = field;
-  const hasSlot = Boolean(action) || (statusIcon && (hasError || isValidated));
-  const message = <InputMessage id={field.messageId} error={error} hasError={hasError} helperText={helperText} />;
+  const [hasFocus, setHasFocus] = useState(false);
+  const field = useField({
+    size,
+    error,
+    touched,
+    validated,
+    disabled,
+    helperText,
+    hasStartIcon: Boolean(startIcon),
+    hasEndIcon: Boolean(endIcon),
+  });
 
   return (
-    <View testID={name} style={style}>
-      <View>
-        <Pressable
-          testID={`${name}.Container`}
-          accessible={false}
-          tabIndex={-1}
-          disabled={disabled}
-          onPress={onPress}
-          style={[
-            styles.container,
-            {
-              backgroundColor: getInputBackgroundColor(theme, { disabled }),
-              borderColor: getInputBorderColor(theme, { disabled, hasError, validated, hasFocus }),
-            },
-            containerStyle,
-          ]}
-        >
-          <InputLabel
-            disableAnimation={isEmpty === undefined}
-            isEmpty={isEmpty}
-            hasFocus={hasFocus}
-            disabled={disabled}
-            hasError={hasError}
-            validated={validated}
-            large={large}
-            baseSize={baseSize}
-            start={paddingStart}
-            label={label}
-          />
-          {children}
-          {statusIcon && !action && <InputStatusIcon hasError={hasError} isValidated={isValidated} large={large} />}
-        </Pressable>
-        {startIcon && (
-          <FieldIcon
-            testID={`${name}.StartIcon`}
-            icon={startIcon}
-            disabled={disabled}
-            large={large}
-            position={{ start: baseSize }}
-          />
-        )}
-        {endIcon && (
-          <FieldIcon
-            testID={`${name}.EndIcon`}
-            icon={endIcon}
-            disabled={disabled}
-            large={large}
-            position={{ end: sizes[16] + (hasSlot ? SLOT_SIZE + sizes[8] : 0) }}
-          />
-        )}
-        {action}
-      </View>
-      {count === undefined ? (
-        message
-      ) : (
-        <View style={styles.footer}>
-          <View style={styles.message}>{message}</View>
-          <Text nativeID={field.countId} variant="caption" color={theme.text.secondary} style={styles.count}>
-            {count}
-          </Text>
-        </View>
-      )}
-    </View>
+    <FieldFrame
+      ref={ref}
+      name={testID}
+      field={field}
+      style={style}
+      label={label}
+      hasFocus={hasFocus}
+      disabled={disabled}
+      validated={validated}
+      isEmpty={isEmpty}
+      error={error}
+      helperText={helperText}
+      startIcon={startIcon}
+      endIcon={endIcon}
+      onPress={() => onPress?.()}
+    >
+      {children({
+        ...field.accessibilityProps,
+        'aria-label': label,
+        editable: !disabled,
+        style: [styles.input, field.inputStyle],
+        onFocus: () => setHasFocus(true),
+        onBlur: () => setHasFocus(false),
+      })}
+    </FieldFrame>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { borderWidth: borders[1], borderRadius: radius[8] },
-  footer: { flexDirection: 'row', alignItems: 'flex-start', gap: sizes[8] },
-  message: { flex: 1 },
-  count: { paddingTop: sizes[4], paddingHorizontal: sizes[4] },
+  input: {
+    fontFamily: textStyles.bodyMedium.fontFamily,
+    paddingBottom: sizes[8],
+    paddingTop: 28,
+    margin: 0,
+    zIndex: 1,
+  },
 });
 
 export default Field;

@@ -11,8 +11,16 @@ import React, {
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import type { AccessibilityProps, GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
-import type { Rect, TooltipPlacement } from './tooltipPosition';
-import TooltipPortal from './TooltipPortal';
+import { radius, shadows, sizes } from '@pedrohalmeida/astro-tokens/native';
+
+import { useTheme } from '../../theme';
+import LibraryText from '../Text/Text';
+import Popover from './Popover';
+import type { Placement, Rect } from './popoverPosition';
+
+export type TooltipPlacement = Placement;
+
+const MAX_WIDTH = 240;
 
 /** Time to move the pointer from the trigger to the tooltip before it closes. */
 const CLOSE_DELAY = 100;
@@ -46,6 +54,7 @@ function Tooltip({ ref, style, label, children, placement = 'top', testID = 'Too
   const [trigger, setTrigger] = useState<ComponentRef<typeof View> | null>(null);
   const [closing, setClosing] = useState(false);
   const descriptionId = useId();
+  const theme = useTheme();
   const web = Platform.OS === 'web';
 
   useImperativeHandle(ref, () => trigger!, [trigger]);
@@ -95,15 +104,21 @@ function Tooltip({ ref, style, label, children, placement = 'top', testID = 'Too
         </Text>
       )}
       {anchor && (
-        <TooltipPortal
+        <Popover
           testID={`${testID}.Bubble`}
-          label={label}
           anchor={anchor}
           placement={placement}
           onClose={close}
           onPointerEnter={() => setClosing(false)}
           onPointerLeave={closeSoon}
-        />
+          // Screen readers read the description of the trigger instead.
+          aria-hidden
+          style={[styles.bubble, { backgroundColor: theme.background.inverse, boxShadow: shadows[2].boxShadow }]}
+        >
+          <LibraryText variant="caption" color={theme.text.inverse}>
+            {label}
+          </LibraryText>
+        </Popover>
       )}
     </View>
   );
@@ -113,6 +128,7 @@ const styles = StyleSheet.create({
   wrapper: { alignSelf: 'flex-start' },
   // Read through `aria-describedby`, which includes hidden elements.
   description: { display: 'none' },
+  bubble: { maxWidth: MAX_WIDTH, paddingHorizontal: sizes[8], paddingVertical: sizes[4], borderRadius: radius[8] },
 });
 
 export default Tooltip;

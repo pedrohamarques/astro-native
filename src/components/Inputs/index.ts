@@ -1,3 +1,4 @@
+export { default as Field } from './Field';
 export { default as TextInput } from './TextInput';
 export { default as MaskedInput } from './MaskedInput';
 export { default as ControlInput } from './ControlInput';
@@ -8,6 +9,7 @@ export { default as SearchInput } from './SearchInput';
 export { default as Select } from './Select';
 
 export type { InputSize } from './types';
+export type { FieldProps, FieldInputProps } from './Field';
 export type { TextInputProps } from './TextInput';
 export type { MaskedInputProps } from './MaskedInput';
 export type { ControlInputProps } from './ControlInput';

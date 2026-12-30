@@ -5,21 +5,18 @@ import type { ViewStyle } from 'react-native';
 import { createPortal } from 'react-dom';
 import { zIndex } from '@pedrohalmeida/astro-tokens/native';
 
-import TooltipBubble from './TooltipBubble';
-import type { TooltipPortalProps } from './TooltipPortal';
+import type { PortalProps } from './Portal';
 
-/** `react-native-web` draws its modals at this level, and a tooltip can be inside one. */
+/** `react-native-web` draws its modals at this level, and what floats can be inside one. */
 const MODAL_LEVEL = 9999;
 
-/**
- * Draws the tooltip at the end of the page, so that no parent clips it or draws over it. Escape and scrolling close it.
- */
-function TooltipPortal({ onClose, ...props }: TooltipPortalProps) {
+/** Draws at the end of the page, so that no parent clips it or draws over it. Escape and scrolling close it. */
+function Portal({ children, onClose, 'aria-hidden': ariaHidden }: PortalProps) {
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== 'Escape') return;
 
-      // A modal closes when the key goes up, and the first Escape is for the tooltip.
+      // A modal closes when the key goes up, and the first Escape is for what floats over it.
       window.addEventListener('keyup', (up) => up.stopPropagation(), { capture: true, once: true });
       onClose();
     }
@@ -34,9 +31,8 @@ function TooltipPortal({ onClose, ...props }: TooltipPortalProps) {
   }, [onClose]);
 
   return createPortal(
-    // Hidden from screen readers, which read the description of the trigger.
-    <View aria-hidden style={styles.layer}>
-      <TooltipBubble {...props} />
+    <View aria-hidden={ariaHidden} style={styles.layer}>
+      {children}
     </View>,
     document.body
   );
@@ -54,4 +50,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default TooltipPortal;
+export default Portal;

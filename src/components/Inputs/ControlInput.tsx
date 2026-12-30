@@ -4,7 +4,7 @@ import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import useControllableState from '../../hooks/useControllableState';
-import Field from './Field';
+import FieldFrame from './FieldFrame';
 import type { BaseInputProps } from './types';
 import useField from './useField';
 import { formatRawValueToCurrency, getInputBorderColor, parseCurrencyText } from './utils';
@@ -12,6 +12,7 @@ import CircleLessIcon from '../../icons/CircleLessIcon';
 import CircleMoreIcon from '../../icons/CircleMoreIcon';
 import { useTheme } from '../../theme';
 import { getWebTargetStyle } from '../web';
+import { useStrings } from '../StringsProvider';
 
 interface ControlInputProps extends Omit<
   BaseInputProps,
@@ -57,8 +58,8 @@ function ControlInput({
   milesimalSeparator = '.',
   minValue,
   maxValue,
-  incrementLabel = 'Increase',
-  decrementLabel = 'Decrease',
+  incrementLabel,
+  decrementLabel,
   onFocus,
   onBlur,
   error = '',
@@ -77,6 +78,7 @@ function ControlInput({
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   useImperativeHandle(ref, () => inputRef.current!, []);
 
+  const strings = useStrings();
   const theme = useTheme();
   const [hasFocus, setHasFocus] = useState(false);
   const [rawValue, setRawValue] = useControllableState(value, defaultValue ?? minValue ?? 0);
@@ -150,12 +152,24 @@ function ControlInput({
   const current = draft ?? rawValue;
   // A value past a limit keeps both buttons, which bring it back.
   const controls = [
-    { name: 'Decrement', label: decrementLabel, Icon: CircleLessIcon, offset: -step, limit: minValue },
-    { name: 'Increment', label: incrementLabel, Icon: CircleMoreIcon, offset: step, limit: maxValue },
+    {
+      name: 'Decrement',
+      label: decrementLabel ?? strings.decrease,
+      Icon: CircleLessIcon,
+      offset: -step,
+      limit: minValue,
+    },
+    {
+      name: 'Increment',
+      label: incrementLabel ?? strings.increase,
+      Icon: CircleMoreIcon,
+      offset: step,
+      limit: maxValue,
+    },
   ].map((control) => ({ ...control, disabled: disabled || current === control.limit }));
 
   return (
-    <Field
+    <FieldFrame
       name="ControlInput"
       field={field}
       style={style}
@@ -209,7 +223,7 @@ function ControlInput({
         ref={inputRef}
         onChangeText={handleOnChangeText}
       />
-    </Field>
+    </FieldFrame>
   );
 }
 

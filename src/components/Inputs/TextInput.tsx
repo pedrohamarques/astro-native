@@ -4,10 +4,11 @@ import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import useInputHandle from '../../hooks/useInputHandle';
-import Field from './Field';
+import FieldFrame from './FieldFrame';
 import type { BaseInputProps } from './types';
 import useField from './useField';
 import InputEyeToggle from './InputEyeToggle';
+import { useStrings } from '../StringsProvider';
 
 interface TextInputProps extends BaseInputProps {
   /** Behaves as a password input when true */
@@ -27,8 +28,8 @@ function TextInput({
   style,
   error = '',
   password = false,
-  showPasswordLabel = 'Show password',
-  hidePasswordLabel = 'Hide password',
+  showPasswordLabel,
+  hidePasswordLabel,
   secureTextEntry,
   validated = false,
   disabled = false,
@@ -46,6 +47,7 @@ function TextInput({
   endIcon,
   ...props
 }: TextInputProps) {
+  const strings = useStrings();
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
 
   // Only whether it is empty: storing the text would re-render on every keystroke.
@@ -87,7 +89,7 @@ function TextInput({
   }
 
   return (
-    <Field
+    <FieldFrame
       name="TextInput"
       field={field}
       style={style}
@@ -108,7 +110,9 @@ function TextInput({
             hasFocus={hasFocus}
             large={field.large}
             visible={hidden}
-            accessibilityLabel={hidden ? showPasswordLabel : hidePasswordLabel}
+            accessibilityLabel={
+              hidden ? (showPasswordLabel ?? strings.showPassword) : (hidePasswordLabel ?? strings.hidePassword)
+            }
             onPress={() => setHidden((current) => !current)}
           />
         )
@@ -129,7 +133,7 @@ function TextInput({
         ref={inputRef}
         onChangeText={handleOnChangeText}
       />
-    </Field>
+    </FieldFrame>
   );
 }
 

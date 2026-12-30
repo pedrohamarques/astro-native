@@ -5,6 +5,13 @@
 export * from './theme';
 
 /**
+ * Translation
+ */
+
+export { StringsProvider } from './components/StringsProvider';
+export type { Strings, StringsProviderProps } from './components/StringsProvider';
+
+/**
  * Components
  */
 
@@ -49,6 +56,8 @@ export type {
 export * from './components/Inputs';
 export type {
   InputSize,
+  FieldProps,
+  FieldInputProps,
   TextInputProps,
   MaskedInputProps,
   CurrencyInputProps,

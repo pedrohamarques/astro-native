@@ -3,7 +3,7 @@ import { TextInput as RNTextInput, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
-import Field from './Field';
+import FieldFrame from './FieldFrame';
 import type { BaseInputProps } from './types';
 import useField from './useField';
 import { useTheme } from '../../theme';
@@ -68,7 +68,7 @@ function MaskedInput({
   };
 
   return (
-    <Field
+    <FieldFrame
       name="MaskedInput"
       field={field}
       style={style}
@@ -96,7 +96,7 @@ function MaskedInput({
         ref={inputRef}
         onChangeText={onChangeText}
       />
-    </Field>
+    </FieldFrame>
   );
 }
 

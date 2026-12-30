@@ -17,7 +17,7 @@ export interface ToastProviderProps {
 /**
  * Shows the toasts of the app over its screens. Put it once, around the whole app and inside the `ThemeProvider`.
  */
-export function ToastProvider({ children, offset = sizes[16], dismissLabel = 'Dismiss' }: ToastProviderProps) {
+export function ToastProvider({ children, offset = sizes[16], dismissLabel }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [hosts, setHosts] = useState<string[]>([]);
   const count = useRef(0);

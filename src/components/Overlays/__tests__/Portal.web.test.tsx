@@ -1,7 +1,8 @@
 import React from 'react';
+import { Text } from 'react-native';
 import { render } from '@testing-library/react-native';
 
-import TooltipPortal from '../TooltipPortal.web';
+import Portal from '../Portal.web';
 
 // The test renderer has no page to draw into.
 jest.mock('react-dom', () => ({ createPortal: (children: React.ReactNode) => children }));
@@ -19,7 +20,7 @@ function fakeTarget() {
   };
 }
 
-describe('TooltipPortal on the web', () => {
+describe('Portal on the web', () => {
   const globals = global as unknown as Record<string, unknown>;
   const original = { document: globals.document, window: globals.window };
   let page: ReturnType<typeof fakeTarget>;
@@ -36,13 +37,9 @@ describe('TooltipPortal on the web', () => {
   it('closes on scroll and on Escape, which does not reach a modal behind', async () => {
     const onClose = jest.fn();
     const { getByText, unmount } = await render(
-      <TooltipPortal
-        testID="bubble"
-        label="Archive"
-        anchor={{ x: 0, y: 0, width: 10, height: 10 }}
-        placement="top"
-        onClose={onClose}
-      />
+      <Portal testID="bubble" onClose={onClose}>
+        <Text>Archive</Text>
+      </Portal>
     );
     const stopPropagation = jest.fn();
 

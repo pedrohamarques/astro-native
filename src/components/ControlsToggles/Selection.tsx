@@ -1,5 +1,5 @@
 import React, { ComponentRef, ComponentType, Ref } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
 import type { IconProps } from '../Icons/types';
@@ -9,8 +9,9 @@ import Text from '../Text/Text';
 import { getFontSize, getItemPadding, getTextVariant } from '../sizes';
 import type { Size } from '../sizes';
 import { useTheme } from '../../theme';
-import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
+import { getWebTargetStyle } from '../web';
 import { radius, sizes } from '@pedrohalmeida/astro-tokens/native';
+import Pressable from '../Pressable';
 
 interface SelectionItem {
   /** Text to be shown inside selection */
@@ -101,7 +102,8 @@ function Selection({
             aria-label={item.label}
             aria-checked={active}
             aria-disabled={itemDisabled}
-            style={({ hovered }: PressState) => [
+            pressedOpacity={false}
+            style={[
               styles.item,
               {
                 backgroundColor,
@@ -110,8 +112,6 @@ function Selection({
                 paddingHorizontal: getItemPadding(size),
               },
               getWebTargetStyle(),
-              getWebFocusStyle(theme.border.focus),
-              hovered && { opacity: HOVER_OPACITY },
             ]}
             onPress={(event) => select(index, event)}
             disabled={itemDisabled}

@@ -12,7 +12,7 @@ const DEFAULT_DURATION = 5000;
 /** More toasts than this wait for their turn. */
 const MAX_VISIBLE = 3;
 
-function TimedToast({ toast, dismissLabel }: { toast: ToastItem; dismissLabel: string }) {
+function TimedToast({ toast, dismissLabel }: { toast: ToastItem; dismissLabel?: string }) {
   const api = useContext(ToastApiContext)!;
   const { id, message, intent, action, elapsed, duration = action ? 0 : DEFAULT_DURATION } = toast;
   const [hovered, setHovered] = useState(false);

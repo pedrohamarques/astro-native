@@ -10,7 +10,7 @@ import type { IconProps } from '../Icons/types';
 import { BottomSheetBase } from '../Overlays/BottomSheet';
 import Text from '../Text/Text';
 import { getWebFocusStyle, getWebKeyProps } from '../web';
-import Field from './Field';
+import FieldFrame from './FieldFrame';
 import SelectOptions, { SelectOption } from './SelectOptions';
 import type { InputSize } from './types';
 import useField, { ICON_SIZE } from './useField';
@@ -116,7 +116,7 @@ function Select({
 
   return (
     <>
-      <Field
+      <FieldFrame
         name="Select"
         field={field}
         style={style}
@@ -177,7 +177,7 @@ function Select({
             {text || '\u00a0'}
           </Text>
         </Pressable>
-      </Field>
+      </FieldFrame>
       <BottomSheetBase
         ownScroll
         testID="Select.Sheet"
