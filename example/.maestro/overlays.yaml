@@ -23,3 +23,10 @@ appId: com.pedrohalmeida.astronative.example
 - takeScreenshot: overlays-alert
 - tapOn: 'Discard'
 - assertNotVisible: 'Discard draft\?'
+- tapOn: 'Open menu'
+- assertVisible: 'Delete draft'
+- takeScreenshot: overlays-menu
+- tapOn: 'Delete draft'
+- assertVisible: 'Discard draft\?'
+- tapOn: 'Cancel'
+- assertNotVisible: 'Discard draft\?'

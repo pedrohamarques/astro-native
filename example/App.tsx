@@ -123,6 +123,13 @@ function Overlays() {
       >
         The draft is removed from this device.
       </Astro.AlertDialog>
+      <Astro.Menu trigger={<Astro.Button variant="outline">Open menu</Astro.Button>} bottomInset={bottom}>
+        <Astro.Menu.Item onPress={undo}>Rename</Astro.Menu.Item>
+        <Astro.Menu.Item disabled>Duplicate</Astro.Menu.Item>
+        <Astro.Menu.Item icon={TrashIcon} intent="danger" onPress={() => setOpen('alert')}>
+          Delete draft
+        </Astro.Menu.Item>
+      </Astro.Menu>
       <Astro.BottomSheet visible={open === 'sheet'} title="Share" bottomInset={bottom} onClose={close}>
         <Astro.ListItem title="Copy link" onPress={close} />
         <Astro.ListItem title="Send by email" onPress={close} />
