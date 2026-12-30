@@ -80,6 +80,7 @@ For every control, check that it has one focus stop, a name, a role, and its sta
 |---|---|---|---|---|
 | `Modal` | Focus moves in and stays in. The title is read. "Close", the back gesture or Escape closes it, and the focus returns | ok | ok | ok |
 | `BottomSheet` | The same as `Modal` | ok | ok | ok |
+| `Menu` | The trigger reads that it opens a menu, and whether it is open. The focus moves to the first action, each is read as a menu item with its state, and the focus returns on closing | | | |
 | `AlertDialog` | An alert dialog. The title and message are read when it opens, the focus starts on "Cancel" and stays in, and returns when it closes | | | |
 
 The example app does not show a mixed `Checkbox`, a `ControlInput` with limits or a disabled field. Use the Storybook (`npm run storybook`) for those on the web, or add them to the app for the native checks.

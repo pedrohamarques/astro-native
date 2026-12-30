@@ -1,5 +1,6 @@
 import React, { ReactNode } from 'react';
-import { Modal, Pressable, StyleSheet } from 'react-native';
+
+import ModalPortal from './ModalPortal';
 
 export interface PortalProps {
   children: ReactNode;
@@ -11,13 +12,8 @@ export interface PortalProps {
 }
 
 /** Draws over the app in a window of its own, so that no parent clips it. A touch outside closes it. */
-function Portal({ children, onClose, testID }: PortalProps) {
-  return (
-    <Modal transparent statusBarTranslucent visible onRequestClose={onClose}>
-      <Pressable testID={`${testID}.Backdrop`} style={StyleSheet.absoluteFill} onPress={onClose} />
-      {children}
-    </Modal>
-  );
+function Portal(props: PortalProps) {
+  return <ModalPortal {...props} />;
 }
 
 export default Portal;

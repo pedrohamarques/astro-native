@@ -4,14 +4,19 @@ import type { LayoutChangeEvent, StyleProp, ViewProps, ViewStyle } from 'react-n
 import { sizes } from '@pedrohalmeida/astro-tokens/native';
 
 import { getPopoverPosition, Placement, Rect } from './popoverPosition';
-import Portal, { PortalProps } from './Portal';
+import ModalPortal, { ModalPortalProps } from './ModalPortal';
+import Portal from './Portal';
 
 export interface PopoverProps
-  extends Pick<ViewProps, 'onPointerEnter' | 'onPointerLeave'>, Pick<PortalProps, 'onClose' | 'aria-hidden'> {
+  extends
+    Pick<ViewProps, 'onPointerEnter' | 'onPointerLeave'>,
+    Pick<ModalPortalProps, 'onClose' | 'aria-hidden' | 'visible' | 'onDismiss'> {
   /** Where the trigger is on the screen */
   anchor: Rect;
   /** Side of the trigger to show on, if it fits there */
   placement: Placement;
+  /** Takes the focus, and blocks the rest of the app, on the web too. Needed for `visible` and `onDismiss`. */
+  modal?: boolean;
   /** Look of the floating box */
   style?: StyleProp<ViewStyle>;
   children: ReactNode;
@@ -19,7 +24,18 @@ export interface PopoverProps
 }
 
 /** A box floating next to its trigger. It is measured before it shows, to be placed. */
-function Popover({ anchor, placement, style, children, onClose, testID, ...props }: PopoverProps) {
+function Popover({
+  anchor,
+  placement,
+  modal = false,
+  style,
+  children,
+  onClose,
+  visible,
+  onDismiss,
+  testID,
+  ...props
+}: PopoverProps) {
   const window = useWindowDimensions();
   const [size, setSize] = useState<{ width: number; height: number }>();
   const position =
@@ -30,18 +46,26 @@ function Popover({ anchor, placement, style, children, onClose, testID, ...props
     setSize({ width, height });
   }
 
-  return (
+  const box = (
+    <View
+      testID={testID}
+      onPointerEnter={props.onPointerEnter}
+      onPointerLeave={props.onPointerLeave}
+      onLayout={handleLayout}
+      // Laid out out of sight first, at the start of the window, so that it gets its full width.
+      style={[styles.popover, style, position ?? styles.measuring]}
+    >
+      {children}
+    </View>
+  );
+
+  return modal ? (
+    <ModalPortal testID={testID} onClose={onClose} visible={visible} onDismiss={onDismiss}>
+      {box}
+    </ModalPortal>
+  ) : (
     <Portal testID={testID} onClose={onClose} aria-hidden={props['aria-hidden']}>
-      <View
-        testID={testID}
-        onPointerEnter={props.onPointerEnter}
-        onPointerLeave={props.onPointerLeave}
-        onLayout={handleLayout}
-        // Laid out out of sight first, at the start of the window, so that it gets its full width.
-        style={[styles.popover, style, position ?? styles.measuring]}
-      >
-        {children}
-      </View>
+      {box}
     </Portal>
   );
 }

@@ -37,7 +37,8 @@ export function BottomSheetBase({
   bottomInset = 0,
   testID = 'BottomSheet',
   ownScroll,
-}: BottomSheetProps & { ownScroll?: boolean }) {
+  onDismiss,
+}: BottomSheetProps & { ownScroll?: boolean; onDismiss?: () => void }) {
   const reducedMotion = useReducedMotion();
   const { height } = useWindowDimensions();
   const { progress, mounted } = useSlideIn(visible, reducedMotion);
@@ -48,6 +49,7 @@ export function BottomSheetBase({
       testID={testID}
       visible={mounted}
       onClose={onClose}
+      onDismiss={onDismiss}
       dismissible={dismissible}
       accessibilityLabel={accessibilityLabel ?? title}
       // The sheet animates itself, so that only the panel slides.

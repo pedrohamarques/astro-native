@@ -68,7 +68,7 @@ them. `useTheme` is in `/ThemeProvider`, and `useToast` in `/Toast`.
 | Content  | `Avatar`, `Card`, `ListItem`                                                                                  |
 | Feedback | `Badge`, `Banner`, `ProgressBar`, `Skeleton`, `Spinner`, `Tag`, `Toast`, `ToastProvider`  |
 | Navigation | `Header`                                                                               |
-| Overlays | `AlertDialog`, `BottomSheet`, `Modal`, `Tooltip`                                                         |
+| Overlays | `AlertDialog`, `BottomSheet`, `Menu`, `Modal`, `Tooltip`                                                         |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `CheckboxGroup`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
 | Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`, `SearchInput`, `Select`, `DateInput` |
@@ -362,6 +362,21 @@ scrim does nothing. Set `intent="primary"` for an action that loses nothing. For
 </AlertDialog>
 ```
 
+`Menu` holds the actions of one control, such as the "More" button of a row. It opens next to its `trigger`, or in a
+`BottomSheet` on screens narrower than 600, and closes when an action is chosen. The trigger has to accept `onPress`,
+and its `accessibilityLabel` names the menu. Keep the actions few and name each with a verb. Mark one that destroys
+something with `intent="danger"`, and confirm it with an `AlertDialog`. Give it the bottom safe area as `bottomInset`.
+To choose a value rather than an action, use a `Select`.
+
+```tsx
+<Menu trigger={<IconButton icon={AdditionalIcon} accessibilityLabel="More" />}>
+  <Menu.Item onPress={rename}>Rename</Menu.Item>
+  <Menu.Item intent="danger" onPress={askToDelete}>
+    Delete
+  </Menu.Item>
+</Menu>
+```
+
 `Tooltip` explains a control in a few words, when the pointer is over it or it has the keyboard focus, and after a long
 press on a touch screen. Its child has to accept `onLongPress`, as every button here does. Never put in it what the user
 needs to do the task.
@@ -440,7 +455,7 @@ Vite, set `legacy.inconsistentCjsInterop` to `true` so `Slider` can read the def
 
 On the web, buttons, controls and sliders are at least 48 px tall, because `react-native-web`
 ignores `hitSlop`. They work with the keyboard: Space and Enter press them, and the arrow keys move
-through radio groups, tabs and sliders.
+through radio groups, tabs, menus and sliders.
 
 ## Development
 

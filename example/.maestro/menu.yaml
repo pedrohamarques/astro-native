@@ -1,0 +1,17 @@
+appId: com.pedrohalmeida.astronative.example
+---
+# On its own, so that no toast of another flow covers the last action of the sheet.
+- runFlow: launch.yml
+- scrollUntilVisible:
+    element: 'Open menu'
+    timeout: 90000
+    centerElement: true
+- tapOn: 'Open menu'
+- assertVisible: 'Delete draft'
+- takeScreenshot: menu-open
+# The action opens a dialog, which has to wait for the menu to close.
+- tapOn: 'Delete draft'
+- assertVisible: 'Discard draft\?'
+- takeScreenshot: menu-action
+- tapOn: 'Cancel'
+- assertNotVisible: 'Discard draft\?'
