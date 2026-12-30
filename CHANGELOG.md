@@ -1,5 +1,39 @@
 # @pedrohalmeida/astro-native
 
+## 1.1.0
+
+### Minor Changes
+
+- b37135d: Foundations for new components.
+  
+  - `Field` builds inputs that look like the library's.
+  - `StringsProvider` translates the texts that the components write themselves. Label props still take priority.
+  - Each component has an entry point, such as `@pedrohalmeida/astro-native/Button`, which does not load the others.
+- 926bfc3: Add `Combobox`, to choose from a long list by typing. `StringsProvider` has a new `noResults` string.
+- 4299e52: Add `Menu`, with `Menu.Item`, for the actions of one control. It is a popover on wide screens and a `BottomSheet` on narrow ones.
+- c093196: Add `AlertDialog`, to confirm or cancel a risky action. `StringsProvider` has a new `cancel` string.
+
+### Patch Changes
+
+- 802d65f: Re-render less.
+  
+  - The published code is compiled with the React Compiler, so components skip the work that did not change.
+  - `ThemeProvider` resolves the color scheme once, instead of each component asking the system.
+  - `TextInput` re-renders when it becomes empty or stops being empty, not on every keystroke.
+  - `Select` only renders the options near the visible ones, and opens on the selected one.
+  - `Avatar` no longer serializes its `source` on every render.
+  - `Skeleton` no longer keeps the virtualized lists around it from rendering more rows while it pulses.
+- eb9d17d: Fix input, slider, radio group, toast and keyboard bugs.
+  
+  - Disabled `ControlInput`, `CurrencyInput` and `DateInput` now show their value, in the disabled color.
+  - `ControlInput` disables + and − at `maxValue` and `minValue`, no longer looks focused after they are pressed, and drops what was being typed when `value` changes.
+  - `Slider` uses the singular unit only for 1, and arrow keys no longer produce long decimals.
+  - `Tabs` and `ChipGroup` scroll to a selected item that is out of view, in left-to-right layouts.
+  - On the web, the arrow keys follow right-to-left layouts, and Home and End select the first and last items.
+  - A toast resumes its timer after a pause, or after an overlay opens, instead of starting over.
+  - The label of a field follows a change of `size`, and drops back after `ref.current.clear()`.
+  - `RadioGroup` no longer duplicates keys for labels that differ only in spaces, and small buttons no longer re-render on every layout.
+
 ## 1.0.0
 
 ### Major Changes
