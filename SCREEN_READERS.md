@@ -71,6 +71,7 @@ For every control, check that it has one focus stop, a name, a role, and its sta
 | `DateInput` | Label and typed date. An invalid date gives an error that is read | ok | ok | ok |
 | `Select` | Combo box with label and value. Opening it moves the focus into the sheet | ok | ok | ok |
 | `Select` options | Each option is read, with the selected one marked. "Long list" opens near "Number 400", and swiping goes past the options first rendered | ok | ok | ok |
+| `Combobox` | Combo box with label and value. While typing, the active option is read on the web, and "No results" when nothing matches. On iOS and Android, the sheet has a search field, and each option is read | | | |
 | `Select` closing | The focus returns to the control | ok | ok | ok |
 | Disabled fields | The value is read, and the field is read as disabled | | | ok |
 

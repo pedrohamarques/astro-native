@@ -16,6 +16,8 @@ import { getInputBackgroundColor, getInputBorderColor } from './utils';
 
 interface FieldFrameProps {
   ref?: Ref<ComponentRef<typeof View>>;
+  /** The bordered box, without the message under it */
+  boxRef?: Ref<ComponentRef<typeof View>>;
   /** Prefix of the test IDs */
   name: string;
   /** What `useField` returned for this field */
@@ -50,6 +52,7 @@ interface FieldFrameProps {
  */
 function FieldFrame({
   ref,
+  boxRef,
   name,
   field,
   style,
@@ -78,6 +81,7 @@ function FieldFrame({
     <View ref={ref} testID={name} style={style}>
       <View>
         <Pressable
+          ref={boxRef}
           testID={`${name}.Container`}
           accessible={false}
           tabIndex={-1}

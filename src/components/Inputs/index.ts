@@ -7,6 +7,7 @@ export { default as CurrencyInput } from './CurrencyInput';
 export { default as DateInput } from './DateInput';
 export { default as SearchInput } from './SearchInput';
 export { default as Select } from './Select';
+export { default as Combobox } from './Combobox';
 
 export type { InputSize } from './types';
 export type { FieldProps, FieldInputProps } from './Field';
@@ -19,4 +20,5 @@ export type { DateInputProps } from './DateInput';
 export type { DateFormat } from './date';
 export type { SearchInputProps } from './SearchInput';
 export type { SelectProps } from './Select';
+export type { ComboboxProps } from './Combobox';
 export type { SelectOption } from './SelectOptions';

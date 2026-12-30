@@ -64,6 +64,7 @@ export type {
   ControlInputProps,
   SearchInputProps,
   SelectProps,
+  ComboboxProps,
   SelectOption,
   DateInputProps,
   DateFormat,

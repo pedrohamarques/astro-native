@@ -1,0 +1,15 @@
+appId: com.pedrohalmeida.astronative.example
+---
+- runFlow: launch.yml
+- scrollUntilVisible:
+    element: 'Find a number'
+    timeout: 90000
+    centerElement: true
+- tapOn: 'Find a number'
+# The search field takes the focus, so the keyboard can type at once.
+- inputText: '437'
+- takeScreenshot: combobox-search
+- assertNotVisible: 'Number 1'
+- tapOn: 'Number 437'
+- assertVisible: 'Number 437'
+- takeScreenshot: combobox-chosen

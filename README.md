@@ -71,7 +71,7 @@ them. `useTheme` is in `/ThemeProvider`, and `useToast` in `/Toast`.
 | Overlays | `AlertDialog`, `BottomSheet`, `Menu`, `Modal`, `Tooltip`                                                         |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `CheckboxGroup`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
-| Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`, `SearchInput`, `Select`, `DateInput` |
+| Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`, `SearchInput`, `Select`, `Combobox`, `DateInput` |
 | Text     | `Text`, with a `variant` for every text style of the tokens                              |
 
 [Storybook](https://pedrohamarques.github.io/astro-native/) also has pages for the colors, text styles and spacing.
@@ -142,7 +142,7 @@ Choose a control by what the user does with it:
 | Accept something, or choose any number of options | `Checkbox`, `CheckboxGroup` |
 | Choose one of a few options in a form             | `RadioGroup`                |
 | Choose one of a few options, as large buttons     | `Selection`                 |
-| Choose one of many options                        | `Select`                    |
+| Choose one of many options                        | `Select`, `Combobox`        |
 | Filter content                                    | `Chip`, `ChipGroup`         |
 | Switch between views of the same content          | `SegmentedControl`, `Tabs`  |
 | Choose a number by feel rather than exactly       | `Slider`                    |
@@ -195,8 +195,8 @@ second. For an exact amount, use an input.
 ### Inputs
 
 Every input has a `label`, and takes a `helperText` under it, which an `error` replaces once `touched` is set.
-`startIcon` and `endIcon` decorate it. `ControlInput` and `Select` have no `endIcon`, because their buttons and
-arrow are there. With `showCount`, `TextAreaInput` counts the characters, out of `maxLength` when
+`startIcon` and `endIcon` decorate it. `ControlInput`, `Select` and `Combobox` have no `endIcon`, because
+their buttons and arrow are there. With `showCount`, `TextAreaInput` counts the characters, out of `maxLength` when
 it is set.
 
 `TextInput` is for one line of text. Its label rests inside the field and moves up when the field has focus or a value.
@@ -231,6 +231,17 @@ typed. It applies `maxValue` while typing, and `minValue` when the input loses f
 
 `Select` shows one choice out of many in a `BottomSheet`. It is controlled with `value`, or uncontrolled with
 `defaultValue`, and reports a choice with `onValueChange`. Give it the bottom safe area as `bottomInset`.
+
+`Combobox` is a `Select` for a list too long to scan, which the user narrows by typing. It takes the same props. Typing
+ignores case and accents and matches any part of a `label`. Set `filter` to match in another way, or to `false` when you
+search yourself, with `onInputChange`. Text that is not an option is dropped on leaving, so add an option for "none" if
+the choice is optional. On the web, screens at least 600 wide type in the field, with the options under it. Narrower ones,
+and iOS and Android, search in a `BottomSheet`.
+
+```tsx
+<Combobox label="Country" options={countries} value={country} onValueChange={setCountry} />
+<Combobox label="City" options={results} filter={false} onInputChange={search} />
+```
 
 `DateInput` takes a date typed with digits, as `DD/MM/YYYY` (default), `MM/DD/YYYY` or `YYYY-MM-DD`. Its value is a
 `Date` in local time, and `null` while the text is not a date between `minDate` and `maxDate`. It shows
@@ -411,7 +422,7 @@ them for the whole app. Put it around the `ToastProvider` too:
 ```
 
 The strings are `showPassword`, `hidePassword`, `clearSearch`, `increase`, `decrease`, `invalidDate`, `close`,
-`dismiss`, `cancel`, `loading`, `progress` and `back`. To change one in a single place, use the label prop of the component, such
+`dismiss`, `cancel`, `noResults`, `loading`, `progress` and `back`. To change one in a single place, use the label prop of the component, such
 as `closeLabel` or `backLabel`, which takes priority.
 
 ## Icons
