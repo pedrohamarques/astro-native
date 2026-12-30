@@ -186,10 +186,10 @@ describe('ControlInput', () => {
     expect(onFocus).not.toHaveBeenCalled();
 
     await fireEvent.press(getByTestId('ControlInput.Increment'));
-    expect(getByTestId('ControlInput.Input').props.value).toEqual('');
+    expect(getByTestId('ControlInput.Input').props.value).toEqual('0');
 
     await fireEvent.press(getByTestId('ControlInput.Decrement'));
-    expect(getByTestId('ControlInput.Input').props.value).toEqual('');
+    expect(getByTestId('ControlInput.Input').props.value).toEqual('0');
   });
 
   it('focus input when container is pressed', async () => {

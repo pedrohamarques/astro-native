@@ -1,0 +1,25 @@
+appId: com.pedrohalmeida.astronative.example
+---
+- runFlow: launch.yml
+- scrollUntilVisible:
+    element: 'Show toast'
+    timeout: 90000
+    centerElement: true
+- tapOn: 'Show toast'
+- assertVisible: 'Conversation archived'
+- takeScreenshot: overlays-toast
+- tapOn: 'Open modal'
+- assertVisible: 'Delete file\?'
+- takeScreenshot: overlays-modal
+- tapOn: 'Close'
+- assertNotVisible: 'Delete file\?'
+- tapOn: 'Open bottom sheet'
+- assertVisible: 'Send by email'
+- takeScreenshot: overlays-sheet
+- tapOn: 'Copy link'
+- assertNotVisible: 'Send by email'
+- tapOn: 'Open alert dialog'
+- assertVisible: 'Discard draft\?'
+- takeScreenshot: overlays-alert
+- tapOn: 'Discard'
+- assertNotVisible: 'Discard draft\?'

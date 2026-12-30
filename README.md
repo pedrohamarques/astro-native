@@ -57,16 +57,21 @@ system setting.
 
 ## Components
 
+Everything can be imported from `@pedrohalmeida/astro-native`. Each component also has an entry point of its own, such
+as `@pedrohalmeida/astro-native/Button`, which loads only what that component needs. Without a bundler that removes
+unused code, such as Metro by default, this keeps the others out of your app, `Slider` and its native dependency among
+them. `useTheme` is in `/ThemeProvider`, and `useToast` in `/Toast`.
+
 | Kind     | Components                                                                                |
 | -------- | ----------------------------------------------------------------------------------------- |
 | Layout   | `Box`, `Divider`, `Stack`                                                                 |
 | Content  | `Avatar`, `Card`, `ListItem`                                                                                  |
 | Feedback | `Badge`, `Banner`, `ProgressBar`, `Skeleton`, `Spinner`, `Tag`, `Toast`, `ToastProvider`  |
 | Navigation | `Header`                                                                               |
-| Overlays | `BottomSheet`, `Modal`, `Tooltip`                                                         |
+| Overlays | `AlertDialog`, `BottomSheet`, `Menu`, `Modal`, `Tooltip`                                                         |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `CheckboxGroup`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
-| Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`, `SearchInput`, `Select`, `DateInput` |
+| Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`, `SearchInput`, `Select`, `Combobox`, `DateInput` |
 | Text     | `Text`, with a `variant` for every text style of the tokens                              |
 
 [Storybook](https://pedrohamarques.github.io/astro-native/) also has pages for the colors, text styles and spacing.
@@ -137,7 +142,7 @@ Choose a control by what the user does with it:
 | Accept something, or choose any number of options | `Checkbox`, `CheckboxGroup` |
 | Choose one of a few options in a form             | `RadioGroup`                |
 | Choose one of a few options, as large buttons     | `Selection`                 |
-| Choose one of many options                        | `Select`                    |
+| Choose one of many options                        | `Select`, `Combobox`        |
 | Filter content                                    | `Chip`, `ChipGroup`         |
 | Switch between views of the same content          | `SegmentedControl`, `Tabs`  |
 | Choose a number by feel rather than exactly       | `Slider`                    |
@@ -190,8 +195,8 @@ second. For an exact amount, use an input.
 ### Inputs
 
 Every input has a `label`, and takes a `helperText` under it, which an `error` replaces once `touched` is set.
-`startIcon` and `endIcon` decorate it. `ControlInput` and `Select` have no `endIcon`, because their buttons and
-arrow are there. With `showCount`, `TextAreaInput` counts the characters, out of `maxLength` when
+`startIcon` and `endIcon` decorate it. `ControlInput`, `Select` and `Combobox` have no `endIcon`, because
+their buttons and arrow are there. With `showCount`, `TextAreaInput` counts the characters, out of `maxLength` when
 it is set.
 
 `TextInput` is for one line of text. Its label rests inside the field and moves up when the field has focus or a value.
@@ -227,6 +232,17 @@ typed. It applies `maxValue` while typing, and `minValue` when the input loses f
 `Select` shows one choice out of many in a `BottomSheet`. It is controlled with `value`, or uncontrolled with
 `defaultValue`, and reports a choice with `onValueChange`. Give it the bottom safe area as `bottomInset`.
 
+`Combobox` is a `Select` for a list too long to scan, which the user narrows by typing. It takes the same props. Typing
+ignores case and accents and matches any part of a `label`. Set `filter` to match in another way, or to `false` when you
+search yourself, with `onInputChange`. Text that is not an option is dropped on leaving, so add an option for "none" if
+the choice is optional. On the web, screens at least 600 wide type in the field, with the options under it. Narrower ones,
+and iOS and Android, search in a `BottomSheet`.
+
+```tsx
+<Combobox label="Country" options={countries} value={country} onValueChange={setCountry} />
+<Combobox label="City" options={results} filter={false} onInputChange={search} />
+```
+
 `DateInput` takes a date typed with digits, as `DD/MM/YYYY` (default), `MM/DD/YYYY` or `YYYY-MM-DD`. Its value is a
 `Date` in local time, and `null` while the text is not a date between `minDate` and `maxDate`. It shows
 `invalidDateMessage` for one that is not:
@@ -234,6 +250,15 @@ typed. It applies `maxValue` while typing, and `minValue` when the input loses f
 ```tsx
 <Select label="Country" options={countries} value={country} onValueChange={setCountry} />
 <DateInput label="Date of birth" maxDate={new Date()} onValueChange={setBirthday} />
+```
+
+To build an input that looks like these, wrap it in `Field`. It draws the box, label, icons and messages, and hands
+the input the props that style and name it:
+
+```tsx
+<Field label="Card number" error={error} touched={submitted} isEmpty={!number} onPress={() => input.current?.focus()}>
+  {(props) => <TextInput {...props} ref={input} value={number} onChangeText={setNumber} />}
+</Field>
 ```
 
 ### Content
@@ -331,6 +356,38 @@ close them. Give a `BottomSheet` the bottom safe area as `bottomInset`.
 </Modal>
 ```
 
+`AlertDialog` asks to confirm or cancel a risky action, such as a deletion. Name `confirmLabel` after the action, and
+say in the `title` or the text what is lost. It is controlled with `visible`: close it from `onConfirm` and `onCancel`,
+or keep it open with `loading` while the action runs. Escape and the back button of Android cancel, but a touch on the
+scrim does nothing. Set `intent="primary"` for an action that loses nothing. For anything else, use a `Modal`.
+
+```tsx
+<AlertDialog
+  visible={visible}
+  title="Delete file?"
+  confirmLabel="Delete"
+  onConfirm={remove}
+  onCancel={close}
+>
+  This cannot be undone.
+</AlertDialog>
+```
+
+`Menu` holds the actions of one control, such as the "More" button of a row. It opens next to its `trigger`, or in a
+`BottomSheet` on screens narrower than 600, and closes when an action is chosen. The trigger has to accept `onPress`,
+and its `accessibilityLabel` names the menu. Keep the actions few and name each with a verb. Mark one that destroys
+something with `intent="danger"`, and confirm it with an `AlertDialog`. Give it the bottom safe area as `bottomInset`.
+To choose a value rather than an action, use a `Select`.
+
+```tsx
+<Menu trigger={<IconButton icon={AdditionalIcon} accessibilityLabel="More" />}>
+  <Menu.Item onPress={rename}>Rename</Menu.Item>
+  <Menu.Item intent="danger" onPress={askToDelete}>
+    Delete
+  </Menu.Item>
+</Menu>
+```
+
 `Tooltip` explains a control in a few words, when the pointer is over it or it has the keyboard focus, and after a long
 press on a touch screen. Its child has to accept `onLongPress`, as every button here does. Never put in it what the user
 needs to do the task.
@@ -352,14 +409,21 @@ Every component accepts `ref` and `style`. Components that hold a value work con
 `onValueChange` (`onChangeText` for text inputs). On inputs, `ref` is the native text input and
 `style` applies to the container.
 
-When the system asks for reduced motion, `Spinner` and `Skeleton` stand still, and `Toggle`, `Modal`, `BottomSheet` and the input
+When the system asks for reduced motion, `Spinner` and `Skeleton` stand still, and `Toggle`, `Modal`, `AlertDialog`, `BottomSheet` and the input
 labels move at once.
 
-The library names some controls itself, in English. Override these names to translate them:
-`showPasswordLabel` and `hidePasswordLabel` on `TextInput`, `incrementLabel` and `decrementLabel` on
-`ControlInput`, `clearLabel` on `SearchInput`, `invalidDateMessage` on `DateInput`,
-`accessibilityLabel` on `Spinner` and `ProgressBar`, `backLabel` on `Header`, `closeLabel` on `Modal`, `BottomSheet` and `Select`, and `dismissLabel` on
-`Banner` and `ToastProvider`.
+The library writes some texts itself, in English, such as the name of a close button. `StringsProvider` translates
+them for the whole app. Put it around the `ToastProvider` too:
+
+```tsx
+<StringsProvider strings={{ close: 'Fechar', dismiss: 'Dispensar', back: 'Voltar' }}>
+  <App />
+</StringsProvider>
+```
+
+The strings are `showPassword`, `hidePassword`, `clearSearch`, `increase`, `decrease`, `invalidDate`, `close`,
+`dismiss`, `cancel`, `noResults`, `loading`, `progress` and `back`. To change one in a single place, use the label prop of the component, such
+as `closeLabel` or `backLabel`, which takes priority.
 
 ## Icons
 
@@ -402,7 +466,7 @@ Vite, set `legacy.inconsistentCjsInterop` to `true` so `Slider` can read the def
 
 On the web, buttons, controls and sliders are at least 48 px tall, because `react-native-web`
 ignores `hitSlop`. They work with the keyboard: Space and Enter press them, and the arrow keys move
-through radio groups, tabs and sliders.
+through radio groups, tabs, menus and sliders.
 
 ## Development
 

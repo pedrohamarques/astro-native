@@ -47,6 +47,8 @@ function Skeleton({ ref, width, height, circle = false, accessibilityLabel, styl
         duration: FADE_DURATION,
         easing: Easing.bezier(x1, y1, x2, y2),
         useNativeDriver: Platform.OS !== 'web',
+        // It never ends, and virtualized lists wait for interactions before they render more.
+        isInteraction: false,
       });
     const animation = Animated.loop(Animated.sequence([fadeTo(FADED_OPACITY), fadeTo(1)]));
 

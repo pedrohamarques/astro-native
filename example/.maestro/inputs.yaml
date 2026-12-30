@@ -1,0 +1,12 @@
+appId: com.pedrohalmeida.astronative.example
+---
+- runFlow: launch.yml
+- scrollUntilVisible:
+    element:
+      id: 'ControlInput.Increment'
+    timeout: 120000
+    centerElement: true
+- tapOn:
+    id: 'ControlInput.Increment'
+- assertVisible: '110'
+- takeScreenshot: inputs-control

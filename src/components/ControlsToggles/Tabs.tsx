@@ -1,16 +1,18 @@
-import React, { ComponentRef, ComponentType, Ref } from 'react';
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import React, { ComponentRef, ComponentType, Ref, useImperativeHandle } from 'react';
+import { ScrollView, StyleSheet } from 'react-native';
 import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
 import type { IconProps } from '../Icons/types';
 import useControllableState from '../../hooks/useControllableState';
+import useRevealSelected from '../../hooks/useRevealSelected';
 import useRovingFocus from '../../hooks/useRovingFocus';
 import Text from '../Text/Text';
 import { getFontSize, getItemPadding, getTextVariant } from '../sizes';
 import type { Size } from '../sizes';
 import { useTheme } from '../../theme';
-import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
+import { getWebTargetStyle } from '../web';
 import { borders, radius, sizes } from '@pedrohalmeida/astro-tokens/native';
+import Pressable from '../Pressable';
 
 interface TabItem {
   /** Text to be shown inside tab */
@@ -80,15 +82,15 @@ function Tabs({
     onValueChange?.(next, event);
   }
 
-  const getItemProps = useRovingFocus(
-    enabledItems,
-    items.findIndex((item) => item.value === selected),
-    select
-  );
+  const selectedIndex = items.findIndex((item) => item.value === selected);
+  const getItemProps = useRovingFocus(enabledItems, selectedIndex, select);
+  const { ref: scrollRef, scrollProps, onItemLayout } = useRevealSelected(selectedIndex);
+  useImperativeHandle(ref, () => scrollRef.current!, [scrollRef]);
 
   return (
     <ScrollView
-      ref={ref}
+      {...scrollProps}
+      ref={scrollRef}
       testID={testID}
       role="tablist"
       aria-label={accessibilityLabel}
@@ -111,13 +113,15 @@ function Tabs({
         return (
           <Pressable
             {...getItemProps(index)}
+            onLayout={onItemLayout(index)}
             testID={`Tabs.Item.Pressable-${item.value}`}
             key={item.value}
             role="tab"
             aria-label={item.label}
             aria-selected={active}
             aria-disabled={itemDisabled}
-            style={({ hovered }: PressState) => [
+            pressedOpacity={false}
+            style={[
               styles.item,
               borderBottom && styles.itemWithBorderBottom,
               {
@@ -125,8 +129,6 @@ function Tabs({
                 borderBottomColor: color,
               },
               getWebTargetStyle(),
-              getWebFocusStyle(theme.border.focus),
-              hovered && { opacity: HOVER_OPACITY },
             ]}
             onPress={(event) => select(index, event)}
             disabled={itemDisabled}

@@ -10,6 +10,7 @@ import type { BannerIntent } from './Banner';
 import { ActionButton, DismissButton, FeedbackAction } from './FeedbackControls';
 import { getStatusColors } from './status';
 import { STATUS_ICONS } from './statusIcons';
+import { useStrings } from '../StringsProvider';
 
 /** The widest a toast gets on large screens. */
 const MAX_WIDTH = 480;
@@ -39,11 +40,12 @@ function Toast({
   intent = 'neutral',
   action,
   onDismiss,
-  dismissLabel = 'Dismiss',
+  dismissLabel,
   testID = 'Toast',
   style,
   ...props
 }: ToastProps) {
+  const strings = useStrings();
   const theme = useTheme();
   const { backgroundColor, color } = getStatusColors(theme, intent, 'solid');
   const Icon = STATUS_ICONS[intent];
@@ -56,7 +58,12 @@ function Toast({
       </Text>
       {action && <ActionButton testID={`${testID}.Action`} color={color} {...action} />}
       {onDismiss && (
-        <DismissButton testID={`${testID}.Dismiss`} label={dismissLabel} color={color} onPress={onDismiss} />
+        <DismissButton
+          testID={`${testID}.Dismiss`}
+          label={dismissLabel ?? strings.dismiss}
+          color={color}
+          onPress={onDismiss}
+        />
       )}
     </Card>
   );

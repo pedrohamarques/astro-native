@@ -34,22 +34,33 @@ function getInitials(name: string): string {
     .toUpperCase();
 }
 
+/** Compares by value, so that a source written inline is not taken as a new one on every render. */
+function isSameSource(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== 'object' || typeof b !== 'object' || !a || !b) return false;
+
+  const keys = Object.keys(a);
+
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((key) => isSameSource(a[key as keyof typeof a], b[key as keyof typeof b]))
+  );
+}
+
 /**
  * A round picture of a person or thing. It shows the initials of the name when there is no picture, or when the picture
  * does not load. Hide it from screen readers with `aria-hidden` when the name is written next to it.
  */
 function Avatar({ name, source, icon: Icon, size = 'medium', style, ...props }: AvatarProps) {
   const theme = useTheme();
-  // Compared by value, so that a source written inline is not taken as a new one on every render.
-  const sourceKey = JSON.stringify(source);
-  const [failedKey, setFailedKey] = useState<string>();
+  const [failedSource, setFailedSource] = useState<ImageSourcePropType>();
   const diameter = DIAMETERS[size];
   const color = theme.action.foreground;
 
   function renderContent() {
-    if (source !== undefined && sourceKey !== failedKey) {
+    if (source !== undefined && !isSameSource(source, failedSource)) {
       return (
-        <Image testID="Avatar.Image" source={source} onError={() => setFailedKey(sourceKey)} style={styles.image} />
+        <Image testID="Avatar.Image" source={source} onError={() => setFailedSource(source)} style={styles.image} />
       );
     }
 

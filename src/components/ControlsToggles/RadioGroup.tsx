@@ -71,12 +71,12 @@ function RadioGroup({
       style={[styles.group, { flexDirection: inline ? 'row' : 'column' }, style]}
     >
       {uniqueOptions.map((option, index) => {
-        const key = `${option.label.replace(' ', '')}`;
+        const id = option.label.replace(' ', '');
         return (
-          <View key={key} testID={`RadioGroup.Wrapper.${key}`}>
+          <View key={`${typeof option.value}:${option.value}`} testID={`RadioGroup.Wrapper.${id}`}>
             <Radio
               {...getItemProps(index)}
-              testID={`RadioGroup.${key}`}
+              testID={`RadioGroup.${id}`}
               label={option.label}
               disabled={option.disabled}
               value={option.value === selected}

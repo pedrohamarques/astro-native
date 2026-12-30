@@ -1,19 +1,16 @@
 import React, { ComponentRef, ComponentType, Ref, useState } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import type { GestureResponderEvent, PressableProps, StyleProp, ViewStyle } from 'react-native';
-import { radius, sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
 import useControllableState from '../../hooks/useControllableState';
-import ArrowChevronDownIcon from '../../icons/ArrowChevronDownIcon';
-import { useTheme } from '../../theme';
 import type { IconProps } from '../Icons/types';
-import BottomSheet from '../Overlays/BottomSheet';
-import Text from '../Text/Text';
-import { getWebFocusStyle, getWebKeyProps } from '../web';
-import Field from './Field';
+import { BottomSheetBase } from '../Overlays/BottomSheet';
+import { getWebKeyProps } from '../web';
+import FieldButton, { FieldChevron } from './FieldButton';
+import FieldFrame from './FieldFrame';
 import SelectOptions, { SelectOption } from './SelectOptions';
 import type { InputSize } from './types';
-import useField, { ICON_SIZE } from './useField';
+import useField from './useField';
 
 interface SelectProps {
   /** The control that opens the options, to focus it for example */
@@ -84,7 +81,6 @@ function Select({
   bottomInset,
   testID = 'Select.Input',
 }: SelectProps) {
-  const theme = useTheme();
   const [selected, setSelected] = useControllableState(value, defaultValue);
   const [open, setOpen] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
@@ -116,7 +112,7 @@ function Select({
 
   return (
     <>
-      <Field
+      <FieldFrame
         name="Select"
         field={field}
         style={style}
@@ -129,21 +125,9 @@ function Select({
         helperText={helperText}
         startIcon={startIcon}
         onPress={show}
-        action={
-          <View
-            aria-hidden
-            style={[styles.chevron, { top: field.large ? sizes[20] : sizes[16] }]}
-            testID="Select.Chevron"
-          >
-            <ArrowChevronDownIcon
-              width={ICON_SIZE}
-              height={ICON_SIZE}
-              color={disabled ? theme.text.disabled : theme.text.secondary}
-            />
-          </View>
-        }
+        action={<FieldChevron testID="Select.Chevron" large={field.large} disabled={disabled} />}
       >
-        <Pressable
+        <FieldButton
           ref={ref}
           testID={testID}
           role="combobox"
@@ -163,22 +147,13 @@ function Select({
             setHasFocus(false);
             if (!open) onBlur?.(event);
           }}
-          style={[styles.control, getWebFocusStyle(theme.border.focus)]}
-        >
-          <Text
-            numberOfLines={1}
-            style={[
-              styles.value,
-              field.inputStyle,
-              { color: disabled ? theme.text.disabled : option ? theme.text.primary : theme.text.secondary },
-            ]}
-          >
-            {/* A non-breaking space keeps the height of an empty field. The web collapses an ordinary one. */}
-            {text || '\u00a0'}
-          </Text>
-        </Pressable>
-      </Field>
-      <BottomSheet
+          text={text}
+          placeholder={!option}
+          inputStyle={field.inputStyle}
+        />
+      </FieldFrame>
+      <BottomSheetBase
+        ownScroll
         testID="Select.Sheet"
         visible={open}
         title={label}
@@ -187,20 +162,10 @@ function Select({
         onClose={() => setOpen(false)}
       >
         <SelectOptions accessibilityLabel={label} options={options} selected={selected} onSelect={choose} />
-      </BottomSheet>
+      </BottomSheetBase>
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  control: { borderRadius: radius[8] },
-  value: {
-    fontFamily: textStyles.bodyMedium.fontFamily,
-    paddingBottom: sizes[8],
-    paddingTop: 28,
-  },
-  chevron: { position: 'absolute', end: sizes[16], zIndex: 2, pointerEvents: 'none' },
-});
 
 export default Select;
 export type { SelectProps };

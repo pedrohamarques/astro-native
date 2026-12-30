@@ -1,4 +1,4 @@
-import React, { ComponentRef, useImperativeHandle, useRef, useState } from 'react';
+import React, { ComponentRef, useRef, useState } from 'react';
 import { Pressable, StyleSheet, TextInput as RNTextInput } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
@@ -8,9 +8,11 @@ import CloseIcon from '../../icons/CloseIcon';
 import SearchIcon from '../../icons/SearchIcon';
 import { useTheme } from '../../theme';
 import { getWebFocusStyle, getWebTargetStyle } from '../web';
-import Field from './Field';
+import useInputHandle from '../../hooks/useInputHandle';
+import FieldFrame from './FieldFrame';
 import type { BaseInputProps } from './types';
 import useField, { ICON_SIZE } from './useField';
+import { useStrings } from '../StringsProvider';
 
 interface SearchInputProps extends Omit<BaseInputProps, 'value' | 'defaultValue'> {
   /** Text of a controlled input */
@@ -44,16 +46,17 @@ function SearchInput({
   onFocus,
   onChangeText,
   onClear,
-  clearLabel = 'Clear search',
+  clearLabel,
   label,
   testID = 'SearchInput.Input',
   ...props
 }: SearchInputProps) {
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
-  useImperativeHandle(ref, () => inputRef.current!, []);
 
+  const strings = useStrings();
   const theme = useTheme();
   const [text, setText] = useControllableState(value, defaultValue);
+  useInputHandle(ref, inputRef, () => setText(''));
   const [hasFocus, setHasFocus] = useState(false);
   const clearable = Boolean(text) && !disabled;
   const field = useField({
@@ -90,7 +93,7 @@ function SearchInput({
   };
 
   return (
-    <Field
+    <FieldFrame
       name="SearchInput"
       field={field}
       style={style}
@@ -109,7 +112,7 @@ function SearchInput({
           <Pressable
             testID="SearchInput.Clear"
             role="button"
-            aria-label={clearLabel}
+            aria-label={clearLabel ?? strings.clearSearch}
             onPress={clear}
             hitSlop={12}
             style={[
@@ -139,7 +142,7 @@ function SearchInput({
         ref={inputRef}
         onChangeText={change}
       />
-    </Field>
+    </FieldFrame>
   );
 }
 

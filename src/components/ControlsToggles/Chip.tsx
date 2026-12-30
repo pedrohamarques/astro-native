@@ -1,7 +1,7 @@
 import React, { ComponentRef, ComponentType, Ref } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import type { GestureResponderEvent, PressableProps, StyleProp, View, ViewStyle } from 'react-native';
-import { borders, opacity, radius, sizes } from '@pedrohalmeida/astro-tokens/native';
+import { borders, radius, sizes } from '@pedrohalmeida/astro-tokens/native';
 
 import useControllableState from '../../hooks/useControllableState';
 import { useTheme } from '../../theme';
@@ -10,7 +10,8 @@ import type { IconProps } from '../Icons/types';
 import { getTextStyle, getTextVariant } from '../sizes';
 import type { Size } from '../sizes';
 import Text from '../Text/Text';
-import { getWebFocusStyle, getWebKeyProps, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
+import { getWebKeyProps, getWebTargetStyle } from '../web';
+import Pressable from '../Pressable';
 
 const VERTICAL_PADDING = { 'very-small': sizes[4], small: sizes[4], medium: sizes[8], large: sizes[8] };
 const HORIZONTAL_PADDING = { 'very-small': sizes[12], small: sizes[12], medium: sizes[16], large: sizes[20] };
@@ -48,7 +49,7 @@ export function ChipBase({ style, label, selected, icon: Icon, disabled, size, .
       disabled={disabled}
       hitSlop={{ top: hitSlop, bottom: hitSlop }}
       {...props}
-      style={({ hovered, pressed }: PressState) => [
+      style={[
         styles.chip,
         {
           backgroundColor: colors.backgroundColor,
@@ -57,11 +58,8 @@ export function ChipBase({ style, label, selected, icon: Icon, disabled, size, .
           paddingHorizontal: HORIZONTAL_PADDING[size],
         },
         getWebTargetStyle(),
-        getWebFocusStyle(theme.border.focus),
         // Keeps the focus outline apart from a selected item, which has its color.
         styles.focusOffset,
-        hovered && { opacity: HOVER_OPACITY },
-        pressed && { opacity: opacity.pressed },
         style,
       ]}
     >

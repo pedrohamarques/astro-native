@@ -5,6 +5,12 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "platforms": ["ios", "android", "web"]
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "bundleIdentifier": "com.pedrohalmeida.astronative.example"
+    },
+    "android": {
+      "package": "com.pedrohalmeida.astronative.example"
+    }
   }
 }

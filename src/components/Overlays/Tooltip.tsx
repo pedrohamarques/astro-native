@@ -1,9 +1,26 @@
-import React, { cloneElement, ComponentRef, ReactElement, Ref, useEffect, useId, useRef, useState } from 'react';
+import React, {
+  cloneElement,
+  ComponentRef,
+  ReactElement,
+  Ref,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useState,
+} from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import type { AccessibilityProps, GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
-import type { Rect, TooltipPlacement } from './tooltipPosition';
-import TooltipPortal from './TooltipPortal';
+import { radius, shadows, sizes } from '@pedrohalmeida/astro-tokens/native';
+
+import { useTheme } from '../../theme';
+import LibraryText from '../Text/Text';
+import Popover from './Popover';
+import type { Placement, Rect } from './popoverPosition';
+
+export type TooltipPlacement = Placement;
+
+const MAX_WIDTH = 240;
 
 /** Time to move the pointer from the trigger to the tooltip before it closes. */
 const CLOSE_DELAY = 100;
@@ -33,37 +50,40 @@ export interface TooltipProps {
  */
 function Tooltip({ ref, style, label, children, placement = 'top', testID = 'Tooltip' }: TooltipProps) {
   const [anchor, setAnchor] = useState<Rect>();
-  const trigger = useRef<ComponentRef<typeof View>>(null);
-  const closing = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // State rather than refs, which the handlers given to the trigger must not read.
+  const [trigger, setTrigger] = useState<ComponentRef<typeof View> | null>(null);
+  const [closing, setClosing] = useState(false);
   const descriptionId = useId();
+  const theme = useTheme();
   const web = Platform.OS === 'web';
 
-  useEffect(() => () => clearTimeout(closing.current), []);
+  useImperativeHandle(ref, () => trigger!, [trigger]);
 
   function open() {
-    clearTimeout(closing.current);
-    trigger.current?.measureInWindow((x, y, width, height) => setAnchor({ x, y, width, height }));
+    setClosing(false);
+    trigger?.measureInWindow((x, y, width, height) => setAnchor({ x, y, width, height }));
   }
 
   function close() {
-    clearTimeout(closing.current);
+    setClosing(false);
     setAnchor(undefined);
   }
 
   function closeSoon() {
-    clearTimeout(closing.current);
-    closing.current = setTimeout(close, CLOSE_DELAY);
+    setClosing(true);
   }
 
-  function setRef(node: ComponentRef<typeof View> | null) {
-    trigger.current = node;
-    if (typeof ref === 'function') ref(node);
-    else if (ref) ref.current = node;
-  }
+  useEffect(() => {
+    if (!closing) return;
+
+    const timeout = setTimeout(close, CLOSE_DELAY);
+
+    return () => clearTimeout(timeout);
+  }, [closing]);
 
   return (
     <View
-      ref={setRef}
+      ref={setTrigger}
       testID={testID}
       collapsable={false}
       style={[styles.wrapper, style]}
@@ -84,15 +104,21 @@ function Tooltip({ ref, style, label, children, placement = 'top', testID = 'Too
         </Text>
       )}
       {anchor && (
-        <TooltipPortal
+        <Popover
           testID={`${testID}.Bubble`}
-          label={label}
           anchor={anchor}
           placement={placement}
           onClose={close}
-          onPointerEnter={() => clearTimeout(closing.current)}
+          onPointerEnter={() => setClosing(false)}
           onPointerLeave={closeSoon}
-        />
+          // Screen readers read the description of the trigger instead.
+          aria-hidden
+          style={[styles.bubble, { backgroundColor: theme.background.inverse, boxShadow: shadows[2].boxShadow }]}
+        >
+          <LibraryText variant="caption" color={theme.text.inverse}>
+            {label}
+          </LibraryText>
+        </Popover>
       )}
     </View>
   );
@@ -102,6 +128,7 @@ const styles = StyleSheet.create({
   wrapper: { alignSelf: 'flex-start' },
   // Read through `aria-describedby`, which includes hidden elements.
   description: { display: 'none' },
+  bubble: { maxWidth: MAX_WIDTH, paddingHorizontal: sizes[8], paddingVertical: sizes[4], borderRadius: radius[8] },
 });
 
 export default Tooltip;

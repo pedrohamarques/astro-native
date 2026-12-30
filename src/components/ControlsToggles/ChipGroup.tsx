@@ -1,9 +1,10 @@
-import React, { ComponentRef, ComponentType, Ref } from 'react';
+import React, { ComponentRef, ComponentType, Ref, useImperativeHandle } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 import { sizes } from '@pedrohalmeida/astro-tokens/native';
 
 import useControllableState from '../../hooks/useControllableState';
+import useRevealSelected from '../../hooks/useRevealSelected';
 import useRovingFocus from '../../hooks/useRovingFocus';
 import type { IconProps } from '../Icons/types';
 import type { Size } from '../sizes';
@@ -67,15 +68,19 @@ function ChipGroup({
     onValueChange?.(next, event);
   }
 
+  const selectedIndex = items.findIndex((item) => item.value === selected);
   const getItemProps = useRovingFocus(
     items.map((item) => ({ disabled: disabled || item.disabled })),
-    items.findIndex((item) => item.value === selected),
+    selectedIndex,
     select
   );
+  const { ref: scrollRef, scrollProps, onItemLayout } = useRevealSelected(selectedIndex);
+  useImperativeHandle(ref, () => scrollRef.current!, [scrollRef]);
 
   return (
     <ScrollView
-      ref={ref}
+      {...scrollProps}
+      ref={scrollRef}
       testID={testID}
       role="radiogroup"
       aria-label={accessibilityLabel}
@@ -87,6 +92,7 @@ function ChipGroup({
       {items.map((item, index) => (
         <ChipBase
           {...getItemProps(index)}
+          onLayout={onItemLayout(index)}
           key={item.value}
           testID={`${testID}.Item-${item.value}`}
           role="radio"

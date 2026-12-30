@@ -1,13 +1,13 @@
 import React, { ComponentRef, ReactNode, Ref, useState } from 'react';
-import { View, StyleSheet, Pressable } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import type { ColorValue, LayoutChangeEvent, PressableProps, ViewStyle } from 'react-native';
 import { opacity as tokenOpacity } from '@pedrohalmeida/astro-tokens/native';
 
-import { useTheme } from '../../theme';
 import Spinner from '../Feedback/Spinner';
 import type { HitSlop } from '../types';
-import { getFixedHitSlop } from '../utils';
-import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
+import { getFixedHitSlop, isSameHitSlop } from '../utils';
+import { getWebTargetStyle, PressState } from '../web';
+import Pressable from '../Pressable';
 
 export interface BaseButtonProps extends Omit<PressableProps, 'children'> {
   ref?: Ref<ComponentRef<typeof View>>;
@@ -36,14 +36,15 @@ function BaseButton({
   style,
   ...props
 }: BaseButtonProps) {
-  const theme = useTheme();
   const [measuredHitSlop, setMeasuredHitSlop] = useState<HitSlop>(0);
   const unavailable = Boolean(disabled) || loading;
 
   function handleLayout(event: LayoutChangeEvent) {
     onLayout?.(event);
     if (hitSlop === undefined) {
-      setMeasuredHitSlop(getFixedHitSlop(event.nativeEvent.layout));
+      const next = getFixedHitSlop(event.nativeEvent.layout);
+      // It is a new object each time, which would render the button again.
+      if (!isSameHitSlop(measuredHitSlop, next)) setMeasuredHitSlop(next);
     }
   }
 
@@ -56,14 +57,12 @@ function BaseButton({
       disabled={unavailable}
       hitSlop={hitSlop === undefined ? (measuredHitSlop ?? undefined) : hitSlop}
       onLayout={handleLayout}
+      pressedOpacity={opacity}
       style={(state: PressState) => [
         styles.button,
         containerStyle,
         fill ? styles.fill : styles.fit,
         getWebTargetStyle(),
-        getWebFocusStyle(theme.border.focus),
-        state.hovered && { opacity: HOVER_OPACITY },
-        state.pressed && { opacity },
         typeof style === 'function' ? style(state) : style,
       ]}
     >

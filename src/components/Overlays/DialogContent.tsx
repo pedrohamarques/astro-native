@@ -6,6 +6,7 @@ import CloseIcon from '../../icons/CloseIcon';
 import IconButton from '../Buttons/IconButton';
 import Text from '../Text/Text';
 import type { OverlayCloseEvent } from './Overlay';
+import { useStrings } from '../StringsProvider';
 
 export interface DialogProps {
   /** Whether the dialog is open */
@@ -31,10 +32,23 @@ export interface DialogProps {
 type DialogContentProps = Pick<DialogProps, 'title' | 'children' | 'footer' | 'onClose' | 'closeLabel'> & {
   dismissible: boolean;
   testID: string;
+  /** For content that is a list which scrolls on its own, since a list inside a scroll view cannot be virtualized */
+  ownScroll?: boolean;
 };
 
 /** Title, close button, scrolling content and actions of a `Modal` or `BottomSheet`. */
-function DialogContent({ title, children, footer, onClose, dismissible, closeLabel, testID }: DialogContentProps) {
+function DialogContent({
+  title,
+  children,
+  footer,
+  onClose,
+  dismissible,
+  closeLabel,
+  testID,
+  ownScroll,
+}: DialogContentProps) {
+  const strings = useStrings();
+
   return (
     <>
       {(title !== undefined || dismissible) && (
@@ -53,15 +67,19 @@ function DialogContent({ title, children, footer, onClose, dismissible, closeLab
               variant="ghost"
               intent="neutral"
               size="small"
-              accessibilityLabel={closeLabel ?? 'Close'}
+              accessibilityLabel={closeLabel ?? strings.close}
               onPress={(event) => onClose?.(event)}
             />
           )}
         </View>
       )}
-      <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} keyboardShouldPersistTaps="handled">
-        {children}
-      </ScrollView>
+      {ownScroll ? (
+        <View style={styles.list}>{children}</View>
+      ) : (
+        <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} keyboardShouldPersistTaps="handled">
+          {children}
+        </ScrollView>
+      )}
       {footer !== undefined && <View style={styles.footer}>{footer}</View>}
     </>
   );
@@ -72,6 +90,7 @@ const styles = StyleSheet.create({
   title: { flex: 1 },
   body: { flexGrow: 0, flexShrink: 1 },
   bodyContent: { gap: sizes[12] },
+  list: { flexShrink: 1, minHeight: 0 },
   footer: { gap: sizes[8] },
 });
 

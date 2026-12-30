@@ -1,13 +1,13 @@
-import { getTooltipPosition, Rect, TooltipPlacement } from '../tooltipPosition';
+import { getPopoverPosition, Placement, Rect } from '../popoverPosition';
 
 const window = { width: 400, height: 800 };
 const bubble = { width: 80, height: 20 };
 const middle = { x: 180, y: 390, width: 40, height: 20 };
 
-const position = (anchor: Rect, placement: TooltipPlacement, rtl = false) =>
-  getTooltipPosition(anchor, bubble, window, placement, { gap: 8, rtl });
+const position = (anchor: Rect, placement: Placement, rtl = false) =>
+  getPopoverPosition(anchor, bubble, window, placement, { gap: 8, rtl });
 
-describe('getTooltipPosition', () => {
+describe('getPopoverPosition', () => {
   it('centers the tooltip on the side asked for', () => {
     expect(position(middle, 'top')).toEqual({ left: 160, top: 362 });
     expect(position(middle, 'bottom')).toEqual({ left: 160, top: 418 });

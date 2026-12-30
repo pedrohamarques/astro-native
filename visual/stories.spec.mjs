@@ -11,6 +11,9 @@ for (const theme of ['light', 'dark']) {
       // The pulse runs in JavaScript, which `toHaveScreenshot` cannot stop, so the screenshot would never settle.
       if (id.startsWith('feedback-skeleton')) await page.emulateMedia({ reducedMotion: 'reduce' });
 
+      // These show what only wide screens do.
+      if (id.endsWith('--popover')) await page.setViewportSize({ width: 800, height: 640 });
+
       await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=theme:${theme}`);
       await page.locator('#storybook-root > *').first().waitFor();
       // A font that no text has used yet is not loading, so `document.fonts.ready` would not wait for it.

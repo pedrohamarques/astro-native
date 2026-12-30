@@ -1,12 +1,14 @@
-import React, { ComponentRef, useImperativeHandle, useRef, useState } from 'react';
+import React, { ComponentRef, useCallback, useRef, useState } from 'react';
 import { TextInput as RNTextInput, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
-import Field from './Field';
+import useInputHandle from '../../hooks/useInputHandle';
+import FieldFrame from './FieldFrame';
 import type { BaseInputProps } from './types';
 import useField from './useField';
 import InputEyeToggle from './InputEyeToggle';
+import { useStrings } from '../StringsProvider';
 
 interface TextInputProps extends BaseInputProps {
   /** Behaves as a password input when true */
@@ -26,8 +28,8 @@ function TextInput({
   style,
   error = '',
   password = false,
-  showPasswordLabel = 'Show password',
-  hidePasswordLabel = 'Hide password',
+  showPasswordLabel,
+  hidePasswordLabel,
   secureTextEntry,
   validated = false,
   disabled = false,
@@ -45,10 +47,16 @@ function TextInput({
   endIcon,
   ...props
 }: TextInputProps) {
+  const strings = useStrings();
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
-  useImperativeHandle(ref, () => inputRef.current!, []);
 
-  const [text, setText] = useState(defaultValue ?? '');
+  // Only whether it is empty: storing the text would re-render on every keystroke.
+  const [hasText, setHasText] = useState(Boolean(defaultValue));
+  useInputHandle(
+    ref,
+    inputRef,
+    useCallback(() => setHasText(false), [])
+  );
   const [hasFocus, setHasFocus] = useState(false);
   const [hidden, setHidden] = useState(true);
   const field = useField({
@@ -63,7 +71,7 @@ function TextInput({
     hasAction: password,
   });
 
-  const isEmpty = !(value ?? text);
+  const isEmpty = value === undefined ? !hasText : !value;
 
   const handleInputFocus: NonNullable<RNTextInputProps['onFocus']> = (event) => {
     setHasFocus(true);
@@ -76,12 +84,12 @@ function TextInput({
   };
 
   function handleOnChangeText(next: string) {
-    setText(next);
+    setHasText(next !== '');
     onChangeText?.(next);
   }
 
   return (
-    <Field
+    <FieldFrame
       name="TextInput"
       field={field}
       style={style}
@@ -102,7 +110,9 @@ function TextInput({
             hasFocus={hasFocus}
             large={field.large}
             visible={hidden}
-            accessibilityLabel={hidden ? showPasswordLabel : hidePasswordLabel}
+            accessibilityLabel={
+              hidden ? (showPasswordLabel ?? strings.showPassword) : (hidePasswordLabel ?? strings.hidePassword)
+            }
             onPress={() => setHidden((current) => !current)}
           />
         )
@@ -123,7 +133,7 @@ function TextInput({
         ref={inputRef}
         onChangeText={handleOnChangeText}
       />
-    </Field>
+    </FieldFrame>
   );
 }
 

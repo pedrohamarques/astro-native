@@ -19,6 +19,8 @@ export interface ToastOptions {
 
 export interface ToastItem extends ToastOptions {
   id: string;
+  /** Time the toast has already counted, kept here because a toast can move to another viewport */
+  elapsed: { current: number };
 }
 
 export interface ToastApi {
@@ -31,7 +33,7 @@ export interface ToastApi {
 export interface ToastState {
   toasts: ToastItem[];
   offset: number;
-  dismissLabel: string;
+  dismissLabel?: string;
   /** The overlay that is on top of the others, which draws the toasts while it is open */
   topHost: string | undefined;
   addHost: (id: string) => () => void;

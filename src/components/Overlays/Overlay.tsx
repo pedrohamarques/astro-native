@@ -12,7 +12,11 @@ interface OverlayProps {
   visible: boolean;
   onClose?: (event?: OverlayCloseEvent) => void;
   dismissible: boolean;
+  /** Whether a touch on the scrim closes it too, when `dismissible`. Defaults to `true`. */
+  closeOnBackdrop?: boolean;
   accessibilityLabel?: string;
+  /** Called once it is gone, on iOS and the web */
+  onDismiss?: () => void;
   animationType: RNModalProps['animationType'];
   /** Where the panel sits, and the space around it */
   containerStyle: ViewStyle;
@@ -31,7 +35,9 @@ function Overlay({
   visible,
   onClose,
   dismissible,
+  closeOnBackdrop = true,
   accessibilityLabel,
+  onDismiss,
   animationType,
   containerStyle,
   backdropOpacity,
@@ -52,6 +58,7 @@ function Overlay({
       statusBarTranslucent
       animationType={animationType}
       onRequestClose={close}
+      onDismiss={onDismiss}
       // Names the dialog element of `react-native-web`.
       aria-label={accessibilityLabel}
     >
@@ -64,7 +71,7 @@ function Overlay({
           testID={`${testID}.Backdrop`}
           aria-hidden
           style={[StyleSheet.absoluteFill, { backgroundColor: theme.overlay, opacity: backdropOpacity ?? 1 }]}
-          onStartShouldSetResponder={() => dismissible}
+          onStartShouldSetResponder={() => dismissible && closeOnBackdrop}
           onResponderRelease={close}
         />
         {children}

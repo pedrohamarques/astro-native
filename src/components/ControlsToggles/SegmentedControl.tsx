@@ -1,5 +1,5 @@
 import React, { ComponentRef, ComponentType, Ref } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 import { radius, sizes } from '@pedrohalmeida/astro-tokens/native';
 
@@ -10,7 +10,8 @@ import type { IconProps } from '../Icons/types';
 import { getTextStyle, getTextVariant } from '../sizes';
 import type { Size } from '../sizes';
 import Text from '../Text/Text';
-import { getWebFocusStyle, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
+import { getWebTargetStyle } from '../web';
+import Pressable from '../Pressable';
 
 const VERTICAL_PADDING = { 'very-small': sizes[4], small: sizes[4], medium: sizes[8], large: sizes[8] };
 
@@ -116,14 +117,14 @@ function SegmentedControl({
             disabled={itemDisabled}
             hitSlop={{ top: hitSlop, bottom: hitSlop }}
             onPress={(event) => select(index, event)}
-            style={({ hovered }: PressState) => [
+            hover={!active}
+            pressedOpacity={false}
+            style={[
               styles.segment,
               { backgroundColor, paddingVertical: VERTICAL_PADDING[size] },
               getWebTargetStyle(),
-              getWebFocusStyle(theme.border.focus),
               // Keeps the focus outline apart from a selected item, which has its color.
               styles.focusOffset,
-              hovered && !active && { opacity: HOVER_OPACITY },
             ]}
           >
             {Icon && <Icon testID={`${testID}.Icon-${item.value}`} size={fontSize} color={color} />}

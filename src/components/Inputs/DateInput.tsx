@@ -4,6 +4,7 @@ import type { TextInputProps as RNTextInputProps } from 'react-native';
 import useControllableState from '../../hooks/useControllableState';
 import { DateFormat, formatDate, getDayNumber, isCompleteDate, maskDate, parseDate } from './date';
 import MaskedInput, { MaskedInputProps } from './MaskedInput';
+import { useStrings } from '../StringsProvider';
 
 interface DateInputProps extends Omit<
   MaskedInputProps,
@@ -41,7 +42,7 @@ function DateInput({
   format = 'DD/MM/YYYY',
   minDate,
   maxDate,
-  invalidDateMessage = 'Enter a valid date',
+  invalidDateMessage,
   placeholder = format,
   error,
   touched,
@@ -51,6 +52,7 @@ function DateInput({
   testID = 'DateInput',
   ...props
 }: DateInputProps) {
+  const strings = useStrings();
   const [date, setDate] = useControllableState(value, defaultValue);
   // What the user has typed, and the date it stood for. Another date replaces the text.
   const [draft, setDraft] = useState<{ text: string; day: number | null } | null>(null);
@@ -101,9 +103,9 @@ function DateInput({
       {...props}
       placeholder={placeholder}
       disabled={disabled}
-      error={invalid ? invalidDateMessage : error}
+      error={invalid ? (invalidDateMessage ?? strings.invalidDate) : error}
       touched={invalid || touched}
-      value={disabled ? '' : text}
+      value={text}
       testID={testID}
       onChangeText={handleChangeText}
       onFocus={handleFocus}

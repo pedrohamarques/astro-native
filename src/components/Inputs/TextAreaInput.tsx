@@ -1,9 +1,10 @@
-import React, { ComponentRef, useImperativeHandle, useRef, useState } from 'react';
+import React, { ComponentRef, useCallback, useRef, useState } from 'react';
 import { TextInput as RNTextInput, StyleSheet } from 'react-native';
 import type { TextInputProps as RNTextInputProps } from 'react-native';
 import { sizes, textStyles } from '@pedrohalmeida/astro-tokens/native';
 
-import Field from './Field';
+import useInputHandle from '../../hooks/useInputHandle';
+import FieldFrame from './FieldFrame';
 import type { BaseInputProps } from './types';
 import useField from './useField';
 
@@ -41,9 +42,13 @@ function TextAreaInput({
   ...props
 }: TextAreaInputProps) {
   const inputRef = useRef<ComponentRef<typeof RNTextInput>>(null);
-  useImperativeHandle(ref, () => inputRef.current!, []);
 
   const [text, setText] = useState(defaultValue ?? '');
+  useInputHandle(
+    ref,
+    inputRef,
+    useCallback(() => setText(''), [])
+  );
   const [hasFocus, setHasFocus] = useState(false);
   const field = useField({
     size,
@@ -77,7 +82,7 @@ function TextAreaInput({
   }
 
   return (
-    <Field
+    <FieldFrame
       name="TextAreaInput"
       field={field}
       style={style}
@@ -109,7 +114,7 @@ function TextAreaInput({
         textAlignVertical="top"
         onChangeText={handleOnChangeText}
       />
-    </Field>
+    </FieldFrame>
   );
 }
 

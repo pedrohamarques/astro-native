@@ -22,11 +22,8 @@ export interface BottomSheetProps extends DialogProps {
   testID?: string;
 }
 
-/**
- * A dialog that slides up from the bottom of the screen, for a list of choices or a short task close to the thumb. It
- * cannot be dragged. Give it a `title`, or an `accessibilityLabel` without one.
- */
-function BottomSheet({
+/** `BottomSheet`, plus what only the library's own components need. */
+export function BottomSheetBase({
   ref,
   style,
   visible,
@@ -39,7 +36,9 @@ function BottomSheet({
   closeLabel,
   bottomInset = 0,
   testID = 'BottomSheet',
-}: BottomSheetProps) {
+  ownScroll,
+  onDismiss,
+}: BottomSheetProps & { ownScroll?: boolean; onDismiss?: () => void }) {
   const reducedMotion = useReducedMotion();
   const { height } = useWindowDimensions();
   const { progress, mounted } = useSlideIn(visible, reducedMotion);
@@ -50,6 +49,7 @@ function BottomSheet({
       testID={testID}
       visible={mounted}
       onClose={onClose}
+      onDismiss={onDismiss}
       dismissible={dismissible}
       accessibilityLabel={accessibilityLabel ?? title}
       // The sheet animates itself, so that only the panel slides.
@@ -73,6 +73,7 @@ function BottomSheet({
             onClose={onClose}
             dismissible={dismissible}
             closeLabel={closeLabel}
+            ownScroll={ownScroll}
           >
             {children}
           </DialogContent>
@@ -80,6 +81,14 @@ function BottomSheet({
       </Animated.View>
     </Overlay>
   );
+}
+
+/**
+ * A dialog that slides up from the bottom of the screen, for a list of choices or a short task close to the thumb. It
+ * cannot be dragged. Give it a `title`, or an `accessibilityLabel` without one.
+ */
+function BottomSheet(props: BottomSheetProps) {
+  return <BottomSheetBase {...props} />;
 }
 
 const styles = StyleSheet.create({

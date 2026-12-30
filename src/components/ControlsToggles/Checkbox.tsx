@@ -1,12 +1,13 @@
 import React, { ComponentRef, Ref } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { ColorValue, GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
 
 import useControllableState from '../../hooks/useControllableState';
 import Text from '../Text/Text';
 import { useTheme } from '../../theme';
-import { getWebFocusStyle, getWebKeyProps, getWebTargetStyle, HOVER_OPACITY, PressState } from '../web';
+import { getWebKeyProps, getWebTargetStyle } from '../web';
 import { borders, radius, sizes } from '@pedrohalmeida/astro-tokens/native';
+import Pressable from '../Pressable';
 
 interface CheckboxProps {
   ref?: Ref<ComponentRef<typeof View>>;
@@ -75,13 +76,8 @@ function Checkbox({
       onPress={handlePress}
       {...getWebKeyProps({ ' ': handlePress })}
       hitSlop={10}
-      style={({ hovered }: PressState) => [
-        styles.wrapper,
-        getWebTargetStyle(),
-        getWebFocusStyle(theme.border.focus),
-        hovered && { opacity: HOVER_OPACITY },
-        style,
-      ]}
+      pressedOpacity={false}
+      style={[styles.wrapper, getWebTargetStyle(), style]}
     >
       <View testID="Checkbox.Box" style={[styles.box, { borderColor, backgroundColor }]}>
         {checked && <Mark color={markColor} />}
