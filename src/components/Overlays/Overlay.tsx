@@ -12,6 +12,8 @@ interface OverlayProps {
   visible: boolean;
   onClose?: (event?: OverlayCloseEvent) => void;
   dismissible: boolean;
+  /** Whether a touch on the scrim closes it too, when `dismissible`. Defaults to `true`. */
+  closeOnBackdrop?: boolean;
   accessibilityLabel?: string;
   animationType: RNModalProps['animationType'];
   /** Where the panel sits, and the space around it */
@@ -31,6 +33,7 @@ function Overlay({
   visible,
   onClose,
   dismissible,
+  closeOnBackdrop = true,
   accessibilityLabel,
   animationType,
   containerStyle,
@@ -64,7 +67,7 @@ function Overlay({
           testID={`${testID}.Backdrop`}
           aria-hidden
           style={[StyleSheet.absoluteFill, { backgroundColor: theme.overlay, opacity: backdropOpacity ?? 1 }]}
-          onStartShouldSetResponder={() => dismissible}
+          onStartShouldSetResponder={() => dismissible && closeOnBackdrop}
           onResponderRelease={close}
         />
         {children}

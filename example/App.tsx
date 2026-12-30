@@ -70,7 +70,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Overlays() {
-  const [open, setOpen] = useState<'modal' | 'sheet'>();
+  const [open, setOpen] = useState<'modal' | 'sheet' | 'alert'>();
   const toast = Astro.useToast();
   const { bottom } = useSafeAreaInsets();
   const close = () => setOpen(undefined);
@@ -111,6 +111,18 @@ function Overlays() {
           Show toast over the modal
         </Astro.Button>
       </Astro.Modal>
+      <Astro.Button variant="outline" intent="danger" onPress={() => setOpen('alert')}>
+        Open alert dialog
+      </Astro.Button>
+      <Astro.AlertDialog
+        visible={open === 'alert'}
+        title="Discard draft?"
+        confirmLabel="Discard"
+        onConfirm={close}
+        onCancel={close}
+      >
+        The draft is removed from this device.
+      </Astro.AlertDialog>
       <Astro.BottomSheet visible={open === 'sheet'} title="Share" bottomInset={bottom} onClose={close}>
         <Astro.ListItem title="Copy link" onPress={close} />
         <Astro.ListItem title="Send by email" onPress={close} />

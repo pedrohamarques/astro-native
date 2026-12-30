@@ -17,6 +17,8 @@ const english = {
   close: 'Close',
   /** Close button of a `Banner` or toast */
   dismiss: 'Dismiss',
+  /** Button of an `AlertDialog` that gives up the action */
+  cancel: 'Cancel',
   /** Name of a `Spinner` */
   loading: 'Loading',
   /** Name of a `ProgressBar` without a label */
