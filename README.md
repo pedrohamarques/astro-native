@@ -68,7 +68,7 @@ them. `useTheme` is in `/ThemeProvider`, and `useToast` in `/Toast`.
 | Content  | `Avatar`, `Card`, `ListItem`                                                                                  |
 | Feedback | `Badge`, `Banner`, `ProgressBar`, `Skeleton`, `Spinner`, `Tag`, `Toast`, `ToastProvider`  |
 | Navigation | `Header`                                                                               |
-| Overlays | `BottomSheet`, `Modal`, `Tooltip`                                                         |
+| Overlays | `AlertDialog`, `BottomSheet`, `Modal`, `Tooltip`                                                         |
 | Buttons  | `Button`, `IconButton`, `Link`                                                          |
 | Controls | `Checkbox`, `CheckboxGroup`, `Chip`, `ChipGroup`, `Radio`, `RadioGroup`, `SegmentedControl`, `Selection`, `Slider`, `Tabs`, `Toggle` |
 | Inputs   | `TextInput`, `TextAreaInput`, `MaskedInput`, `CurrencyInput`, `ControlInput`, `SearchInput`, `Select`, `DateInput` |
@@ -345,6 +345,23 @@ close them. Give a `BottomSheet` the bottom safe area as `bottomInset`.
 </Modal>
 ```
 
+`AlertDialog` asks to confirm or cancel a risky action, such as a deletion. Name `confirmLabel` after the action, and
+say in the `title` or the text what is lost. It is controlled with `visible`: close it from `onConfirm` and `onCancel`,
+or keep it open with `loading` while the action runs. Escape and the back button of Android cancel, but a touch on the
+scrim does nothing. Set `intent="primary"` for an action that loses nothing. For anything else, use a `Modal`.
+
+```tsx
+<AlertDialog
+  visible={visible}
+  title="Delete file?"
+  confirmLabel="Delete"
+  onConfirm={remove}
+  onCancel={close}
+>
+  This cannot be undone.
+</AlertDialog>
+```
+
 `Tooltip` explains a control in a few words, when the pointer is over it or it has the keyboard focus, and after a long
 press on a touch screen. Its child has to accept `onLongPress`, as every button here does. Never put in it what the user
 needs to do the task.
@@ -366,7 +383,7 @@ Every component accepts `ref` and `style`. Components that hold a value work con
 `onValueChange` (`onChangeText` for text inputs). On inputs, `ref` is the native text input and
 `style` applies to the container.
 
-When the system asks for reduced motion, `Spinner` and `Skeleton` stand still, and `Toggle`, `Modal`, `BottomSheet` and the input
+When the system asks for reduced motion, `Spinner` and `Skeleton` stand still, and `Toggle`, `Modal`, `AlertDialog`, `BottomSheet` and the input
 labels move at once.
 
 The library writes some texts itself, in English, such as the name of a close button. `StringsProvider` translates
@@ -379,7 +396,7 @@ them for the whole app. Put it around the `ToastProvider` too:
 ```
 
 The strings are `showPassword`, `hidePassword`, `clearSearch`, `increase`, `decrease`, `invalidDate`, `close`,
-`dismiss`, `loading`, `progress` and `back`. To change one in a single place, use the label prop of the component, such
+`dismiss`, `cancel`, `loading`, `progress` and `back`. To change one in a single place, use the label prop of the component, such
 as `closeLabel` or `backLabel`, which takes priority.
 
 ## Icons

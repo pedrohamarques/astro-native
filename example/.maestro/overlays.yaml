@@ -18,3 +18,8 @@ appId: com.pedrohalmeida.astronative.example
 - takeScreenshot: overlays-sheet
 - tapOn: 'Copy link'
 - assertNotVisible: 'Send by email'
+- tapOn: 'Open alert dialog'
+- assertVisible: 'Discard draft\?'
+- takeScreenshot: overlays-alert
+- tapOn: 'Discard'
+- assertNotVisible: 'Discard draft\?'
