@@ -1,0 +1,8 @@
+appId: com.pedrohalmeida.astronative.example
+---
+- runFlow: launch.yml
+- takeScreenshot: themes-system
+- tapOn: 'Theme: system'
+- tapOn: 'Theme: light'
+- assertVisible: 'Theme: dark'
+- takeScreenshot: themes-dark

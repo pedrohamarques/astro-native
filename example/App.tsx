@@ -5,7 +5,7 @@ import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { ComponentType, ReactNode, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const fonts = {
   'Poppins-Regular': require('./assets/fonts/Poppins-Regular.ttf'),
@@ -72,6 +72,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function Overlays() {
   const [open, setOpen] = useState<'modal' | 'sheet'>();
   const toast = Astro.useToast();
+  const { bottom } = useSafeAreaInsets();
   const close = () => setOpen(undefined);
   const undo = () => toast.show({ message: 'Conversation archived', action: { label: 'Undo', onPress: () => {} } });
 
@@ -110,7 +111,7 @@ function Overlays() {
           Show toast over the modal
         </Astro.Button>
       </Astro.Modal>
-      <Astro.BottomSheet visible={open === 'sheet'} title="Share" onClose={close}>
+      <Astro.BottomSheet visible={open === 'sheet'} title="Share" bottomInset={bottom} onClose={close}>
         <Astro.ListItem title="Copy link" onPress={close} />
         <Astro.ListItem title="Send by email" onPress={close} />
       </Astro.BottomSheet>
@@ -205,6 +206,7 @@ function Controls() {
 function Inputs() {
   const [text, setText] = useState('');
   const [masked, setMasked] = useState('');
+  const { bottom } = useSafeAreaInsets();
 
   return (
     <Section title="Inputs">
@@ -213,8 +215,8 @@ function Inputs() {
       <Astro.TextInput label="With error" error="This field is required" touched />
       <Astro.TextInput label="With help" helperText="As written on your document" startIcon={HeartIcon} />
       <Astro.SearchInput label="Search" />
-      <Astro.Select label="Country" options={countries} />
-      <Astro.Select label="Long list" options={numbers} defaultValue={400} />
+      <Astro.Select label="Country" options={countries} bottomInset={bottom} />
+      <Astro.Select label="Long list" options={numbers} defaultValue={400} bottomInset={bottom} />
       <Astro.DateInput label="Date of birth" maxDate={new Date()} />
       <Astro.CheckboxGroup accessibilityLabel="Contact me by" options={contacts} inline />
       <Astro.TextAreaInput label="Notes" value={text} onChangeText={setText} showCount maxLength={140} />
@@ -341,6 +343,13 @@ function Screen({ scheme, onSchemeChange }: { scheme?: ColorScheme; onSchemeChan
   );
 }
 
+// Keeps the toasts above the system's navigation, which the app draws behind.
+function Toasts({ children }: { children: ReactNode }) {
+  const { bottom } = useSafeAreaInsets();
+
+  return <Astro.ToastProvider offset={bottom + 16}>{children}</Astro.ToastProvider>;
+}
+
 export default function App() {
   const [fontsLoaded, fontError] = useFonts(fonts);
   const [scheme, setScheme] = useState<ColorScheme>();
@@ -353,9 +362,9 @@ export default function App() {
     <SafeAreaProvider>
       <Astro.ThemeProvider colorScheme={scheme}>
         <StatusBar style={scheme === 'light' ? 'dark' : scheme === 'dark' ? 'light' : 'auto'} />
-        <Astro.ToastProvider>
+        <Toasts>
           <Screen scheme={scheme} onSchemeChange={() => setScheme(schemes[(schemes.indexOf(scheme) + 1) % 3])} />
-        </Astro.ToastProvider>
+        </Toasts>
       </Astro.ThemeProvider>
     </SafeAreaProvider>
   );
