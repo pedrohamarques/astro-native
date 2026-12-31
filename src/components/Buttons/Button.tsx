@@ -23,6 +23,7 @@ function Button({
   startIcon: StartIcon,
   endIcon: EndIcon,
   disabled = false,
+  fill = false,
   ...props
 }: ButtonProps) {
   const theme = useTheme();
@@ -35,6 +36,7 @@ function Button({
     <BaseButton
       {...props}
       disabled={disabled}
+      fill={fill}
       activityIndicatorColor={colors.textColor}
       containerStyle={
         isLink
@@ -58,7 +60,7 @@ function Button({
                 <StartIcon {...iconSize} color={textColor} />
               </View>
             )}
-            <BaseButtonText size={size} color={textColor} strong={!isLink}>
+            <BaseButtonText size={size} color={textColor} strong={!isLink} style={fill && styles.label}>
               {children}
             </BaseButtonText>
             {EndIcon && (
@@ -74,7 +76,8 @@ function Button({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: sizes[8] },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: sizes[8] },
+  label: { flexShrink: 1 },
 });
 
 export default Button;

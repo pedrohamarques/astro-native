@@ -167,6 +167,12 @@ function Buttons() {
       <Astro.Button variant="ghost" endIcon={HeartIcon} onPress={press}>
         Ghost with end icon
       </Astro.Button>
+      <Astro.Button fill onPress={press}>
+        Filled
+      </Astro.Button>
+      <Astro.Button fill startIcon={HeartIcon} endIcon={HeartIcon} onPress={press}>
+        Filled, with icons and a label too long to fit on a single line
+      </Astro.Button>
       <View style={styles.row}>
         <Astro.IconButton icon={TrashIcon} accessibilityLabel="Delete" onPress={press} />
         <Astro.IconButton variant="ghost" icon={TrashIcon} accessibilityLabel="Delete" onPress={press} />
