@@ -185,6 +185,32 @@ describe('text, buttons and icons', () => {
     expect(StyleSheet.flatten(getByTestId('button').props.style)).toMatchObject({ marginTop: 4, borderWidth: 2 });
   });
 
+  it('a filled button gives its content and label room', async () => {
+    const { getByRole, getByText } = await render(
+      <Button fill startIcon={TrashIcon} onPress={noop}>
+        Go
+      </Button>
+    );
+    const content = getByRole('button').children[0];
+    if (typeof content === 'string') throw new Error('Expected the content wrapper');
+    const inner = content.children[0];
+    if (typeof inner === 'string') throw new Error('Expected the inner wrapper');
+
+    // Yoga gives explicit `flexGrow` and `flexShrink` precedence over `flex`, which left the wrapper without width.
+    expect(StyleSheet.flatten(content.props.style)).toMatchObject({ flexGrow: 1, flexShrink: 1 });
+    expect(StyleSheet.flatten(inner.props.style)).toMatchObject({ alignSelf: 'stretch' });
+    expect(StyleSheet.flatten(getByText('Go').props.style)).toMatchObject({ flexShrink: 1 });
+  });
+
+  it('a button without fill hugs its content', async () => {
+    const { getByRole, getByText } = await render(<Button onPress={noop}>Go</Button>);
+    const content = getByRole('button').children[0];
+    if (typeof content === 'string') throw new Error('Expected the content wrapper');
+
+    expect(StyleSheet.flatten(content.props.style)).toMatchObject({ flexGrow: 0, flexShrink: 0 });
+    expect(StyleSheet.flatten(getByText('Go').props.style)).not.toHaveProperty('flexShrink');
+  });
+
   it('Link accepts a plain Text and keeps its style', async () => {
     const { getByRole } = await render(
       <Link onPress={noop}>

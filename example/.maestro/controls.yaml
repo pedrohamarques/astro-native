@@ -8,6 +8,12 @@ appId: com.pedrohalmeida.astronative.example
 - tapOn: 'Primary'
 - assertVisible: 'Pressed 1 times'
 - takeScreenshot: controls-buttons
+# A filled button once showed no label. Check the labels in the screenshot too.
+- scrollUntilVisible:
+    element: 'Filled'
+    timeout: 90000
+    centerElement: true
+- takeScreenshot: controls-filled-buttons
 # The slider is a native dependency.
 - scrollUntilVisible:
     element: 'Slider value: 0'

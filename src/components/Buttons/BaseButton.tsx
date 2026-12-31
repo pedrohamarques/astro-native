@@ -68,7 +68,7 @@ function BaseButton({
     >
       {(state) => (
         <View style={[styles.content, fill && styles.contentFill]}>
-          <View style={{ opacity: loading ? 0 : 1 }}>{children(state)}</View>
+          <View style={[{ opacity: loading ? 0 : 1 }, fill && styles.childrenFill]}>{children(state)}</View>
           {loading && (
             <View style={styles.spinnerContainer}>
               {/* The button says it is busy, so the spinner stays out of its name. */}
@@ -89,7 +89,10 @@ function BaseButton({
 const styles = StyleSheet.create({
   // Not `flex: 0`, which collapses the element on the web.
   content: { alignItems: 'center', justifyContent: 'center', flexGrow: 0, flexShrink: 0 },
-  contentFill: { flex: 1 },
+  // The same properties as above: Yoga gives them precedence over the `flex` shorthand.
+  contentFill: { flexGrow: 1, flexShrink: 1 },
+  // Gives the children the width of the button, so that a long label wraps.
+  childrenFill: { alignSelf: 'stretch' },
   button: {
     flexDirection: 'row',
     alignItems: 'center',
