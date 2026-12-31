@@ -1,5 +1,11 @@
 # @pedrohalmeida/astro-native
 
+## 1.1.1
+
+### Patch Changes
+
+- f0509ac: Fix `<Button fill>` showing no label on iOS and Android. A long label now wraps inside a filled button.
+
 ## 1.1.0
 
 ### Minor Changes
